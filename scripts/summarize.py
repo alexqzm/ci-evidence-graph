@@ -11,8 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from cigraph import scii  # noqa: E402
-from cigraph.cli import (OUTSIDE, PIPELINE, THETA_STAND, THETA_STAND_BOX, min_addition,  # noqa: E402
-                         weights)
+from cigraph.cli import (OUTSIDE, OUTSIDE_ALT, PIPELINE, THETA_STAND, THETA_STAND_BOX,  # noqa: E402
+                         min_addition, weights)
 
 R = json.load(open(ROOT / "results/corpus.json", encoding="utf-8"))
 V = {n: json.load(open(ROOT / f"validation/{n}.json", encoding="utf-8"))
@@ -129,6 +129,29 @@ S["best_possible"] = {"labels": [round(scii.labels(conf)[v], 2) for v in ("v1", 
                       "R": round(scii.index(conf, weights(best_c)), 4),
                       "bounds_N": [round(x, 4) for x in scii.bounds_neigh(conf, weights(best_c))],
                       "bounds_B": [round(x, 4) for x in scii.bounds_box(conf, weights(best_c))]}
+
+# каждое наименьшее дополнение содержит блокирующую сверку s31 (основной вариант, s32 недостижимо)
+S["min_add_s31_always"] = all("s31" in s for p in P.values() for v in ("N", "B") for s in p["min_add"][v]["sets"])
+S["min_add_sets"] = {n: {v: p["min_add"][v]["sets"] for v in ("N", "B")} for n, p in P.items()}
+
+# вариант: контроль записи s32 установлен вне описания (s32 входит в O)
+A = {n: p["alt"] for n, p in P.items()}
+S["alt"] = {
+    "R_plus": {n: a["R_plus"] for n, a in A.items()},
+    "R_plus_positive": sorted(n for n, a in A.items() if a["R_plus"] > 0),
+    "R_plus_range": [min(a["R_plus"] for a in A.values()), max(a["R_plus"] for a in A.values())],
+    "R_plus_N": {n: a["R_plus_N"] for n, a in A.items()},
+    "decisions": {v: dict(Counter(a["decisions"][v] for a in A.values())) for v in ("N", "B", "B_0.496")},
+    "min_add": {n: {v: a["min_add"][v]["size"] for v in ("N", "B", "B_0.496")} for n, a in A.items()},
+    "without_s31": sorted(n for n, a in A.items() if any("s31" not in s for s in a["min_add"]["N"]["sets"] + a["min_add"]["B"]["sets"])),
+    "without_s31_N": sorted(n for n, a in A.items() if any("s31" not in s for s in a["min_add"]["N"]["sets"])),
+    "without_s31_B": sorted(n for n, a in A.items() if any("s31" not in s for s in a["min_add"]["B"]["sets"])),
+    "min_admission": {v: min_addition(set(), empty, v, OUTSIDE_ALT) for v in ("N", "B", "B_0.496")},
+}
+S["alt"]["min_add_range"] = {v: [min(x[v] for x in S["alt"]["min_add"].values()), max(x[v] for x in S["alt"]["min_add"].values())]
+                             for v in ("N", "B", "B_0.496")}
+_qa = A["mavlink/qgroundcontrol"]
+S["alt"]["qgc"] = {"R": _qa["R_plus"], "N": _qa["R_plus_N"], "decisions": _qa["decisions"]}
 
 # гигиена конвейеров по всему корпусу
 H = Counter()
@@ -271,8 +294,9 @@ for _l in open(ROOT / "corpus/scorecard.tsv", encoding="utf-8"):
         continue
     _x = _l.rstrip("\n").split("\t")
     if _x[1] != "NA":
-        SCR[_x[0]] = {"date": _x[1], "overall": float(_x[2]), "SR": int(_x[3]), "SR_reason": _x[4], "PD": int(_x[5]),
-                      "TP": int(_x[6]), "SAST": int(_x[7]), "DW": int(_x[8]), "PK": int(_x[9])}
+        SCR[_x[0]] = {"date": _x[1], "version": _x[2], "commit": _x[3], "overall": float(_x[4]), "SR": int(_x[5]),
+                      "SR_reason": _x[6], "PD": int(_x[7]), "TP": int(_x[8]), "SAST": int(_x[9]), "DW": int(_x[10]),
+                      "PK": int(_x[11])}
 EVN = {d["name"]: set(d["evidence"]) for d in pub}
 
 
@@ -286,6 +310,7 @@ def _cmp(sc_pos, ours_pos):
 S["scorecard"] = {
     "available": len(SCR), "missing": sorted(set(EVN) - set(SCR)),
     "dates": [min(v["date"] for v in SCR.values()), max(v["date"] for v in SCR.values())],
+    "versions": sorted({v["version"] for v in SCR.values()}),
     "signed_vs_s42_s22": _cmp(lambda n: SCR[n]["SR"] > 0, lambda n: bool(EVN[n] & {"s42", "s22"})),
     "sast_vs_s13": _cmp(lambda n: SCR[n]["SAST"] > 0, lambda n: "s13" in EVN[n]),
     "pinned_vs_allpinned": _cmp(lambda n: SCR[n]["PD"] >= 8, lambda n: n in S["projects_all_pinned"]),

@@ -20,13 +20,13 @@
   ".github/workflows/selftest.yml:demo-app/rebuild"
  ],
  "evidence": {
-  "s41": {
+  "s13": {
    "jobs": [
     ".github/workflows/selftest.yml:demo-app/analyze"
    ],
    "dependent": []
   },
-  "s13": {
+  "s41": {
    "jobs": [
     ".github/workflows/selftest.yml:demo-app/analyze"
    ],
@@ -246,9 +246,9 @@
    {
     "u": "SRC",
     "v": ".github/workflows/selftest.yml:demo-app/analyze",
-    "t": 0,
+    "t": 1,
     "c": 0,
-    "class": 2
+    "class": 3
    },
    {
     "u": "INP",
@@ -288,9 +288,9 @@
    {
     "u": ".github/workflows/selftest.yml:demo-app/analyze",
     "v": ".github/workflows/selftest.yml:demo-app/build",
-    "t": 0,
+    "t": 1,
     "c": 0,
-    "class": 2
+    "class": 3
    },
    {
     "u": "SRC",
@@ -316,16 +316,16 @@
    {
     "u": ".github/workflows/selftest.yml:demo-app/analyze",
     "v": ".github/workflows/selftest.yml:demo-app/rebuild",
-    "t": 0,
+    "t": 1,
     "c": 0,
-    "class": 2
+    "class": 3
    },
    {
     "u": "SRC",
     "v": ".github/workflows/selftest.yml:demo-app/report",
-    "t": 0,
+    "t": 1,
     "c": 0,
-    "class": 2
+    "class": 3
    },
    {
     "u": "INP",
@@ -400,9 +400,9 @@
    {
     "u": "SRC",
     "v": ".github/workflows/selftest.yml:demo-app/verify",
-    "t": 0,
+    "t": 1,
     "c": 0,
-    "class": 2
+    "class": 3
    },
    {
     "u": "INP",
@@ -479,7 +479,7 @@
    ],
    "labels": {
     "v1": 1.0,
-    "v2": 0.3,
+    "v2": 0.4,
     "v3": 0,
     "v4": 0.6,
     "v5": 1.0
@@ -540,6 +540,87 @@
       ]
      ]
     }
+   },
+   "alt": {
+    "labels": {
+     "v1": 1.0,
+     "v2": 0.4,
+     "v3": 0.5,
+     "v4": 0.6,
+     "v5": 1.0
+    },
+    "R_plus": 0.12,
+    "R_plus_N": [
+     0.12,
+     0.296
+    ],
+    "decisions": {
+     "N": "запрос свидетельств",
+     "B": "запрос свидетельств",
+     "B_0.496": "запрос свидетельств"
+    },
+    "min_add": {
+     "N": {
+      "size": 3,
+      "types": 3,
+      "sets": [
+       [
+        "s21",
+        "s23",
+        "s42"
+       ],
+       [
+        "s21",
+        "s31",
+        "s42"
+       ],
+       [
+        "s23",
+        "s31",
+        "s42"
+       ]
+      ]
+     },
+     "B": {
+      "size": 2,
+      "types": 2,
+      "sets": [
+       [
+        "s21",
+        "s42"
+       ],
+       [
+        "s23",
+        "s42"
+       ],
+       [
+        "s31",
+        "s42"
+       ]
+      ]
+     },
+     "B_0.496": {
+      "size": 3,
+      "types": 3,
+      "sets": [
+       [
+        "s21",
+        "s23",
+        "s42"
+       ],
+       [
+        "s21",
+        "s31",
+        "s42"
+       ],
+       [
+        "s23",
+        "s31",
+        "s42"
+       ]
+      ]
+     }
+    }
    }
   },
   "t7": {
@@ -560,7 +641,7 @@
    ],
    "labels": {
     "v1": 1.0,
-    "v2": 0,
+    "v2": 0.1,
     "v3": 0,
     "v4": 0.6,
     "v5": 1.0
@@ -625,10 +706,100 @@
       ]
      ]
     }
+   },
+   "alt": {
+    "labels": {
+     "v1": 1.0,
+     "v2": 0.1,
+     "v3": 0.5,
+     "v4": 0.6,
+     "v5": 1.0
+    },
+    "R_plus": 0.03,
+    "R_plus_N": [
+     0.03,
+     0.224
+    ],
+    "decisions": {
+     "N": "запрос свидетельств",
+     "B": "запрос свидетельств",
+     "B_0.496": "запрос свидетельств"
+    },
+    "min_add": {
+     "N": {
+      "size": 4,
+      "types": 4,
+      "sets": [
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s42"
+       ],
+       [
+        "s21",
+        "s22",
+        "s31",
+        "s42"
+       ],
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s42"
+       ]
+      ]
+     },
+     "B": {
+      "size": 3,
+      "types": 3,
+      "sets": [
+       [
+        "s21",
+        "s22",
+        "s42"
+       ],
+       [
+        "s22",
+        "s23",
+        "s42"
+       ],
+       [
+        "s22",
+        "s31",
+        "s42"
+       ]
+      ]
+     },
+     "B_0.496": {
+      "size": 4,
+      "types": 4,
+      "sets": [
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s42"
+       ],
+       [
+        "s21",
+        "s22",
+        "s31",
+        "s42"
+       ],
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s42"
+       ]
+      ]
+     }
+    }
    }
   }
  },
- "seconds": 0.0968,
+ "seconds": 0.0589,
  "workflow_files": 3,
  "steps": 49
 }

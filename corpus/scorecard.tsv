@@ -1,26 +1,28 @@
-# Результаты OpenSSF Scorecard для публикующих конвейеров корпуса: еженедельный прогон OpenSSF,
+# Результаты OpenSSF Scorecard для публикующих конвейеров корпуса: последний опубликованный прогон,
 # API https://api.securityscorecards.dev/projects/github.com/<owner>/<repo> (обращение 29.11.2026).
-# -1 - проверка не дала оценки; NA - проекта нет в наборе данных API.
+# -1 - проверка не дала оценки; NA - проекта нет в наборе данных API или прогон не использован.
 # SR_reason - причина оценки Signed-Releases (signed - подписанные файлы в выпусках, immutable - неизменяемые
 # выпуски GitHub, none - нет подписей и аттестаций, noreleases - выпусков с файлами нет).
-# repo	date	overall	signed_releases	SR_reason	pinned_dependencies	token_permissions	sast	dangerous_workflow	packaging
-PX4/PX4-Autopilot	2026-11-23	5.7	10	immutable	0	0	7	0	10
-betaflight/betaflight	2026-11-23	5.4	0	none	2	0	0	10	-1
-iNavFlight/inav	2026-11-16	3.4	0	none	0	0	0	10	-1
-EdgeTX/edgetx	NA	NA	NA	NA	NA	NA	NA	NA	NA
-ExpressLRS/ExpressLRS	NA	NA	NA	NA	NA	NA	NA	NA	NA
-adafruit/circuitpython	2026-11-23	4.8	-1	noreleases	0	0	0	10	-1
-arendst/Tasmota	2026-11-23	3.7	0	none	0	0	0	10	-1
-home-assistant/operating-system	2026-11-16	7.1	6	signed	6	0	-1	10	10
-meshtastic/firmware	NA	NA	NA	NA	NA	NA	NA	NA	NA
-flipperdevices/flipperzero-firmware	NA	NA	NA	NA	NA	NA	NA	NA	NA
-OpenIPC/firmware	NA	NA	NA	NA	NA	NA	NA	NA	NA
-project-chip/connectedhomeip	2026-04-27	6.3	-1	noreleases	2	0	0	10	10
-mavlink/qgroundcontrol	2026-10-23	5.6	0	none	8	-1	10	-1	-1
-ArduPilot/MissionPlanner	2026-10-19	3.3	0	none	0	0	0	10	-1
-ArduPilot/MAVProxy	2026-10-19	4.2	0	none	0	0	0	10	10
-esphome/esphome	2026-11-23	6.5	-1	noreleases	4	10	7	0	10
-LinuxCNC/linuxcnc	2026-11-23	4.5	0	none	-1	-1	0	-1	-1
-zephyrproject-rtos/zephyr	2026-11-10	7.1	0	none	9	10	10	0	-1
-openthread/openthread	2026-11-29	9.6	-1	noreleases	9	9	10	10	10
-openwrt/openwrt	2026-11-16	5.7	-1	noreleases	0	0	0	10	-1
+# project-chip/connectedhomeip: последний доступный прогон от 27.04.2026 (общая оценка 6,3, SAST 0) на семь месяцев
+# старше снимка, а повторное обращение к API 29.11.2026 завершилось ошибкой, поэтому проект в сравнение не включён.
+# repo	date	version	commit	overall	signed_releases	SR_reason	pinned_dependencies	token_permissions	sast	dangerous_workflow	packaging
+PX4/PX4-Autopilot	2026-11-23	v5.7.0	3d743529c52fed29cb0ab46644d10338647d2c0f	5.7	10	immutable	0	0	7	0	10
+betaflight/betaflight	2026-11-23	v5.7.0	a3495a384f801ffaedc188188c1cae85dad11f39	5.4	0	none	2	0	0	10	-1
+iNavFlight/inav	2026-11-16	v5.6.0	42b609e675c652a2d40e3de9344d127d92b66275	3.4	0	none	0	0	0	10	-1
+EdgeTX/edgetx	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+ExpressLRS/ExpressLRS	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+adafruit/circuitpython	2026-11-23	v5.7.0	5f8da45116a84fe10fd1a42c620272e128b3e04a	4.8	-1	noreleases	0	0	0	10	-1
+arendst/Tasmota	2026-11-23	v5.7.0	6d1a2e430e2e15eeb69b35dca45ce2422bb56dde	3.7	0	none	0	0	0	10	-1
+home-assistant/operating-system	2026-11-16	v5.6.0	bb1dae86266c7ea2759533017e8957a434d50ba0	7.1	6	signed	6	0	-1	10	10
+meshtastic/firmware	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+flipperdevices/flipperzero-firmware	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+OpenIPC/firmware	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+project-chip/connectedhomeip	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+mavlink/qgroundcontrol	2026-11-29	v5.5.0	67fe772a039de0f6faaa1ac3a9c6243845c57a87	5.8	0	none	7	-1	10	-1	-1
+ArduPilot/MissionPlanner	2026-10-19	v5.6.0	2a91f6f1cdf86e9c061f0401525675e9a54075eb	3.3	0	none	0	0	0	10	-1
+ArduPilot/MAVProxy	2026-11-23	v5.7.0	ced65dc3a5290d252f0b14646f0c8a2a7ff0c3b6	4.3	0	none	0	0	0	10	10
+esphome/esphome	2026-11-23	v5.7.0	39ee5d5ad420c7d53660dc6d3c9e54d47176b430	6.5	-1	noreleases	4	10	7	0	10
+LinuxCNC/linuxcnc	2026-11-23	v5.7.0	65f7467903029174dae789b7f89d5251ccdf8650	4.5	0	none	-1	-1	0	-1	-1
+zephyrproject-rtos/zephyr	2026-11-28	v5.7.0	add26c03d61f469481fefca6256da82a3aff831a	8.1	0	none	9	0	10	10	-1
+openthread/openthread	2026-11-29	v5.5.0	d777e99756e5f6d9e9e70987d867c29288bb0363	9.6	-1	noreleases	9	9	10	10	10
+openwrt/openwrt	2026-11-16	v5.6.0	41a0aea338da58c6cdc6c4807e59cc52e2a78f50	5.7	-1	noreleases	0	0	0	10	-1

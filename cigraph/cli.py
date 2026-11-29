@@ -18,14 +18,18 @@ from .workflow import load_repo
 
 THETA_STAND = 0.496   # порог стенда ArduPilot при U = N (процедура по эталонной записи)
 THETA_STAND_BOX = 0.270   # порог той же процедуры при U = B
-# Свидетельства вне описания конвейера: подписи коммитов и тегов, рецензирование и проверки на устройстве
-# (проверка подписи образа, защита от отката, привязка, аппаратная аттестация). Для оценки по описанию
-# они считаются подтверждёнными. Контроль записи в хранилище артефактов (s32) по описанию установить
-# нельзя: права GITHUB_TOKEN не ограничивают запись артефактов и кэша.
-OUTSIDE = {"s11", "s12", "s14", "s51", "s52", "s53", "s54"}
-NOT_ESTABLISHED = {"s32"}
-PIPELINE = set(scii.ALPHA) - OUTSIDE - NOT_ESTABLISHED
-ADDABLE = ["s13", "s21", "s22", "s23", "s24", "s31", "s41", "s42", "s43"]
+# Свидетельства вне описания конвейера поставщика (O): подписи коммитов и тегов, рецензирование, пересборка
+# другим поставщиком (s24 по определению выполняет не поставщик) и проверки на устройстве (проверка подписи
+# образа, защита от отката, привязка, аппаратная аттестация). Для оценки по описанию они считаются подтверждёнными.
+# Контроль записи s32 для хранилища артефактов запуска GitHub недостижим: служебный токен ACTIONS_RUNTIME_TOKEN,
+# которым действия записывают артефакты и кэш, выдаётся каждой задаче запуска и ключом permissions не
+# ограничивается, а внутри задачи рабочий каталог доступен на запись каждому шагу. Вариант OUTSIDE_ALT считает
+# s32 установленным вне описания (например, хранилищем с разграничением записи вне GitHub).
+OUTSIDE = {"s11", "s12", "s14", "s24", "s51", "s52", "s53", "s54"}
+UNREACHABLE = {"s32"}
+OUTSIDE_ALT = OUTSIDE | UNREACHABLE
+PIPELINE = set(scii.ALPHA) - OUTSIDE - UNREACHABLE
+ADDABLE = ["s13", "s21", "s22", "s23", "s31", "s41", "s42", "s43"]
 
 
 def weights(ctrl: dict) -> dict:
@@ -40,10 +44,10 @@ def decisions(conf: set, w: dict) -> dict:
             "B_0.496": scii.decision(conf, w, THETA_STAND, box=True)}
 
 
-def min_addition(ev: set, ctrl: dict, variant: str) -> dict:
+def min_addition(ev: set, ctrl: dict, variant: str, outside: set = frozenset(OUTSIDE)) -> dict:
     """Наименьшие дополнения конвейера, после которых наилучший выпуск допускается. Добавляемые s23 и s31
     считаются блокирующими проверками перед каждой публикацией; отдельный элемент - проверка подписей
-    исходного кода в задачах сборки (C12 = 1)."""
+    исходного кода в задачах сборки (C12 = 1). Перебираются только изменения конвейера поставщика (ADDABLE)."""
     import itertools
     items = [x for x in ADDABLE if x not in ev] + (["src-verify"] if not ctrl["c12"] else [])
     theta, box = {"N": (THETA_STAND, False), "B": (THETA_STAND_BOX, True), "B_0.496": (THETA_STAND, True)}[variant]
@@ -58,7 +62,7 @@ def min_addition(ev: set, ctrl: dict, variant: str) -> dict:
                 c["c34"] = max(c["c34"], 1)
             if "src-verify" in add:
                 c["c12"] = 1
-            if scii.decision((e2 & PIPELINE) | OUTSIDE, weights(c), theta, box=box) == "допуск":
+            if scii.decision((e2 & PIPELINE) | set(outside), weights(c), theta, box=box) == "допуск":
                 sols.append(sorted(add))
         if sols:
             return {"size": size, "types": min(len([x for x in s if x != "src-verify"]) for s in sols), "sets": sols}
@@ -66,15 +70,18 @@ def min_addition(ev: set, ctrl: dict, variant: str) -> dict:
 
 
 def profile_numbers(res) -> dict:
-    """Свидетельства, которые конвейер способен породить, метки стадий и оценка по описанию R̄ = R(A+)."""
+    """Свидетельства, которые конвейер способен породить, метки стадий и оценка по описанию R̄ = R(A+).
+    Основной вариант: s32 недостижимо; вариант alt: s32 входит в O."""
     all_ev = set(res.evidence)
     independent = {c for c, e in res.evidence.items() if not e["dependent"]}
     out = {}
     for tag, ev, ctrl in (("all", all_ev, res.controls["all"]), ("t7", independent, res.controls["independent"])):
         w = weights(ctrl)
         conf = (ev & PIPELINE) | OUTSIDE
+        conf_alt = (ev & PIPELINE) | OUTSIDE_ALT
         lo, hi = scii.bounds_neigh(conf, w)
         blo, bhi = scii.bounds_box(conf, w)
+        alo, ahi = scii.bounds_neigh(conf_alt, w)
         out[tag] = {
             "w": w,
             "controls": ctrl,
@@ -88,6 +95,9 @@ def profile_numbers(res) -> dict:
             "decisions": decisions(conf, w),
             "R_plus_demo_w": round(scii.index(conf, scii.DEMO_W), 4),
             "min_add": {v: min_addition(ev & PIPELINE, ctrl, v) for v in ("N", "B", "B_0.496")},
+            "alt": {"labels": scii.labels(conf_alt), "R_plus": round(scii.index(conf_alt, w), 4),
+                    "R_plus_N": [round(alo, 4), round(ahi, 4)], "decisions": decisions(conf_alt, w),
+                    "min_add": {v: min_addition(ev & PIPELINE, ctrl, v, OUTSIDE_ALT) for v in ("N", "B", "B_0.496")}},
         }
     return out
 

@@ -586,7 +586,8 @@ def _cache_poisoning(wfs: list, facts: dict) -> bool:
 
 def _detailed_graph(lineage, facts, by_key, producers, evidence, s23_consumers) -> dict:
     """Детальный граф H: исток, группы внешних входов, задачи, хранилища, выпуск, устройство.
-    У ребра признаки T (результат передаётся целиком) и C (строго засчитанный контроль) и класс T + 2 - C.
+    У ребра признаки T и C и класс T + 2 - C; T = 1 у всех рёбер: и задача, не выполняющая сборку, может передать
+    исходный код или его производные дальше по линии, поэтому преобразованием, выявляющим дефект, она не считается.
     Закрепление внешнего входа обеспечивает неизменность ссылки, но не подлинность кода, и контролем не считается."""
     nodes, edges = [], []
     if not lineage:
@@ -599,7 +600,7 @@ def _detailed_graph(lineage, facts, by_key, producers, evidence, s23_consumers) 
         nodes.append({"id": k, "label": by_key[k].id, "stage": st, "device_sign": f.device_sign,
                       "evidence": sorted(c for c in evidence if k in evidence[c]["jobs"])})
         if f.checkout_self:
-            edges.append({"u": "SRC", "v": k, "t": 1 if f.build else 0, "c": 1 if f.source_verify_strict else 0})
+            edges.append({"u": "SRC", "v": k, "t": 1, "c": 1 if f.source_verify_strict else 0})
         pin = [x for x in f.third_party if x.pinned] + [1 for _, p in f.containers if p] + [1 for _, ok in f.downloads if ok]
         if pin:
             pinned_any = True
@@ -609,7 +610,7 @@ def _detailed_graph(lineage, facts, by_key, producers, evidence, s23_consumers) 
             edges.append({"u": "INU", "v": k, "t": 1, "c": 0})
         for n in by_key[k].needs:
             if n in facts and n in lineage and not (facts[n].uploads and set(facts[k].downloads_art)):
-                edges.append({"u": n, "v": k, "t": 0, "c": 0})
+                edges.append({"u": n, "v": k, "t": 1, "c": 0})
         for pat in f.downloads_art:
             for (wf, n), ks in producers.items():
                 if wf == _run(by_key[k]) and _match_artifact(pat, [n]) and any(x in lineage for x in ks):

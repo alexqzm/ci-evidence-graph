@@ -15,12 +15,12 @@
  "workflow_files": 581,
  "jobs": 1202,
  "steps": 10576,
- "seconds_total": 8.03,
+ "seconds_total": 8.34,
  "seconds_max": [
-  2.1895,
+  2.1305,
   "project-chip/connectedhomeip"
  ],
- "seconds_median": 0.069,
+ "seconds_median": 0.062,
  "categories": {
   "artifacts": 9,
   "publish": 20,
@@ -397,140 +397,140 @@
  "labels": {
   "PX4/PX4-Autopilot": [
    0.8,
-   0,
+   0.1,
    0,
    0.3,
    1.0
   ],
   "betaflight/betaflight": [
    0.8,
-   0,
+   0.1,
    0,
    0.3,
    1.0
   ],
   "iNavFlight/inav": [
    0.8,
-   0,
+   0.1,
    0,
    0,
    1.0
   ],
   "EdgeTX/edgetx": [
    0.8,
-   0,
+   0.1,
    0,
    0,
    1.0
   ],
   "ExpressLRS/ExpressLRS": [
    0.8,
-   0,
+   0.1,
    0,
    0.3,
    1.0
   ],
   "mavlink/qgroundcontrol": [
    1.0,
-   0.3,
+   0.4,
    0,
    1.0,
    1.0
   ],
   "ArduPilot/MissionPlanner": [
    0.8,
-   0,
+   0.1,
    0,
    0.7,
    1.0
   ],
   "ArduPilot/MAVProxy": [
    0.8,
-   0,
+   0.1,
    0,
    0,
    1.0
   ],
   "zephyrproject-rtos/zephyr": [
    1.0,
-   0,
+   0.1,
    0,
    0.6,
    1.0
   ],
   "adafruit/circuitpython": [
    0.8,
-   0,
+   0.1,
    0,
    0.3,
    1.0
   ],
   "openthread/openthread": [
    1.0,
-   0,
+   0.1,
    0,
    0.3,
    1.0
   ],
   "arendst/Tasmota": [
    0.8,
-   0,
+   0.1,
    0,
    0,
    1.0
   ],
   "esphome/esphome": [
    1.0,
-   0,
+   0.1,
    0,
    0.7,
    1.0
   ],
   "openwrt/openwrt": [
    0.8,
-   0,
+   0.1,
    0,
    0,
    1.0
   ],
   "home-assistant/operating-system": [
    0.8,
-   0,
+   0.1,
    0,
    0.4,
    1.0
   ],
   "meshtastic/firmware": [
    0.8,
-   0,
+   0.1,
    0,
    0.7,
    1.0
   ],
   "flipperdevices/flipperzero-firmware": [
    1.0,
-   0,
+   0.1,
    0,
    0,
    1.0
   ],
   "OpenIPC/firmware": [
    0.8,
-   0,
+   0.1,
    0,
    0,
    1.0
   ],
   "project-chip/connectedhomeip": [
    1.0,
-   0,
+   0.1,
    0,
    0.3,
    1.0
   ],
   "LinuxCNC/linuxcnc": [
    1.0,
-   0,
+   0.1,
    0,
    0,
    1.0
@@ -538,7 +538,7 @@
  },
  "stage_nonzero": {
   "v1": 20,
-  "v2": 1,
+  "v2": 20,
   "v3": 0,
   "v4": 12,
   "v5": 20
@@ -750,29 +750,29 @@
  },
  "min_add": {
   "PX4/PX4-Autopilot": {
-   "N": 7,
+   "N": 6,
    "B": 4,
-   "B_0.496": 7
+   "B_0.496": 6
   },
   "betaflight/betaflight": {
-   "N": 7,
+   "N": 6,
    "B": 4,
-   "B_0.496": 7
+   "B_0.496": 6
   },
   "iNavFlight/inav": {
-   "N": 8,
+   "N": 7,
    "B": 5,
-   "B_0.496": 8
+   "B_0.496": 7
   },
   "EdgeTX/edgetx": {
-   "N": 8,
+   "N": 7,
    "B": 5,
-   "B_0.496": 8
+   "B_0.496": 7
   },
   "ExpressLRS/ExpressLRS": {
-   "N": 7,
+   "N": 6,
    "B": 4,
-   "B_0.496": 7
+   "B_0.496": 6
   },
   "mavlink/qgroundcontrol": {
    "N": 3,
@@ -780,14 +780,14 @@
    "B_0.496": 3
   },
   "ArduPilot/MissionPlanner": {
-   "N": 6,
+   "N": 5,
    "B": 3,
-   "B_0.496": 6
+   "B_0.496": 5
   },
   "ArduPilot/MAVProxy": {
-   "N": 8,
+   "N": 7,
    "B": 5,
-   "B_0.496": 8
+   "B_0.496": 7
   },
   "zephyrproject-rtos/zephyr": {
    "N": 5,
@@ -795,9 +795,9 @@
    "B_0.496": 5
   },
   "adafruit/circuitpython": {
-   "N": 7,
+   "N": 6,
    "B": 4,
-   "B_0.496": 7
+   "B_0.496": 6
   },
   "openthread/openthread": {
    "N": 6,
@@ -805,9 +805,9 @@
    "B_0.496": 6
   },
   "arendst/Tasmota": {
-   "N": 8,
+   "N": 7,
    "B": 5,
-   "B_0.496": 8
+   "B_0.496": 7
   },
   "esphome/esphome": {
    "N": 5,
@@ -815,19 +815,19 @@
    "B_0.496": 5
   },
   "openwrt/openwrt": {
-   "N": 8,
-   "B": 5,
-   "B_0.496": 8
-  },
-  "home-assistant/operating-system": {
    "N": 7,
-   "B": 4,
+   "B": 5,
    "B_0.496": 7
   },
-  "meshtastic/firmware": {
+  "home-assistant/operating-system": {
    "N": 6,
-   "B": 3,
+   "B": 4,
    "B_0.496": 6
+  },
+  "meshtastic/firmware": {
+   "N": 5,
+   "B": 3,
+   "B_0.496": 5
   },
   "flipperdevices/flipperzero-firmware": {
    "N": 7,
@@ -835,9 +835,9 @@
    "B_0.496": 7
   },
   "OpenIPC/firmware": {
-   "N": 8,
+   "N": 7,
    "B": 5,
-   "B_0.496": 8
+   "B_0.496": 7
   },
   "project-chip/connectedhomeip": {
    "N": 6,
@@ -853,7 +853,7 @@
  "min_add_range": {
   "N": [
    3,
-   8
+   7
   ],
   "B": [
    2,
@@ -861,7 +861,7 @@
   ],
   "B_0.496": [
    3,
-   8
+   7
   ]
  },
  "R_plus_demo_w": {
@@ -888,11 +888,10 @@
  },
  "min_admission": {
   "N": {
-   "size": 8,
+   "size": 7,
    "types": 7,
    "sets": [
     [
-     "s13",
      "s21",
      "s22",
      "s23",
@@ -900,26 +899,6 @@
      "s41",
      "s42",
      "s43"
-    ],
-    [
-     "s21",
-     "s22",
-     "s23",
-     "s24",
-     "s31",
-     "s41",
-     "s42",
-     "s43"
-    ],
-    [
-     "s21",
-     "s22",
-     "s23",
-     "s31",
-     "s41",
-     "s42",
-     "s43",
-     "src-verify"
     ]
    ]
   },
@@ -944,24 +923,13 @@
    ]
   },
   "B_0.496": {
-   "size": 8,
-   "types": 8,
+   "size": 7,
+   "types": 7,
    "sets": [
     [
-     "s13",
      "s21",
      "s22",
      "s23",
-     "s31",
-     "s41",
-     "s42",
-     "s43"
-    ],
-    [
-     "s21",
-     "s22",
-     "s23",
-     "s24",
      "s31",
      "s41",
      "s42",
@@ -1013,6 +981,956 @@
    0.6,
    0.92
   ]
+ },
+ "min_add_s31_always": true,
+ "min_add_sets": {
+  "PX4/PX4-Autopilot": {
+   "N": [
+    [
+     "s21",
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s42"
+    ]
+   ],
+   "B": [
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s42"
+    ]
+   ]
+  },
+  "betaflight/betaflight": {
+   "N": [
+    [
+     "s21",
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s42"
+    ]
+   ],
+   "B": [
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s42"
+    ]
+   ]
+  },
+  "iNavFlight/inav": {
+   "N": [
+    [
+     "s21",
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s42",
+     "s43"
+    ]
+   ],
+   "B": [
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s42"
+    ],
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s42",
+     "s43"
+    ]
+   ]
+  },
+  "EdgeTX/edgetx": {
+   "N": [
+    [
+     "s21",
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s42",
+     "s43"
+    ]
+   ],
+   "B": [
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s42"
+    ],
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s42",
+     "s43"
+    ]
+   ]
+  },
+  "ExpressLRS/ExpressLRS": {
+   "N": [
+    [
+     "s21",
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s42"
+    ]
+   ],
+   "B": [
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s42"
+    ]
+   ]
+  },
+  "mavlink/qgroundcontrol": {
+   "N": [
+    [
+     "s21",
+     "s23",
+     "s31"
+    ]
+   ],
+   "B": [
+    [
+     "s21",
+     "s31"
+    ],
+    [
+     "s23",
+     "s31"
+    ]
+   ]
+  },
+  "ArduPilot/MissionPlanner": {
+   "N": [
+    [
+     "s21",
+     "s22",
+     "s23",
+     "s31",
+     "s41"
+    ]
+   ],
+   "B": [
+    [
+     "s22",
+     "s23",
+     "s31"
+    ]
+   ]
+  },
+  "ArduPilot/MAVProxy": {
+   "N": [
+    [
+     "s21",
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s42",
+     "s43"
+    ]
+   ],
+   "B": [
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s42"
+    ],
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s42",
+     "s43"
+    ]
+   ]
+  },
+  "zephyrproject-rtos/zephyr": {
+   "N": [
+    [
+     "s21",
+     "s22",
+     "s23",
+     "s31",
+     "s42"
+    ]
+   ],
+   "B": [
+    [
+     "s21",
+     "s22",
+     "s31",
+     "s42"
+    ],
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s42"
+    ]
+   ]
+  },
+  "adafruit/circuitpython": {
+   "N": [
+    [
+     "s21",
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s42"
+    ]
+   ],
+   "B": [
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s42"
+    ]
+   ]
+  },
+  "openthread/openthread": {
+   "N": [
+    [
+     "s21",
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s42"
+    ]
+   ],
+   "B": [
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s42"
+    ]
+   ]
+  },
+  "arendst/Tasmota": {
+   "N": [
+    [
+     "s21",
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s42",
+     "s43"
+    ]
+   ],
+   "B": [
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s42"
+    ],
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s42",
+     "s43"
+    ]
+   ]
+  },
+  "esphome/esphome": {
+   "N": [
+    [
+     "s21",
+     "s22",
+     "s23",
+     "s31",
+     "s41"
+    ]
+   ],
+   "B": [
+    [
+     "s22",
+     "s23",
+     "s31"
+    ]
+   ]
+  },
+  "openwrt/openwrt": {
+   "N": [
+    [
+     "s21",
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s42",
+     "s43"
+    ]
+   ],
+   "B": [
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s42"
+    ],
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s42",
+     "s43"
+    ]
+   ]
+  },
+  "home-assistant/operating-system": {
+   "N": [
+    [
+     "s21",
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s43"
+    ]
+   ],
+   "B": [
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s41"
+    ],
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s43"
+    ]
+   ]
+  },
+  "meshtastic/firmware": {
+   "N": [
+    [
+     "s21",
+     "s22",
+     "s23",
+     "s31",
+     "s41"
+    ]
+   ],
+   "B": [
+    [
+     "s22",
+     "s23",
+     "s31"
+    ]
+   ]
+  },
+  "flipperdevices/flipperzero-firmware": {
+   "N": [
+    [
+     "s21",
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s42",
+     "s43"
+    ]
+   ],
+   "B": [
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s42"
+    ],
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s42",
+     "s43"
+    ]
+   ]
+  },
+  "OpenIPC/firmware": {
+   "N": [
+    [
+     "s21",
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s42",
+     "s43"
+    ]
+   ],
+   "B": [
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s42"
+    ],
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s42",
+     "s43"
+    ]
+   ]
+  },
+  "project-chip/connectedhomeip": {
+   "N": [
+    [
+     "s21",
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s42"
+    ]
+   ],
+   "B": [
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s42"
+    ]
+   ]
+  },
+  "LinuxCNC/linuxcnc": {
+   "N": [
+    [
+     "s21",
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s42",
+     "s43"
+    ]
+   ],
+   "B": [
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s41",
+     "s42"
+    ],
+    [
+     "s22",
+     "s23",
+     "s31",
+     "s42",
+     "s43"
+    ]
+   ]
+  }
+ },
+ "alt": {
+  "R_plus": {
+   "PX4/PX4-Autopilot": 0.012,
+   "betaflight/betaflight": 0.012,
+   "iNavFlight/inav": 0.0,
+   "EdgeTX/edgetx": 0.0,
+   "ExpressLRS/ExpressLRS": 0.012,
+   "mavlink/qgroundcontrol": 0.2,
+   "ArduPilot/MissionPlanner": 0.028,
+   "ArduPilot/MAVProxy": 0.0,
+   "zephyrproject-rtos/zephyr": 0.03,
+   "adafruit/circuitpython": 0.012,
+   "openthread/openthread": 0.015,
+   "arendst/Tasmota": 0.0,
+   "esphome/esphome": 0.035,
+   "openwrt/openwrt": 0.0,
+   "home-assistant/operating-system": 0.016,
+   "meshtastic/firmware": 0.028,
+   "flipperdevices/flipperzero-firmware": 0.0,
+   "OpenIPC/firmware": 0.0,
+   "project-chip/connectedhomeip": 0.015,
+   "LinuxCNC/linuxcnc": 0.0
+  },
+  "R_plus_positive": [
+   "ArduPilot/MissionPlanner",
+   "ExpressLRS/ExpressLRS",
+   "PX4/PX4-Autopilot",
+   "adafruit/circuitpython",
+   "betaflight/betaflight",
+   "esphome/esphome",
+   "home-assistant/operating-system",
+   "mavlink/qgroundcontrol",
+   "meshtastic/firmware",
+   "openthread/openthread",
+   "project-chip/connectedhomeip",
+   "zephyrproject-rtos/zephyr"
+  ],
+  "R_plus_range": [
+   0.0,
+   0.2
+  ],
+  "R_plus_N": {
+   "PX4/PX4-Autopilot": [
+    0.012,
+    0.2096
+   ],
+   "betaflight/betaflight": [
+    0.012,
+    0.2096
+   ],
+   "iNavFlight/inav": [
+    0.0,
+    0.2
+   ],
+   "EdgeTX/edgetx": [
+    0.0,
+    0.2
+   ],
+   "ExpressLRS/ExpressLRS": [
+    0.012,
+    0.2096
+   ],
+   "mavlink/qgroundcontrol": [
+    0.2,
+    0.36
+   ],
+   "ArduPilot/MissionPlanner": [
+    0.028,
+    0.2224
+   ],
+   "ArduPilot/MAVProxy": [
+    0.0,
+    0.2
+   ],
+   "zephyrproject-rtos/zephyr": [
+    0.03,
+    0.224
+   ],
+   "adafruit/circuitpython": [
+    0.012,
+    0.2096
+   ],
+   "openthread/openthread": [
+    0.015,
+    0.212
+   ],
+   "arendst/Tasmota": [
+    0.0,
+    0.2
+   ],
+   "esphome/esphome": [
+    0.035,
+    0.228
+   ],
+   "openwrt/openwrt": [
+    0.0,
+    0.2
+   ],
+   "home-assistant/operating-system": [
+    0.016,
+    0.2128
+   ],
+   "meshtastic/firmware": [
+    0.028,
+    0.2224
+   ],
+   "flipperdevices/flipperzero-firmware": [
+    0.0,
+    0.2
+   ],
+   "OpenIPC/firmware": [
+    0.0,
+    0.2
+   ],
+   "project-chip/connectedhomeip": [
+    0.015,
+    0.212
+   ],
+   "LinuxCNC/linuxcnc": [
+    0.0,
+    0.2
+   ]
+  },
+  "decisions": {
+   "N": {
+    "запрос свидетельств": 19,
+    "отказ": 1
+   },
+   "B": {
+    "запрос свидетельств": 19,
+    "ручное рассмотрение": 1
+   },
+   "B_0.496": {
+    "запрос свидетельств": 19,
+    "ручное рассмотрение": 1
+   }
+  },
+  "min_add": {
+   "PX4/PX4-Autopilot": {
+    "N": 5,
+    "B": 3,
+    "B_0.496": 5
+   },
+   "betaflight/betaflight": {
+    "N": 5,
+    "B": 3,
+    "B_0.496": 5
+   },
+   "iNavFlight/inav": {
+    "N": 6,
+    "B": 4,
+    "B_0.496": 6
+   },
+   "EdgeTX/edgetx": {
+    "N": 6,
+    "B": 4,
+    "B_0.496": 6
+   },
+   "ExpressLRS/ExpressLRS": {
+    "N": 5,
+    "B": 3,
+    "B_0.496": 5
+   },
+   "mavlink/qgroundcontrol": {
+    "N": 2,
+    "B": 1,
+    "B_0.496": 2
+   },
+   "ArduPilot/MissionPlanner": {
+    "N": 4,
+    "B": 2,
+    "B_0.496": 4
+   },
+   "ArduPilot/MAVProxy": {
+    "N": 6,
+    "B": 4,
+    "B_0.496": 6
+   },
+   "zephyrproject-rtos/zephyr": {
+    "N": 4,
+    "B": 3,
+    "B_0.496": 4
+   },
+   "adafruit/circuitpython": {
+    "N": 5,
+    "B": 3,
+    "B_0.496": 5
+   },
+   "openthread/openthread": {
+    "N": 4,
+    "B": 3,
+    "B_0.496": 4
+   },
+   "arendst/Tasmota": {
+    "N": 6,
+    "B": 4,
+    "B_0.496": 6
+   },
+   "esphome/esphome": {
+    "N": 3,
+    "B": 2,
+    "B_0.496": 3
+   },
+   "openwrt/openwrt": {
+    "N": 6,
+    "B": 4,
+    "B_0.496": 6
+   },
+   "home-assistant/operating-system": {
+    "N": 5,
+    "B": 3,
+    "B_0.496": 5
+   },
+   "meshtastic/firmware": {
+    "N": 4,
+    "B": 2,
+    "B_0.496": 4
+   },
+   "flipperdevices/flipperzero-firmware": {
+    "N": 5,
+    "B": 4,
+    "B_0.496": 5
+   },
+   "OpenIPC/firmware": {
+    "N": 6,
+    "B": 4,
+    "B_0.496": 6
+   },
+   "project-chip/connectedhomeip": {
+    "N": 4,
+    "B": 3,
+    "B_0.496": 4
+   },
+   "LinuxCNC/linuxcnc": {
+    "N": 5,
+    "B": 4,
+    "B_0.496": 5
+   }
+  },
+  "without_s31": [
+   "ArduPilot/MAVProxy",
+   "ArduPilot/MissionPlanner",
+   "EdgeTX/edgetx",
+   "ExpressLRS/ExpressLRS",
+   "LinuxCNC/linuxcnc",
+   "OpenIPC/firmware",
+   "PX4/PX4-Autopilot",
+   "adafruit/circuitpython",
+   "arendst/Tasmota",
+   "betaflight/betaflight",
+   "esphome/esphome",
+   "flipperdevices/flipperzero-firmware",
+   "home-assistant/operating-system",
+   "iNavFlight/inav",
+   "mavlink/qgroundcontrol",
+   "meshtastic/firmware",
+   "openthread/openthread",
+   "openwrt/openwrt",
+   "project-chip/connectedhomeip",
+   "zephyrproject-rtos/zephyr"
+  ],
+  "without_s31_N": [
+   "ArduPilot/MAVProxy",
+   "ArduPilot/MissionPlanner",
+   "EdgeTX/edgetx",
+   "ExpressLRS/ExpressLRS",
+   "OpenIPC/firmware",
+   "PX4/PX4-Autopilot",
+   "adafruit/circuitpython",
+   "arendst/Tasmota",
+   "betaflight/betaflight",
+   "home-assistant/operating-system",
+   "iNavFlight/inav",
+   "mavlink/qgroundcontrol",
+   "meshtastic/firmware",
+   "openwrt/openwrt",
+   "zephyrproject-rtos/zephyr"
+  ],
+  "without_s31_B": [
+   "ArduPilot/MAVProxy",
+   "ArduPilot/MissionPlanner",
+   "EdgeTX/edgetx",
+   "ExpressLRS/ExpressLRS",
+   "LinuxCNC/linuxcnc",
+   "OpenIPC/firmware",
+   "PX4/PX4-Autopilot",
+   "adafruit/circuitpython",
+   "arendst/Tasmota",
+   "betaflight/betaflight",
+   "esphome/esphome",
+   "flipperdevices/flipperzero-firmware",
+   "home-assistant/operating-system",
+   "iNavFlight/inav",
+   "mavlink/qgroundcontrol",
+   "meshtastic/firmware",
+   "openthread/openthread",
+   "openwrt/openwrt",
+   "project-chip/connectedhomeip",
+   "zephyrproject-rtos/zephyr"
+  ],
+  "min_admission": {
+   "N": {
+    "size": 6,
+    "types": 6,
+    "sets": [
+     [
+      "s13",
+      "s22",
+      "s23",
+      "s31",
+      "s41",
+      "s42"
+     ],
+     [
+      "s13",
+      "s22",
+      "s23",
+      "s31",
+      "s42",
+      "s43"
+     ],
+     [
+      "s21",
+      "s22",
+      "s23",
+      "s31",
+      "s41",
+      "s42"
+     ],
+     [
+      "s21",
+      "s22",
+      "s23",
+      "s31",
+      "s42",
+      "s43"
+     ],
+     [
+      "s21",
+      "s22",
+      "s23",
+      "s41",
+      "s42",
+      "s43"
+     ],
+     [
+      "s21",
+      "s22",
+      "s31",
+      "s41",
+      "s42",
+      "s43"
+     ],
+     [
+      "s22",
+      "s23",
+      "s31",
+      "s41",
+      "s42",
+      "s43"
+     ]
+    ]
+   },
+   "B": {
+    "size": 4,
+    "types": 4,
+    "sets": [
+     [
+      "s22",
+      "s23",
+      "s41",
+      "s42"
+     ],
+     [
+      "s22",
+      "s23",
+      "s42",
+      "s43"
+     ]
+    ]
+   },
+   "B_0.496": {
+    "size": 6,
+    "types": 6,
+    "sets": [
+     [
+      "s13",
+      "s22",
+      "s23",
+      "s31",
+      "s41",
+      "s42"
+     ],
+     [
+      "s13",
+      "s22",
+      "s23",
+      "s31",
+      "s42",
+      "s43"
+     ],
+     [
+      "s21",
+      "s22",
+      "s23",
+      "s31",
+      "s41",
+      "s42"
+     ],
+     [
+      "s21",
+      "s22",
+      "s23",
+      "s31",
+      "s42",
+      "s43"
+     ],
+     [
+      "s21",
+      "s22",
+      "s23",
+      "s41",
+      "s42",
+      "s43"
+     ],
+     [
+      "s21",
+      "s22",
+      "s31",
+      "s41",
+      "s42",
+      "s43"
+     ],
+     [
+      "s22",
+      "s23",
+      "s31",
+      "s41",
+      "s42",
+      "s43"
+     ]
+    ]
+   }
+  },
+  "min_add_range": {
+   "N": [
+    2,
+    6
+   ],
+   "B": [
+    1,
+    4
+   ],
+   "B_0.496": [
+    2,
+    6
+   ]
+  },
+  "qgc": {
+   "R": 0.2,
+   "N": [
+    0.2,
+    0.36
+   ],
+   "decisions": {
+    "N": "отказ",
+    "B": "ручное рассмотрение",
+    "B_0.496": "ручное рассмотрение"
+   }
+  }
  },
  "hygiene": {
   "tp_refs": 4120,
@@ -1152,12 +2070,12 @@
     ],
     "source": []
    },
-   "R_all": 0.18,
-   "R_t7": 0.09,
-   "Rmax": 0.344,
+   "R_all": 0.21,
+   "R_t7": 0.12,
+   "Rmax": 0.368,
    "labels": {
     "v1": 1.0,
-    "v2": 0.6,
+    "v2": 0.7,
     "v3": 0.5,
     "v4": 0.6,
     "v5": 1.0
@@ -1215,7 +2133,7 @@
    "Rmax": 0.2,
    "labels": {
     "v1": 1.0,
-    "v2": 0.3,
+    "v2": 0.4,
     "v3": 0,
     "v4": 0.6,
     "v5": 1.0
@@ -1308,8 +2226,8 @@
     0.0
    ],
    "OpenHD/OpenHD": [
-    0.0,
-    0.0
+    0.015,
+    0.015
    ]
   },
   "decisions": {
@@ -1334,7 +2252,7 @@
    550
   ],
   "tp_unpinned_nonplatform": 123,
-  "seconds_total": 0.6
+  "seconds_total": 0.73
  },
  "holdout2": {
   "projects_total": 19,
@@ -1431,7 +2349,7 @@
    686
   ],
   "tp_unpinned_nonplatform": 106,
-  "seconds_total": 1.12
+  "seconds_total": 1.5
  },
  "manual_review": {
   "corpus": {
@@ -1624,14 +2542,14 @@
  },
  "qgc_with_script": {
   "c34=0": {
-   "R": 0.15,
+   "R": 0.2,
    "N": [
-    0.15,
-    0.32
+    0.2,
+    0.36
    ],
    "B": [
-    0.15,
-    0.5008
+    0.2,
+    0.5264
    ],
    "decisions": {
     "N": "отказ",
@@ -1639,14 +2557,14 @@
    }
   },
   "c34=1": {
-   "R": 0.32,
+   "R": 0.36,
    "N": [
-    0.15,
-    0.575
+    0.2,
+    0.6
    ],
    "B": [
-    0.15,
-    0.688
+    0.2,
+    0.704
    ],
    "decisions": {
     "N": "ручное рассмотрение",
@@ -1655,17 +2573,23 @@
   }
  },
  "scorecard": {
-  "available": 15,
+  "available": 14,
   "missing": [
    "EdgeTX/edgetx",
    "ExpressLRS/ExpressLRS",
    "OpenIPC/firmware",
    "flipperdevices/flipperzero-firmware",
-   "meshtastic/firmware"
+   "meshtastic/firmware",
+   "project-chip/connectedhomeip"
   ],
   "dates": [
-   "2026-04-27",
+   "2026-10-19",
    "2026-11-29"
+  ],
+  "versions": [
+   "v5.5.0",
+   "v5.6.0",
+   "v5.7.0"
   ],
   "signed_vs_s42_s22": {
    "both": [
@@ -1679,7 +2603,7 @@
     "esphome/esphome",
     "mavlink/qgroundcontrol"
    ],
-   "neither": 10
+   "neither": 9
   },
   "sast_vs_s13": {
    "both": [
@@ -1692,8 +2616,7 @@
     "PX4/PX4-Autopilot"
    ],
    "ours_only": [
-    "LinuxCNC/linuxcnc",
-    "project-chip/connectedhomeip"
+    "LinuxCNC/linuxcnc"
    ],
    "neither": 8
   },
@@ -1702,9 +2625,7 @@
     "openthread/openthread",
     "zephyrproject-rtos/zephyr"
    ],
-   "scorecard_only": [
-    "mavlink/qgroundcontrol"
-   ],
+   "scorecard_only": [],
    "ours_only": [],
    "neither": 12
   },
@@ -1713,9 +2634,7 @@
     "PX4/PX4-Autopilot",
     "esphome/esphome"
    ],
-   "scorecard_only": [
-    "zephyrproject-rtos/zephyr"
-   ],
+   "scorecard_only": [],
    "ours_only": [],
    "neither": 12
   },
@@ -1726,13 +2645,12 @@
    "adafruit/circuitpython": 4.8,
    "arendst/Tasmota": 3.7,
    "home-assistant/operating-system": 7.1,
-   "project-chip/connectedhomeip": 6.3,
-   "mavlink/qgroundcontrol": 5.6,
+   "mavlink/qgroundcontrol": 5.8,
    "ArduPilot/MissionPlanner": 3.3,
-   "ArduPilot/MAVProxy": 4.2,
+   "ArduPilot/MAVProxy": 4.3,
    "esphome/esphome": 6.5,
    "LinuxCNC/linuxcnc": 4.5,
-   "zephyrproject-rtos/zephyr": 7.1,
+   "zephyrproject-rtos/zephyr": 8.1,
    "openthread/openthread": 9.6,
    "openwrt/openwrt": 5.7
   },
@@ -1743,7 +2661,6 @@
    "adafruit/circuitpython": "noreleases",
    "arendst/Tasmota": "none",
    "home-assistant/operating-system": "signed",
-   "project-chip/connectedhomeip": "noreleases",
    "mavlink/qgroundcontrol": "none",
    "ArduPilot/MissionPlanner": "none",
    "ArduPilot/MAVProxy": "none",

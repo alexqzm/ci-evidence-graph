@@ -30,7 +30,7 @@ def f(x):
 order = [n for t in ("device", "host", "source") for c in ("official", "dev", "unused")
          for n in R if RELEASE_TYPE[n] == t and CHANNEL[n] == c]
 out = ["| Проект | Тип, канал | Свидетельства конвейера | $\\ell(v_1)$; $\\ell(v_2)$; $\\ell(v_4)$ | $\\Delta_{\\min}$ |",
-       "|:------------------|:----------|:-----------------------------|:--------------|:------|"]
+       "|:------------------|:----------|:-----------------------------|:--------------|:----------|"]
 for n in order:
     d = R[n]
     ev = []
@@ -43,6 +43,7 @@ for n in order:
     p = d["profile"]["all"]
     lab = p["labels"]
     out.append(f"| {SHORT[n]} | {TY[RELEASE_TYPE[n]]}, {CH[CHANNEL[n]]} | {', '.join(ev) or '---'} | "
-               f"{f(lab['v1'])}; {f(lab['v2'])}; {f(lab['v4'])} | {p['min_add']['N']['size']}; {p['min_add']['B']['size']} |")
+               f"{f(lab['v1'])}; {f(lab['v2'])}; {f(lab['v4'])} | {p['min_add']['N']['size']}; {p['min_add']['B']['size']} "
+               f"({p['alt']['min_add']['N']['size']}; {p['alt']['min_add']['B']['size']}) |")
 (ROOT / "results/table3.md").write_text("\n".join(out) + "\n", encoding="utf-8")
 print("\n".join(out))

@@ -274,9 +274,9 @@
     {
      "u": ".github/workflows/nightly.yml:wled_build",
      "v": ".github/workflows/nightly.yml:nightly",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": ".github/workflows/nightly.yml:wled_build/build",
@@ -302,23 +302,23 @@
     {
      "u": ".github/workflows/nightly.yml:wled_build/get_default_envs",
      "v": ".github/workflows/nightly.yml:wled_build",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": ".github/workflows/nightly.yml:wled_build/build",
      "v": ".github/workflows/nightly.yml:wled_build",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": ".github/workflows/nightly.yml:wled_build/testCdata",
      "v": ".github/workflows/nightly.yml:wled_build",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "SRC",
@@ -330,23 +330,23 @@
     {
      "u": ".github/workflows/nightly.yml:wled_build/get_default_envs",
      "v": ".github/workflows/nightly.yml:wled_build/build",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/nightly.yml:wled_build/get_default_envs",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/nightly.yml:wled_build/testCdata",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "INU",
@@ -358,9 +358,9 @@
     {
      "u": ".github/workflows/release.yml:wled_build",
      "v": ".github/workflows/release.yml:release",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": ".github/workflows/release.yml:wled_build/build",
@@ -386,23 +386,23 @@
     {
      "u": ".github/workflows/release.yml:wled_build/get_default_envs",
      "v": ".github/workflows/release.yml:wled_build",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": ".github/workflows/release.yml:wled_build/build",
      "v": ".github/workflows/release.yml:wled_build",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": ".github/workflows/release.yml:wled_build/testCdata",
      "v": ".github/workflows/release.yml:wled_build",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "SRC",
@@ -414,23 +414,23 @@
     {
      "u": ".github/workflows/release.yml:wled_build/get_default_envs",
      "v": ".github/workflows/release.yml:wled_build/build",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/release.yml:wled_build/get_default_envs",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/release.yml:wled_build/testCdata",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "REL",
@@ -469,7 +469,7 @@
     ],
     "labels": {
      "v1": 0.8,
-     "v2": 0,
+     "v2": 0.1,
      "v3": 0,
      "v4": 0.3,
      "v5": 1.0
@@ -491,35 +491,16 @@
     "R_plus_demo_w": 0.248,
     "min_add": {
      "N": {
-      "size": 7,
+      "size": 6,
       "types": 6,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
         "s31",
         "s41",
         "s42"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
-        "s31",
-        "s41",
-        "s42"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s31",
-        "s41",
-        "s42",
-        "src-verify"
        ]
       ]
      },
@@ -536,28 +517,132 @@
       ]
      },
      "B_0.496": {
-      "size": 7,
-      "types": 7,
+      "size": 6,
+      "types": 6,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
-        "s31",
-        "s41",
-        "s42"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
         "s31",
         "s41",
         "s42"
        ]
       ]
+     }
+    },
+    "alt": {
+     "labels": {
+      "v1": 0.8,
+      "v2": 0.1,
+      "v3": 0.5,
+      "v4": 0.3,
+      "v5": 1.0
+     },
+     "R_plus": 0.012,
+     "R_plus_N": [
+      0.012,
+      0.2096
+     ],
+     "decisions": {
+      "N": "запрос свидетельств",
+      "B": "запрос свидетельств",
+      "B_0.496": "запрос свидетельств"
+     },
+     "min_add": {
+      "N": {
+       "size": 5,
+       "types": 5,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ]
+       ]
+      },
+      "B": {
+       "size": 3,
+       "types": 3,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s42"
+        ]
+       ]
+      },
+      "B_0.496": {
+       "size": 5,
+       "types": 5,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ]
+       ]
+      }
      }
     }
    },
@@ -577,7 +662,7 @@
     ],
     "labels": {
      "v1": 0.8,
-     "v2": 0,
+     "v2": 0.1,
      "v3": 0,
      "v4": 0.3,
      "v5": 1.0
@@ -599,35 +684,16 @@
     "R_plus_demo_w": 0.248,
     "min_add": {
      "N": {
-      "size": 7,
+      "size": 6,
       "types": 6,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
         "s31",
         "s41",
         "s42"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
-        "s31",
-        "s41",
-        "s42"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s31",
-        "s41",
-        "s42",
-        "src-verify"
        ]
       ]
      },
@@ -644,33 +710,137 @@
       ]
      },
      "B_0.496": {
-      "size": 7,
-      "types": 7,
+      "size": 6,
+      "types": 6,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
-        "s31",
-        "s41",
-        "s42"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
         "s31",
         "s41",
         "s42"
        ]
       ]
      }
+    },
+    "alt": {
+     "labels": {
+      "v1": 0.8,
+      "v2": 0.1,
+      "v3": 0.5,
+      "v4": 0.3,
+      "v5": 1.0
+     },
+     "R_plus": 0.012,
+     "R_plus_N": [
+      0.012,
+      0.2096
+     ],
+     "decisions": {
+      "N": "запрос свидетельств",
+      "B": "запрос свидетельств",
+      "B_0.496": "запрос свидетельств"
+     },
+     "min_add": {
+      "N": {
+       "size": 5,
+       "types": 5,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ]
+       ]
+      },
+      "B": {
+       "size": 3,
+       "types": 3,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s42"
+        ]
+       ]
+      },
+      "B_0.496": {
+       "size": 5,
+       "types": 5,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ]
+       ]
+      }
+     }
     }
    }
   },
-  "seconds": 0.0399,
+  "seconds": 0.044,
   "workflow_files": 8,
   "steps": 81,
   "group": "iot",
@@ -923,16 +1093,16 @@
     {
      "u": ".github/workflows/build-firmware.yaml:release",
      "v": ".github/workflows/build-firmware.yaml:build-firmware",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": ".github/workflows/build-firmware.yaml:generate-matrix",
      "v": ".github/workflows/build-firmware.yaml:build-firmware",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": ".github/workflows/build-firmware.yaml:build-firmware",
@@ -965,16 +1135,16 @@
     {
      "u": "SRC",
      "v": ".github/workflows/build-firmware.yaml:generate-matrix",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/build-firmware.yaml:release",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "INU",
@@ -1048,7 +1218,7 @@
     ],
     "labels": {
      "v1": 0.8,
-     "v2": 0,
+     "v2": 0.1,
      "v3": 0,
      "v4": 0.3,
      "v5": 1.0
@@ -1070,35 +1240,16 @@
     "R_plus_demo_w": 0.248,
     "min_add": {
      "N": {
-      "size": 7,
+      "size": 6,
       "types": 6,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
         "s31",
         "s41",
         "s42"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
-        "s31",
-        "s41",
-        "s42"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s31",
-        "s41",
-        "s42",
-        "src-verify"
        ]
       ]
      },
@@ -1115,28 +1266,132 @@
       ]
      },
      "B_0.496": {
-      "size": 7,
-      "types": 7,
+      "size": 6,
+      "types": 6,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
-        "s31",
-        "s41",
-        "s42"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
         "s31",
         "s41",
         "s42"
        ]
       ]
+     }
+    },
+    "alt": {
+     "labels": {
+      "v1": 0.8,
+      "v2": 0.1,
+      "v3": 0.5,
+      "v4": 0.3,
+      "v5": 1.0
+     },
+     "R_plus": 0.012,
+     "R_plus_N": [
+      0.012,
+      0.2096
+     ],
+     "decisions": {
+      "N": "запрос свидетельств",
+      "B": "запрос свидетельств",
+      "B_0.496": "запрос свидетельств"
+     },
+     "min_add": {
+      "N": {
+       "size": 5,
+       "types": 5,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ]
+       ]
+      },
+      "B": {
+       "size": 3,
+       "types": 3,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s42"
+        ]
+       ]
+      },
+      "B_0.496": {
+       "size": 5,
+       "types": 5,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ]
+       ]
+      }
      }
     }
    },
@@ -1156,7 +1411,7 @@
     ],
     "labels": {
      "v1": 0.8,
-     "v2": 0,
+     "v2": 0.1,
      "v3": 0,
      "v4": 0.3,
      "v5": 1.0
@@ -1178,35 +1433,16 @@
     "R_plus_demo_w": 0.248,
     "min_add": {
      "N": {
-      "size": 7,
+      "size": 6,
       "types": 6,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
         "s31",
         "s41",
         "s42"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
-        "s31",
-        "s41",
-        "s42"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s31",
-        "s41",
-        "s42",
-        "src-verify"
        ]
       ]
      },
@@ -1223,33 +1459,137 @@
       ]
      },
      "B_0.496": {
-      "size": 7,
-      "types": 7,
+      "size": 6,
+      "types": 6,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
-        "s31",
-        "s41",
-        "s42"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
         "s31",
         "s41",
         "s42"
        ]
       ]
      }
+    },
+    "alt": {
+     "labels": {
+      "v1": 0.8,
+      "v2": 0.1,
+      "v3": 0.5,
+      "v4": 0.3,
+      "v5": 1.0
+     },
+     "R_plus": 0.012,
+     "R_plus_N": [
+      0.012,
+      0.2096
+     ],
+     "decisions": {
+      "N": "запрос свидетельств",
+      "B": "запрос свидетельств",
+      "B_0.496": "запрос свидетельств"
+     },
+     "min_add": {
+      "N": {
+       "size": 5,
+       "types": 5,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ]
+       ]
+      },
+      "B": {
+       "size": 3,
+       "types": 3,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s42"
+        ]
+       ]
+      },
+      "B_0.496": {
+       "size": 5,
+       "types": 5,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ]
+       ]
+      }
+     }
     }
    }
   },
-  "seconds": 0.1808,
+  "seconds": 0.2857,
   "workflow_files": 35,
   "steps": 362,
   "group": "auto",
@@ -1461,9 +1801,9 @@
     {
      "u": "SRC",
      "v": ".github/workflows/firmware.yml:code-size-report",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "INU",
@@ -1503,9 +1843,9 @@
     {
      "u": "SRC",
      "v": ".github/workflows/firmware.yml:development-release",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "INP",
@@ -1545,9 +1885,9 @@
     {
      "u": "SRC",
      "v": ".github/workflows/firmware.yml:stable-release",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "INP",
@@ -1619,7 +1959,7 @@
     "evidence": [],
     "labels": {
      "v1": 0.8,
-     "v2": 0,
+     "v2": 0.1,
      "v3": 0,
      "v4": 0,
      "v5": 1.0
@@ -1641,11 +1981,10 @@
     "R_plus_demo_w": 0.2,
     "min_add": {
      "N": {
-      "size": 8,
+      "size": 7,
       "types": 7,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
@@ -1653,26 +1992,6 @@
         "s41",
         "s42",
         "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
-        "s31",
-        "s41",
-        "s42",
-        "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s31",
-        "s41",
-        "s42",
-        "s43",
-        "src-verify"
        ]
       ]
      },
@@ -1697,30 +2016,182 @@
       ]
      },
      "B_0.496": {
-      "size": 8,
-      "types": 8,
+      "size": 7,
+      "types": 7,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
-        "s31",
-        "s41",
-        "s42",
-        "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
         "s31",
         "s41",
         "s42",
         "s43"
        ]
       ]
+     }
+    },
+    "alt": {
+     "labels": {
+      "v1": 0.8,
+      "v2": 0.1,
+      "v3": 0.5,
+      "v4": 0,
+      "v5": 1.0
+     },
+     "R_plus": 0.0,
+     "R_plus_N": [
+      0.0,
+      0.2
+     ],
+     "decisions": {
+      "N": "запрос свидетельств",
+      "B": "запрос свидетельств",
+      "B_0.496": "запрос свидетельств"
+     },
+     "min_add": {
+      "N": {
+       "size": 6,
+       "types": 6,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ]
+       ]
+      },
+      "B": {
+       "size": 4,
+       "types": 4,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s41",
+         "s42"
+        ],
+        [
+         "s22",
+         "s23",
+         "s42",
+         "s43"
+        ]
+       ]
+      },
+      "B_0.496": {
+       "size": 6,
+       "types": 6,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ]
+       ]
+      }
      }
     }
    },
@@ -1738,7 +2209,7 @@
     "evidence": [],
     "labels": {
      "v1": 0.8,
-     "v2": 0,
+     "v2": 0.1,
      "v3": 0,
      "v4": 0,
      "v5": 1.0
@@ -1760,11 +2231,10 @@
     "R_plus_demo_w": 0.2,
     "min_add": {
      "N": {
-      "size": 8,
+      "size": 7,
       "types": 7,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
@@ -1772,26 +2242,6 @@
         "s41",
         "s42",
         "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
-        "s31",
-        "s41",
-        "s42",
-        "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s31",
-        "s41",
-        "s42",
-        "s43",
-        "src-verify"
        ]
       ]
      },
@@ -1816,24 +2266,13 @@
       ]
      },
      "B_0.496": {
-      "size": 8,
-      "types": 8,
+      "size": 7,
+      "types": 7,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
-        "s31",
-        "s41",
-        "s42",
-        "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
         "s31",
         "s41",
         "s42",
@@ -1841,10 +2280,173 @@
        ]
       ]
      }
+    },
+    "alt": {
+     "labels": {
+      "v1": 0.8,
+      "v2": 0.1,
+      "v3": 0.5,
+      "v4": 0,
+      "v5": 1.0
+     },
+     "R_plus": 0.0,
+     "R_plus_N": [
+      0.0,
+      0.2
+     ],
+     "decisions": {
+      "N": "запрос свидетельств",
+      "B": "запрос свидетельств",
+      "B_0.496": "запрос свидетельств"
+     },
+     "min_add": {
+      "N": {
+       "size": 6,
+       "types": 6,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ]
+       ]
+      },
+      "B": {
+       "size": 4,
+       "types": 4,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s41",
+         "s42"
+        ],
+        [
+         "s22",
+         "s23",
+         "s42",
+         "s43"
+        ]
+       ]
+      },
+      "B_0.496": {
+       "size": 6,
+       "types": 6,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ]
+       ]
+      }
+     }
     }
    }
   },
-  "seconds": 0.0233,
+  "seconds": 0.0251,
   "workflow_files": 7,
   "steps": 47,
   "group": "iot",
@@ -2040,9 +2642,9 @@
     {
      "u": "SRC",
      "v": ".github/workflows/release.yml:upload",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "INP",
@@ -2054,16 +2656,16 @@
     {
      "u": ".github/workflows/release.yml:release",
      "v": ".github/workflows/release.yml:upload",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": ".github/workflows/release.yml:read_targets_from_file",
      "v": ".github/workflows/release.yml:upload",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": ".github/workflows/release.yml:upload",
@@ -2107,7 +2709,7 @@
     "evidence": [],
     "labels": {
      "v1": 0.8,
-     "v2": 0,
+     "v2": 0.1,
      "v3": 0,
      "v4": 0,
      "v5": 1.0
@@ -2129,11 +2731,10 @@
     "R_plus_demo_w": 0.2,
     "min_add": {
      "N": {
-      "size": 8,
+      "size": 7,
       "types": 7,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
@@ -2141,26 +2742,6 @@
         "s41",
         "s42",
         "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
-        "s31",
-        "s41",
-        "s42",
-        "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s31",
-        "s41",
-        "s42",
-        "s43",
-        "src-verify"
        ]
       ]
      },
@@ -2185,30 +2766,182 @@
       ]
      },
      "B_0.496": {
-      "size": 8,
-      "types": 8,
+      "size": 7,
+      "types": 7,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
-        "s31",
-        "s41",
-        "s42",
-        "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
         "s31",
         "s41",
         "s42",
         "s43"
        ]
       ]
+     }
+    },
+    "alt": {
+     "labels": {
+      "v1": 0.8,
+      "v2": 0.1,
+      "v3": 0.5,
+      "v4": 0,
+      "v5": 1.0
+     },
+     "R_plus": 0.0,
+     "R_plus_N": [
+      0.0,
+      0.2
+     ],
+     "decisions": {
+      "N": "запрос свидетельств",
+      "B": "запрос свидетельств",
+      "B_0.496": "запрос свидетельств"
+     },
+     "min_add": {
+      "N": {
+       "size": 6,
+       "types": 6,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ]
+       ]
+      },
+      "B": {
+       "size": 4,
+       "types": 4,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s41",
+         "s42"
+        ],
+        [
+         "s22",
+         "s23",
+         "s42",
+         "s43"
+        ]
+       ]
+      },
+      "B_0.496": {
+       "size": 6,
+       "types": 6,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ]
+       ]
+      }
      }
     }
    },
@@ -2226,7 +2959,7 @@
     "evidence": [],
     "labels": {
      "v1": 0.8,
-     "v2": 0,
+     "v2": 0.1,
      "v3": 0,
      "v4": 0,
      "v5": 1.0
@@ -2248,11 +2981,10 @@
     "R_plus_demo_w": 0.2,
     "min_add": {
      "N": {
-      "size": 8,
+      "size": 7,
       "types": 7,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
@@ -2260,26 +2992,6 @@
         "s41",
         "s42",
         "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
-        "s31",
-        "s41",
-        "s42",
-        "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s31",
-        "s41",
-        "s42",
-        "s43",
-        "src-verify"
        ]
       ]
      },
@@ -2304,24 +3016,13 @@
       ]
      },
      "B_0.496": {
-      "size": 8,
-      "types": 8,
+      "size": 7,
+      "types": 7,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
-        "s31",
-        "s41",
-        "s42",
-        "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
         "s31",
         "s41",
         "s42",
@@ -2329,10 +3030,173 @@
        ]
       ]
      }
+    },
+    "alt": {
+     "labels": {
+      "v1": 0.8,
+      "v2": 0.1,
+      "v3": 0.5,
+      "v4": 0,
+      "v5": 1.0
+     },
+     "R_plus": 0.0,
+     "R_plus_N": [
+      0.0,
+      0.2
+     ],
+     "decisions": {
+      "N": "запрос свидетельств",
+      "B": "запрос свидетельств",
+      "B_0.496": "запрос свидетельств"
+     },
+     "min_add": {
+      "N": {
+       "size": 6,
+       "types": 6,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ]
+       ]
+      },
+      "B": {
+       "size": 4,
+       "types": 4,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s41",
+         "s42"
+        ],
+        [
+         "s22",
+         "s23",
+         "s42",
+         "s43"
+        ]
+       ]
+      },
+      "B_0.496": {
+       "size": 6,
+       "types": 6,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ]
+       ]
+      }
+     }
     }
    }
   },
-  "seconds": 0.0109,
+  "seconds": 0.0121,
   "workflow_files": 2,
   "steps": 17,
   "group": "autopilot",
@@ -2761,9 +3625,9 @@
     {
      "u": "SRC",
      "v": ".github/workflows/linux.yml:check-docker-changes",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "INP",
@@ -2796,16 +3660,16 @@
     {
      "u": ".github/workflows/linux.yml:check-docker-changes",
      "v": ".github/workflows/linux.yml:deb-package",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": ".github/workflows/linux.yml:update-docker-images",
      "v": ".github/workflows/linux.yml:deb-package",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": ".github/workflows/linux.yml:deb-package",
@@ -2852,16 +3716,16 @@
     {
      "u": ".github/workflows/linux.yml:check-docker-changes",
      "v": ".github/workflows/linux.yml:dockcross-linux",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": ".github/workflows/linux.yml:update-docker-images",
      "v": ".github/workflows/linux.yml:dockcross-linux",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": ".github/workflows/linux.yml:dockcross-linux",
@@ -2929,37 +3793,37 @@
     {
      "u": ".github/workflows/linux.yml:check-docker-changes",
      "v": ".github/workflows/linux.yml:ubuntu-superbuild",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": ".github/workflows/linux.yml:update-docker-images",
      "v": ".github/workflows/linux.yml:ubuntu-superbuild",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": ".github/workflows/linux.yml:check-docker-changes",
      "v": ".github/workflows/linux.yml:update-docker-images",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": ".github/workflows/linux.yml:update-docker-images/determine-docker-tag",
      "v": ".github/workflows/linux.yml:update-docker-images",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": ".github/workflows/linux.yml:update-docker-images/build-docker-images",
      "v": ".github/workflows/linux.yml:update-docker-images",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "SRC",
@@ -2978,16 +3842,16 @@
     {
      "u": ".github/workflows/linux.yml:update-docker-images/determine-docker-tag",
      "v": ".github/workflows/linux.yml:update-docker-images/build-docker-images",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": ".github/workflows/linux.yml:check-docker-changes",
      "v": ".github/workflows/linux.yml:update-docker-images/determine-docker-tag",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "SRC",
@@ -3006,9 +3870,9 @@
     {
      "u": "SRC",
      "v": ".github/workflows/macos.yml:iOS-XCFramework",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "INU",
@@ -3279,7 +4143,7 @@
     ],
     "labels": {
      "v1": 0.8,
-     "v2": 0,
+     "v2": 0.1,
      "v3": 0,
      "v4": 0.7,
      "v5": 1.0
@@ -3301,32 +4165,15 @@
     "R_plus_demo_w": 0.312,
     "min_add": {
      "N": {
-      "size": 6,
+      "size": 5,
       "types": 5,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
         "s31",
         "s41"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
-        "s31",
-        "s41"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s31",
-        "s41",
-        "src-verify"
        ]
       ]
      },
@@ -3342,26 +4189,120 @@
       ]
      },
      "B_0.496": {
-      "size": 6,
-      "types": 6,
+      "size": 5,
+      "types": 5,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
-        "s31",
-        "s41"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
         "s31",
         "s41"
        ]
       ]
+     }
+    },
+    "alt": {
+     "labels": {
+      "v1": 0.8,
+      "v2": 0.1,
+      "v3": 0.5,
+      "v4": 0.7,
+      "v5": 1.0
+     },
+     "R_plus": 0.028,
+     "R_plus_N": [
+      0.028,
+      0.2224
+     ],
+     "decisions": {
+      "N": "запрос свидетельств",
+      "B": "запрос свидетельств",
+      "B_0.496": "запрос свидетельств"
+     },
+     "min_add": {
+      "N": {
+       "size": 4,
+       "types": 4,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41"
+        ]
+       ]
+      },
+      "B": {
+       "size": 2,
+       "types": 2,
+       "sets": [
+        [
+         "s22",
+         "s23"
+        ]
+       ]
+      },
+      "B_0.496": {
+       "size": 4,
+       "types": 4,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41"
+        ]
+       ]
+      }
      }
     }
    },
@@ -3381,7 +4322,7 @@
     ],
     "labels": {
      "v1": 0.8,
-     "v2": 0,
+     "v2": 0.1,
      "v3": 0,
      "v4": 0.3,
      "v5": 1.0
@@ -3403,35 +4344,16 @@
     "R_plus_demo_w": 0.248,
     "min_add": {
      "N": {
-      "size": 7,
+      "size": 6,
       "types": 6,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
         "s31",
         "s41",
         "s42"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
-        "s31",
-        "s41",
-        "s42"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s31",
-        "s41",
-        "s42",
-        "src-verify"
        ]
       ]
      },
@@ -3448,33 +4370,137 @@
       ]
      },
      "B_0.496": {
-      "size": 7,
-      "types": 7,
+      "size": 6,
+      "types": 6,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
-        "s31",
-        "s41",
-        "s42"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
         "s31",
         "s41",
         "s42"
        ]
       ]
      }
+    },
+    "alt": {
+     "labels": {
+      "v1": 0.8,
+      "v2": 0.1,
+      "v3": 0.5,
+      "v4": 0.3,
+      "v5": 1.0
+     },
+     "R_plus": 0.012,
+     "R_plus_N": [
+      0.012,
+      0.2096
+     ],
+     "decisions": {
+      "N": "запрос свидетельств",
+      "B": "запрос свидетельств",
+      "B_0.496": "запрос свидетельств"
+     },
+     "min_add": {
+      "N": {
+       "size": 5,
+       "types": 5,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ]
+       ]
+      },
+      "B": {
+       "size": 3,
+       "types": 3,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s42"
+        ]
+       ]
+      },
+      "B_0.496": {
+       "size": 5,
+       "types": 5,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ]
+       ]
+      }
+     }
     }
    }
   },
-  "seconds": 0.1457,
+  "seconds": 0.1499,
   "workflow_files": 9,
   "steps": 359,
   "group": "gcs",
@@ -3669,9 +4695,9 @@
     {
      "u": ".github/workflows/workflow.yaml:refs",
      "v": ".github/workflows/workflow.yaml:build",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "SRC",
@@ -3690,9 +4716,9 @@
     {
      "u": ".github/workflows/workflow.yaml:refs",
      "v": ".github/workflows/workflow.yaml:build2",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "SRC",
@@ -3711,16 +4737,16 @@
     {
      "u": ".github/workflows/workflow.yaml:refs",
      "v": ".github/workflows/workflow.yaml:build_idf",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/workflow.yaml:refs",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "INU",
@@ -3757,7 +4783,7 @@
     "evidence": [],
     "labels": {
      "v1": 0.8,
-     "v2": 0,
+     "v2": 0.1,
      "v3": 0,
      "v4": 0,
      "v5": 1.0
@@ -3779,11 +4805,10 @@
     "R_plus_demo_w": 0.2,
     "min_add": {
      "N": {
-      "size": 8,
+      "size": 7,
       "types": 7,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
@@ -3791,26 +4816,6 @@
         "s41",
         "s42",
         "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
-        "s31",
-        "s41",
-        "s42",
-        "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s31",
-        "s41",
-        "s42",
-        "s43",
-        "src-verify"
        ]
       ]
      },
@@ -3835,30 +4840,182 @@
       ]
      },
      "B_0.496": {
-      "size": 8,
-      "types": 8,
+      "size": 7,
+      "types": 7,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
-        "s31",
-        "s41",
-        "s42",
-        "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
         "s31",
         "s41",
         "s42",
         "s43"
        ]
       ]
+     }
+    },
+    "alt": {
+     "labels": {
+      "v1": 0.8,
+      "v2": 0.1,
+      "v3": 0.5,
+      "v4": 0,
+      "v5": 1.0
+     },
+     "R_plus": 0.0,
+     "R_plus_N": [
+      0.0,
+      0.2
+     ],
+     "decisions": {
+      "N": "запрос свидетельств",
+      "B": "запрос свидетельств",
+      "B_0.496": "запрос свидетельств"
+     },
+     "min_add": {
+      "N": {
+       "size": 6,
+       "types": 6,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ]
+       ]
+      },
+      "B": {
+       "size": 4,
+       "types": 4,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s41",
+         "s42"
+        ],
+        [
+         "s22",
+         "s23",
+         "s42",
+         "s43"
+        ]
+       ]
+      },
+      "B_0.496": {
+       "size": 6,
+       "types": 6,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ]
+       ]
+      }
      }
     }
    },
@@ -3876,7 +5033,7 @@
     "evidence": [],
     "labels": {
      "v1": 0.8,
-     "v2": 0,
+     "v2": 0.1,
      "v3": 0,
      "v4": 0,
      "v5": 1.0
@@ -3898,11 +5055,10 @@
     "R_plus_demo_w": 0.2,
     "min_add": {
      "N": {
-      "size": 8,
+      "size": 7,
       "types": 7,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
@@ -3910,26 +5066,6 @@
         "s41",
         "s42",
         "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
-        "s31",
-        "s41",
-        "s42",
-        "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s31",
-        "s41",
-        "s42",
-        "s43",
-        "src-verify"
        ]
       ]
      },
@@ -3954,24 +5090,13 @@
       ]
      },
      "B_0.496": {
-      "size": 8,
-      "types": 8,
+      "size": 7,
+      "types": 7,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
-        "s31",
-        "s41",
-        "s42",
-        "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
         "s31",
         "s41",
         "s42",
@@ -3979,10 +5104,173 @@
        ]
       ]
      }
+    },
+    "alt": {
+     "labels": {
+      "v1": 0.8,
+      "v2": 0.1,
+      "v3": 0.5,
+      "v4": 0,
+      "v5": 1.0
+     },
+     "R_plus": 0.0,
+     "R_plus_N": [
+      0.0,
+      0.2
+     ],
+     "decisions": {
+      "N": "запрос свидетельств",
+      "B": "запрос свидетельств",
+      "B_0.496": "запрос свидетельств"
+     },
+     "min_add": {
+      "N": {
+       "size": 6,
+       "types": 6,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ]
+       ]
+      },
+      "B": {
+       "size": 4,
+       "types": 4,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s41",
+         "s42"
+        ],
+        [
+         "s22",
+         "s23",
+         "s42",
+         "s43"
+        ]
+       ]
+      },
+      "B_0.496": {
+       "size": 6,
+       "types": 6,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ]
+       ]
+      }
+     }
     }
    }
   },
-  "seconds": 0.0281,
+  "seconds": 0.032,
   "workflow_files": 1,
   "steps": 44,
   "group": "iot",
@@ -4220,7 +5508,7 @@
     ],
     "labels": {
      "v1": 1.0,
-     "v2": 0,
+     "v2": 0.1,
      "v3": 0,
      "v4": 0.3,
      "v5": 1.0
@@ -4280,6 +5568,67 @@
         "s42"
        ]
       ]
+     }
+    },
+    "alt": {
+     "labels": {
+      "v1": 1.0,
+      "v2": 0.1,
+      "v3": 0.5,
+      "v4": 0.3,
+      "v5": 1.0
+     },
+     "R_plus": 0.015,
+     "R_plus_N": [
+      0.015,
+      0.212
+     ],
+     "decisions": {
+      "N": "запрос свидетельств",
+      "B": "запрос свидетельств",
+      "B_0.496": "запрос свидетельств"
+     },
+     "min_add": {
+      "N": {
+       "size": 4,
+       "types": 4,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ]
+       ]
+      },
+      "B": {
+       "size": 3,
+       "types": 3,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s42"
+        ],
+        [
+         "s22",
+         "s31",
+         "s42"
+        ]
+       ]
+      },
+      "B_0.496": {
+       "size": 4,
+       "types": 4,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ]
+       ]
+      }
      }
     }
    },
@@ -4300,7 +5649,7 @@
     ],
     "labels": {
      "v1": 1.0,
-     "v2": 0,
+     "v2": 0.1,
      "v3": 0,
      "v4": 0.3,
      "v5": 1.0
@@ -4361,10 +5710,71 @@
        ]
       ]
      }
+    },
+    "alt": {
+     "labels": {
+      "v1": 1.0,
+      "v2": 0.1,
+      "v3": 0.5,
+      "v4": 0.3,
+      "v5": 1.0
+     },
+     "R_plus": 0.015,
+     "R_plus_N": [
+      0.015,
+      0.212
+     ],
+     "decisions": {
+      "N": "запрос свидетельств",
+      "B": "запрос свидетельств",
+      "B_0.496": "запрос свидетельств"
+     },
+     "min_add": {
+      "N": {
+       "size": 4,
+       "types": 4,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ]
+       ]
+      },
+      "B": {
+       "size": 3,
+       "types": 3,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s42"
+        ],
+        [
+         "s22",
+         "s31",
+         "s42"
+        ]
+       ]
+      },
+      "B_0.496": {
+       "size": 4,
+       "types": 4,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s42"
+        ]
+       ]
+      }
+     }
     }
    }
   },
-  "seconds": 0.0266,
+  "seconds": 0.0277,
   "workflow_files": 10,
   "steps": 75,
   "group": "iot",
@@ -4736,9 +6146,9 @@
     {
      "u": ".github/workflows/final_ci.yml:architecture-packages",
      "v": ".github/workflows/final_ci.yml:x20",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": ".github/workflows/final_ci.yml:x20",
@@ -4750,9 +6160,9 @@
     {
      "u": "SRC",
      "v": ".github/workflows/prepare_cross_sysroots.yml:sysroot",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "INU",
@@ -4821,17 +6231,17 @@
     ],
     "labels": {
      "v1": 1.0,
-     "v2": 0,
+     "v2": 0.1,
      "v3": 0.5,
      "v4": 0.3,
      "v5": 1.0
     },
-    "R_plus": 0.0,
-    "R_plus_min": 0.0,
-    "R_plus_max": 0.2,
+    "R_plus": 0.015,
+    "R_plus_min": 0.015,
+    "R_plus_max": 0.212,
     "R_plus_box": [
-     0.0,
-     0.2672
+     0.015,
+     0.2749
     ],
     "gate": null,
     "decision_stand": "запрос свидетельств",
@@ -4840,7 +6250,7 @@
      "B": "запрос свидетельств",
      "B_0.496": "запрос свидетельств"
     },
-    "R_plus_demo_w": 0.248,
+    "R_plus_demo_w": 0.2576,
     "min_add": {
      "N": {
       "size": 5,
@@ -4878,6 +6288,59 @@
         "s42"
        ]
       ]
+     }
+    },
+    "alt": {
+     "labels": {
+      "v1": 1.0,
+      "v2": 0.1,
+      "v3": 1.0,
+      "v4": 0.3,
+      "v5": 1.0
+     },
+     "R_plus": 0.03,
+     "R_plus_N": [
+      0.03,
+      0.224
+     ],
+     "decisions": {
+      "N": "запрос свидетельств",
+      "B": "запрос свидетельств",
+      "B_0.496": "запрос свидетельств"
+     },
+     "min_add": {
+      "N": {
+       "size": 3,
+       "types": 3,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s42"
+        ]
+       ]
+      },
+      "B": {
+       "size": 2,
+       "types": 2,
+       "sets": [
+        [
+         "s22",
+         "s42"
+        ]
+       ]
+      },
+      "B_0.496": {
+       "size": 3,
+       "types": 3,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s42"
+        ]
+       ]
+      }
      }
     }
    },
@@ -4899,17 +6362,17 @@
     ],
     "labels": {
      "v1": 1.0,
-     "v2": 0,
+     "v2": 0.1,
      "v3": 0.5,
      "v4": 0.3,
      "v5": 1.0
     },
-    "R_plus": 0.0,
-    "R_plus_min": 0.0,
-    "R_plus_max": 0.2,
+    "R_plus": 0.015,
+    "R_plus_min": 0.015,
+    "R_plus_max": 0.212,
     "R_plus_box": [
-     0.0,
-     0.2672
+     0.015,
+     0.2749
     ],
     "gate": null,
     "decision_stand": "запрос свидетельств",
@@ -4918,7 +6381,7 @@
      "B": "запрос свидетельств",
      "B_0.496": "запрос свидетельств"
     },
-    "R_plus_demo_w": 0.248,
+    "R_plus_demo_w": 0.2576,
     "min_add": {
      "N": {
       "size": 5,
@@ -4957,10 +6420,63 @@
        ]
       ]
      }
+    },
+    "alt": {
+     "labels": {
+      "v1": 1.0,
+      "v2": 0.1,
+      "v3": 1.0,
+      "v4": 0.3,
+      "v5": 1.0
+     },
+     "R_plus": 0.03,
+     "R_plus_N": [
+      0.03,
+      0.224
+     ],
+     "decisions": {
+      "N": "запрос свидетельств",
+      "B": "запрос свидетельств",
+      "B_0.496": "запрос свидетельств"
+     },
+     "min_add": {
+      "N": {
+       "size": 3,
+       "types": 3,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s42"
+        ]
+       ]
+      },
+      "B": {
+       "size": 2,
+       "types": 2,
+       "sets": [
+        [
+         "s22",
+         "s42"
+        ]
+       ]
+      },
+      "B_0.496": {
+       "size": 3,
+       "types": 3,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s42"
+        ]
+       ]
+      }
+     }
     }
    }
   },
-  "seconds": 0.104,
+  "seconds": 0.1107,
   "workflow_files": 17,
   "steps": 199,
   "group": "autopilot",
@@ -5120,9 +6636,9 @@
     {
      "u": "SRC",
      "v": ".github/workflows/ble-test.yml:collect-tests",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     },
     {
      "u": "SRC",
@@ -5141,9 +6657,9 @@
     {
      "u": ".github/workflows/ble-test.yml:collect-tests",
      "v": ".github/workflows/ble-test.yml:run-tests",
-     "t": 0,
+     "t": 1,
      "c": 0,
-     "class": 2
+     "class": 3
     }
    ]
   },
@@ -5173,7 +6689,7 @@
     "evidence": [],
     "labels": {
      "v1": 0.8,
-     "v2": 0,
+     "v2": 0.1,
      "v3": 0,
      "v4": 0,
      "v5": 1.0
@@ -5195,11 +6711,10 @@
     "R_plus_demo_w": 0.2,
     "min_add": {
      "N": {
-      "size": 8,
+      "size": 7,
       "types": 7,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
@@ -5207,26 +6722,6 @@
         "s41",
         "s42",
         "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
-        "s31",
-        "s41",
-        "s42",
-        "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s31",
-        "s41",
-        "s42",
-        "s43",
-        "src-verify"
        ]
       ]
      },
@@ -5251,30 +6746,182 @@
       ]
      },
      "B_0.496": {
-      "size": 8,
-      "types": 8,
+      "size": 7,
+      "types": 7,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
-        "s31",
-        "s41",
-        "s42",
-        "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
         "s31",
         "s41",
         "s42",
         "s43"
        ]
       ]
+     }
+    },
+    "alt": {
+     "labels": {
+      "v1": 0.8,
+      "v2": 0.1,
+      "v3": 0.5,
+      "v4": 0,
+      "v5": 1.0
+     },
+     "R_plus": 0.0,
+     "R_plus_N": [
+      0.0,
+      0.2
+     ],
+     "decisions": {
+      "N": "запрос свидетельств",
+      "B": "запрос свидетельств",
+      "B_0.496": "запрос свидетельств"
+     },
+     "min_add": {
+      "N": {
+       "size": 6,
+       "types": 6,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ]
+       ]
+      },
+      "B": {
+       "size": 4,
+       "types": 4,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s41",
+         "s42"
+        ],
+        [
+         "s22",
+         "s23",
+         "s42",
+         "s43"
+        ]
+       ]
+      },
+      "B_0.496": {
+       "size": 6,
+       "types": 6,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ]
+       ]
+      }
      }
     }
    },
@@ -5292,7 +6939,7 @@
     "evidence": [],
     "labels": {
      "v1": 0.8,
-     "v2": 0,
+     "v2": 0.1,
      "v3": 0,
      "v4": 0,
      "v5": 1.0
@@ -5314,11 +6961,10 @@
     "R_plus_demo_w": 0.2,
     "min_add": {
      "N": {
-      "size": 8,
+      "size": 7,
       "types": 7,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
@@ -5326,26 +6972,6 @@
         "s41",
         "s42",
         "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
-        "s31",
-        "s41",
-        "s42",
-        "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s31",
-        "s41",
-        "s42",
-        "s43",
-        "src-verify"
        ]
       ]
      },
@@ -5370,24 +6996,13 @@
       ]
      },
      "B_0.496": {
-      "size": 8,
-      "types": 8,
+      "size": 7,
+      "types": 7,
       "sets": [
        [
-        "s13",
         "s21",
         "s22",
         "s23",
-        "s31",
-        "s41",
-        "s42",
-        "s43"
-       ],
-       [
-        "s21",
-        "s22",
-        "s23",
-        "s24",
         "s31",
         "s41",
         "s42",
@@ -5395,10 +7010,173 @@
        ]
       ]
      }
+    },
+    "alt": {
+     "labels": {
+      "v1": 0.8,
+      "v2": 0.1,
+      "v3": 0.5,
+      "v4": 0,
+      "v5": 1.0
+     },
+     "R_plus": 0.0,
+     "R_plus_N": [
+      0.0,
+      0.2
+     ],
+     "decisions": {
+      "N": "запрос свидетельств",
+      "B": "запрос свидетельств",
+      "B_0.496": "запрос свидетельств"
+     },
+     "min_add": {
+      "N": {
+       "size": 6,
+       "types": 6,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ]
+       ]
+      },
+      "B": {
+       "size": 4,
+       "types": 4,
+       "sets": [
+        [
+         "s22",
+         "s23",
+         "s41",
+         "s42"
+        ],
+        [
+         "s22",
+         "s23",
+         "s42",
+         "s43"
+        ]
+       ]
+      },
+      "B_0.496": {
+       "size": 6,
+       "types": 6,
+       "sets": [
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s13",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s31",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s23",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s21",
+         "s22",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ],
+        [
+         "s22",
+         "s23",
+         "s31",
+         "s41",
+         "s42",
+         "s43"
+        ]
+       ]
+      }
+     }
     }
    }
   },
-  "seconds": 0.039,
+  "seconds": 0.0409,
   "workflow_files": 9,
   "steps": 70,
   "group": "iot",

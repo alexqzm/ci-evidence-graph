@@ -20,13 +20,13 @@
   ".github/workflows/selftest.yml:demo-app/rebuild"
  ],
  "evidence": {
-  "s41": {
+  "s13": {
    "jobs": [
     ".github/workflows/selftest.yml:demo-app/analyze"
    ],
    "dependent": []
   },
-  "s13": {
+  "s41": {
    "jobs": [
     ".github/workflows/selftest.yml:demo-app/analyze"
    ],
@@ -269,9 +269,9 @@
    {
     "u": "SRC",
     "v": ".github/workflows/selftest.yml:demo-app/analyze",
-    "t": 0,
+    "t": 1,
     "c": 0,
-    "class": 2
+    "class": 3
    },
    {
     "u": "INP",
@@ -311,9 +311,9 @@
    {
     "u": ".github/workflows/selftest.yml:demo-app/analyze",
     "v": ".github/workflows/selftest.yml:demo-app/build",
-    "t": 0,
+    "t": 1,
     "c": 0,
-    "class": 2
+    "class": 3
    },
    {
     "u": "SRC",
@@ -339,16 +339,16 @@
    {
     "u": ".github/workflows/selftest.yml:demo-app/analyze",
     "v": ".github/workflows/selftest.yml:demo-app/rebuild",
-    "t": 0,
+    "t": 1,
     "c": 0,
-    "class": 2
+    "class": 3
    },
    {
     "u": "SRC",
     "v": ".github/workflows/selftest.yml:demo-app/report",
-    "t": 0,
+    "t": 1,
     "c": 0,
-    "class": 2
+    "class": 3
    },
    {
     "u": "INP",
@@ -423,9 +423,9 @@
    {
     "u": "SRC",
     "v": ".github/workflows/selftest.yml:demo-app/verify",
-    "t": 0,
+    "t": 1,
     "c": 0,
-    "class": 2
+    "class": 3
    },
    {
     "u": "INP",
@@ -504,17 +504,17 @@
    ],
    "labels": {
     "v1": 1.0,
-    "v2": 0.6,
+    "v2": 0.7,
     "v3": 0.5,
     "v4": 0.6,
     "v5": 1.0
    },
-   "R_plus": 0.18,
-   "R_plus_min": 0.18,
-   "R_plus_max": 0.344,
+   "R_plus": 0.21,
+   "R_plus_min": 0.21,
+   "R_plus_max": 0.368,
    "R_plus_box": [
-    0.18,
-    0.4266
+    0.21,
+    0.4419
    ],
    "gate": null,
    "decision_stand": "запрос свидетельств",
@@ -523,15 +523,14 @@
     "B": "запрос свидетельств",
     "B_0.496": "запрос свидетельств"
    },
-   "R_plus_demo_w": 0.4112,
+   "R_plus_demo_w": 0.4304,
    "min_add": {
     "N": {
-     "size": 3,
-     "types": 3,
+     "size": 2,
+     "types": 2,
      "sets": [
       [
        "s21",
-       "s24",
        "s42"
       ]
      ]
@@ -546,15 +545,62 @@
      ]
     },
     "B_0.496": {
-     "size": 3,
-     "types": 3,
+     "size": 2,
+     "types": 2,
      "sets": [
       [
        "s21",
-       "s24",
        "s42"
       ]
      ]
+    }
+   },
+   "alt": {
+    "labels": {
+     "v1": 1.0,
+     "v2": 0.7,
+     "v3": 1.0,
+     "v4": 0.6,
+     "v5": 1.0
+    },
+    "R_plus": 0.42,
+    "R_plus_N": [
+     0.42,
+     0.536
+    ],
+    "decisions": {
+     "N": "запрос свидетельств",
+     "B": "запрос свидетельств",
+     "B_0.496": "запрос свидетельств"
+    },
+    "min_add": {
+     "N": {
+      "size": 1,
+      "types": 1,
+      "sets": [
+       [
+        "s42"
+       ]
+      ]
+     },
+     "B": {
+      "size": 1,
+      "types": 1,
+      "sets": [
+       [
+        "s42"
+       ]
+      ]
+     },
+     "B_0.496": {
+      "size": 1,
+      "types": 1,
+      "sets": [
+       [
+        "s42"
+       ]
+      ]
+     }
     }
    }
   },
@@ -578,17 +624,17 @@
    ],
    "labels": {
     "v1": 1.0,
-    "v2": 0.3,
+    "v2": 0.4,
     "v3": 0.5,
     "v4": 0.6,
     "v5": 1.0
    },
-   "R_plus": 0.09,
-   "R_plus_min": 0.09,
-   "R_plus_max": 0.272,
+   "R_plus": 0.12,
+   "R_plus_min": 0.12,
+   "R_plus_max": 0.296,
    "R_plus_box": [
-    0.09,
-    0.3805
+    0.12,
+    0.3958
    ],
    "gate": null,
    "decision_stand": "запрос свидетельств",
@@ -597,16 +643,15 @@
     "B": "запрос свидетельств",
     "B_0.496": "запрос свидетельств"
    },
-   "R_plus_demo_w": 0.3536,
+   "R_plus_demo_w": 0.3728,
    "min_add": {
     "N": {
-     "size": 4,
-     "types": 4,
+     "size": 3,
+     "types": 3,
      "sets": [
       [
        "s21",
        "s22",
-       "s24",
        "s42"
       ]
      ]
@@ -622,21 +667,71 @@
      ]
     },
     "B_0.496": {
-     "size": 4,
-     "types": 4,
+     "size": 3,
+     "types": 3,
      "sets": [
       [
        "s21",
        "s22",
-       "s24",
        "s42"
       ]
      ]
     }
+   },
+   "alt": {
+    "labels": {
+     "v1": 1.0,
+     "v2": 0.4,
+     "v3": 1.0,
+     "v4": 0.6,
+     "v5": 1.0
+    },
+    "R_plus": 0.24,
+    "R_plus_N": [
+     0.24,
+     0.392
+    ],
+    "decisions": {
+     "N": "запрос свидетельств",
+     "B": "запрос свидетельств",
+     "B_0.496": "запрос свидетельств"
+    },
+    "min_add": {
+     "N": {
+      "size": 2,
+      "types": 2,
+      "sets": [
+       [
+        "s22",
+        "s42"
+       ]
+      ]
+     },
+     "B": {
+      "size": 2,
+      "types": 2,
+      "sets": [
+       [
+        "s22",
+        "s42"
+       ]
+      ]
+     },
+     "B_0.496": {
+      "size": 2,
+      "types": 2,
+      "sets": [
+       [
+        "s22",
+        "s42"
+       ]
+      ]
+     }
+    }
    }
   }
  },
- "seconds": 0.0961,
+ "seconds": 0.2791,
  "workflow_files": 3,
  "steps": 49
 }

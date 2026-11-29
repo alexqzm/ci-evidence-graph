@@ -1,0 +1,57 @@
+
+##### PX4/PX4-Autopilot  сценариев: 4  свидетельства описания: ['s43']
+
+##### betaflight/betaflight  сценариев: 0  свидетельства описания: ['s43']
+
+##### iNavFlight/inav  сценариев: 3  свидетельства описания: []
+
+##### EdgeTX/edgetx  сценариев: 1  свидетельства описания: []
+
+##### ExpressLRS/ExpressLRS  сценариев: 0  свидетельства описания: ['s43']
+
+##### mavlink/qgroundcontrol  сценариев: 11  свидетельства описания: ['s13', 's22', 's41', 's42', 's43']
+  s23 сравнение сборок  [нет в описании]
+      tools/setup/install_python.py:36 | if not alias.is_file() or not filecmp.cmp(python, alias, shallow=False):
+  s31 сверка с дайджестом или аттестацией  [нет в описании]
+      tools/ci/publish/daily_release.py:257 | f"gh attestation verify {example} --repo {repo}\n```",
+      tools/ci/publish/publish_set.py:73 | from common.io import read_json, sha256_file, verify_sha256_sidecar, write_json
+      tools/ci/publish/publish_set.py:529 | def verify_attestation(
+      tools/ci/publish/publish_set.py:539 | "attestation verify",
+
+##### ArduPilot/MissionPlanner  сценариев: 3  свидетельства описания: ['s42', 's43']
+
+##### ArduPilot/MAVProxy  сценариев: 0  свидетельства описания: []
+
+##### zephyrproject-rtos/zephyr  сценариев: 0  свидетельства описания: ['s13', 's41', 's43']
+
+##### adafruit/circuitpython  сценариев: 3  свидетельства описания: ['s43']
+
+##### openthread/openthread  сценариев: 0  свидетельства описания: ['s13', 's43']
+
+##### arendst/Tasmota  сценариев: 0  свидетельства описания: []
+
+##### esphome/esphome  сценариев: 0  свидетельства описания: ['s13', 's42', 's43']
+
+##### openwrt/openwrt  сценариев: 0  свидетельства описания: []
+
+##### home-assistant/operating-system  сценариев: 3  свидетельства описания: ['s42']
+
+##### meshtastic/firmware  сценариев: 22  свидетельства описания: ['s42', 's43']
+  s43 тесты
+      bin/test-shards.py:16 | bin/test-shards.py                       # matrix JSON on stdout
+      bin/test-shards.py:17 | bin/test-shards.py --summary             # ... plus a human-readable table on stderr
+      bin/test-shards.py:18 | bin/test-shards.py --max-suites 8        # smaller shards, more of them
+
+##### flipperdevices/flipperzero-firmware  сценариев: 6  свидетельства описания: ['s13']
+
+##### OpenIPC/firmware  сценариев: 41  свидетельства описания: []
+  s23 сравнение сборок  [нет в описании]
+      .github/scripts/test_strip_shell_comments.sh:136 | if cmp -s "$WORK/fixture.out" "$WORK/fixture.twice"; then
+      .github/scripts/test_ca_bundle_lite.sh:98 | cmp -s "$BUNDLE" "$t/etc/ssl/certs/ca-certificates.crt" && ok "ultimate ships the full bundle"  	|| bad "ultimate's bundle was changed"
+      .github/scripts/test_ca_bundle_lite.sh:111 | cmp -s "$BUNDLE" "$t/etc/ssl/certs/ca-certificates.crt" && ok "and leaves the bundle whole"  	|| bad "the bundle was rewritten despite the failure"
+      .github/scripts/test_vigil_supervise.sh:167 | cmp -s "$CONF" "$SB/converted" && [ ! -e "$SB/wargs" ] && [ ! -s "$SB/log" ] && ok "a second start converts nothing"      || bad "second start: $(cat "$SB/log")
+      .github/scripts/test_init_overlay.sh:127 | if [ "$(cat "$SB/mnt/etc/marker" 2>/dev/null)" = kept ] && cmp -s "$SB/mnt/etc/big" "$SB/settings/etc/big" &&
+
+##### project-chip/connectedhomeip  сценариев: 6  свидетельства описания: ['s13', 's43']
+
+##### LinuxCNC/linuxcnc  сценариев: 19  свидетельства описания: ['s13']

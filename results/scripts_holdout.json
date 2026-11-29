@@ -1,0 +1,71 @@
+{
+ "wled/WLED": {
+  "scripts": [],
+  "hits": {},
+  "new_types": []
+ },
+ "rusefi/rusefi": {
+  "scripts": [
+   "misc/git_scripts/common_submodule_init.sh",
+   "misc/git_scripts/common_submodule_init_without_chibios.sh",
+   "misc/actions/add-ubuntu-latest-apt-mirrors.sh",
+   "gradlew",
+   "java_console/upload_file.sh",
+   "misc/actions/ubuntu-install-tools.sh",
+   "firmware/bin/assemble_universal_bundle.sh",
+   "misc/actions/nightly_changelog.sh",
+   "firmware/hw_layer/mass_storage/create_image.sh"
+  ],
+  "hits": {},
+  "new_types": []
+ },
+ "openmv/openmv": {
+  "scripts": [
+   "tools/ci.sh",
+   "tools/code_size.py",
+   "scripts/unittest/run.py"
+  ],
+  "hits": {},
+  "new_types": []
+ },
+ "bitcraze/crazyflie-firmware": {
+  "scripts": [
+   "tools/build/build"
+  ],
+  "hits": {},
+  "new_types": []
+ },
+ "mavlink/MAVSDK": {
+  "scripts": [
+   "cpp/tools/create_packages.sh"
+  ],
+  "hits": {},
+  "new_types": []
+ },
+ "Hypfer/Valetudo": {
+  "scripts": [],
+  "hits": {},
+  "new_types": []
+ },
+ "OpenHD/OpenHD": {
+  "scripts": [
+   "scripts/create_cross_sysroot.sh",
+   "scripts/build_luckfox_sysroot.sh",
+   "package.sh",
+   "install_build_dep.sh",
+   "scripts/fetch_cross_sysroot.sh",
+   "scripts/tests/test_cross_startup.sh",
+   "scripts/build_portable_cross.sh",
+   "scripts/validate_cross_sysroot.sh",
+   "before-install.sh",
+   "after-install.sh",
+   "scripts/openhd-fleet-setup",
+   "desktop-truster.sh",
+   "OpenHD/scripts/openhd-wb-ota.py",
+   "systemd/openhd-artosyn-start",
+   "OpenHD/scripts/resolve_artosyn_sdk.sh"
+  ],
+  "hits": {},
+  "new_types": []
+ }
+}

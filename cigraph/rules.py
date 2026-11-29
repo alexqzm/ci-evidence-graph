@@ -1,9 +1,13 @@
 """Каталоги распознавания для анализатора конвейеров GitHub Actions.
 
 Каждое правило описывает наблюдаемый признак описания конвейера: ссылку на действие
-(owner/repo) или команду в шаге run. Правила намеренно консервативны: признак засчитывается,
-только если он явно присутствует в описании. Всё, что выполняется внутри собственных
-скриптов проекта, анализатору не видно (ограничение статического анализа).
+(owner/repo) или команду в шаге run. Признаки используются двумя способами:
+- полный поиск свидетельств (для оценки по описанию нужна полнота): засчитывается любой
+  признак в задачах линии, в том числе в условных шагах и ключи подписи в секретах;
+- строгое засчитывание контроля (для консервативности профиля нужно не завышать контроль):
+  проверка засчитывается, только если её шаг выполняется безусловно, без continue-on-error
+  и подавления кода возврата, а задача с ней предшествует каждой публикации.
+Всё, что выполняется внутри собственных сценариев проекта, анализатору описания не видно.
 """
 from __future__ import annotations
 
@@ -69,10 +73,18 @@ RUN_EVIDENCE = [
                        r"\bminisign\b[^\n]*\s-S\b|\bsignify\b[^\n]*\s-S\b|\bopenssl\s+(dgst|pkeyutl|smime|cms)\b[^\n]*-sign\b|"
                        r"\bsigntool(\.exe)?\s+sign\b|\bosslsigncode\s+sign\b|\bcodesign\b[^\n]*(--sign|\s-s\b)|\bapksigner\s+sign\b|"
                        r"\bjarsigner\b|\brpmsign\b|\bdebsign\b|\bdpkg-sig\b|\bsign_?files?\.(sh|py)\b")),
-    ("s51", re.compile(r"\bimgtool(\.py)?\s+sign\b|\bespsecure(\.py)?\s+sign_data\b|\bwest\s+sign\b|"
-                       r"\bmake_secure_(fw|bl)\.py\b|\brauc\s+bundle\b|\bmender-artifact\b[^\n]*\s-k\b|"
-                       r"\bnrfutil\b[^\n]*--key-file\b|\bpicotool\s+seal\b[^\n]*--sign|\bswupdate-sign\b")),
 ]
+
+# Подпись образа ключом загрузчика или агента обновления устройства. Это не свидетельство s51:
+# проверку подписи выполняет устройство, и её в описании конвейера не видно (s51 - вне описания).
+DEVICE_SIGN = re.compile(r"\bimgtool(\.py)?\s+sign\b|\bespsecure(\.py)?\s+sign_data\b|\bwest\s+sign\b|"
+                         r"\bmake_secure_(fw|bl)\.py\b|\brauc\s+bundle\b|\bmender-artifact\b[^\n]*\s-k\b|"
+                         r"\bnrfutil\b[^\n]*--key-file\b|\bpicotool\s+seal\b[^\n]*--sign|\bswupdate-sign\b")
+
+# Строгое засчитывание контроля: условие шага, которое не может его пропустить, и подавление кода возврата
+TRIVIAL_IF = re.compile(r"^\s*(\$\{\{)?\s*(success|always)\(\)\s*(\}\})?\s*$")
+SUPPRESS_LINE = re.compile(r"\|\|\s*(true|:|echo\b|exit\s+0|printf\b)|;\s*true\s*$")
+SET_PLUS_E = re.compile(r"^\s*set\s+\+e\b", re.M)
 
 # Инструменты, которые засчитываются только в позиции команды (а не в тексте сообщений и установке пакетов)
 CMD_EVIDENCE = [
@@ -213,6 +225,9 @@ SYSTEM_PKG = re.compile(r"\b(apt-get|apt|yum|dnf|apk|pacman|zypper|brew|choco|wi
 # --------------------------------------------------------------------------- триггеры и контексты
 UNTRUSTED_EVENTS = {"pull_request_target", "workflow_run", "issue_comment", "pull_request_review_comment",
                     "discussion_comment", "issues"}
+# workflow_run: условие задачи (или её предшественников), ограничивающее событие запуска-источника
+WFRUN_UNTRUSTED = re.compile(r"workflow_run\.event\s*==\s*['\"](pull_request|pull_request_target)['\"]")
+WFRUN_TRUSTED = re.compile(r"workflow_run\.event\s*==\s*['\"](push|release|schedule|workflow_dispatch)['\"]")
 PR_HEAD_REF = re.compile(r"github\.event\.pull_request\.head\.(sha|ref)|github\.head_ref|"
                          r"refs/pull/|github\.event\.workflow_run\.head_(sha|branch)")
 INJECTION = re.compile(r"\$\{\{\s*github\.(event\.(issue\.(title|body)|pull_request\.(title|body|head\.ref|head\.label)|"

@@ -36,10 +36,17 @@ def trigger_lines(j, code):
             for seg in run.splitlines():
                 if code in rules.command_evidence(seg):
                     out.append("cmd " + seg.strip()[:110])
-    if code in ("s42", "s51"):
+    if code == "s42":
         for m in rules.SIGN_SECRET.finditer(job_facts(j).text):
-            if ("s51" if rules.BOOT_SECRET.search(m.group(1)) else "s42") == code:
+            if not rules.BOOT_SECRET.search(m.group(1)):
                 out.append("secret " + m.group(1))
+        for s in j.steps:
+            if s.uses and s.uses.name.startswith("pypa/gh-action-pypi-publish"):
+                out.append("uses " + s.uses.raw + " (аттестация PEP 740 по умолчанию)")
+    if code == "s31":
+        for s in j.steps:
+            if s.run and rules.VERIFY_RUN.search(s.run):
+                out.append("run …" + s.run.strip()[:110].replace("\n", " ⏎ "))
     return out[:3]
 
 

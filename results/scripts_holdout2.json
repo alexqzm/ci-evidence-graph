@@ -1,0 +1,58 @@
+{
+ "qmk/qmk_firmware": {
+  "scripts": [
+   "util/ci/generate_failure_markdown.sh",
+   "util/ci/index_generator.py",
+   "util/ci/firmware_list_generator.py"
+  ],
+  "hits": {},
+  "new_types": []
+ },
+ "speeduino/speeduino": {
+  "scripts": [],
+  "hits": {},
+  "new_types": []
+ },
+ "rotorflight/rotorflight-firmware": {
+  "scripts": [
+   ".github/scripts/extract-release-notes.py"
+  ],
+  "hits": {},
+  "new_types": []
+ },
+ "emuflight/EmuFlight": {
+  "scripts": [],
+  "hits": {},
+  "new_types": []
+ },
+ "betaflight/betaflight-configurator": {
+  "scripts": [
+   "capacitor.config.generator.mjs",
+   "scripts/rename-tauri-bundles.mjs"
+  ],
+  "hits": {},
+  "new_types": []
+ },
+ "bdring/FluidNC": {
+  "scripts": [
+   "tools/build_config_docs.py",
+   "build-release.py",
+   "tools/config_schema_adapter.py"
+  ],
+  "hits": {},
+  "new_types": []
+ },
+ "letscontrolit/ESPEasy": {
+  "scripts": [
+   "tools/ci/generate-matrix.py",
+   "tools/build_ESPeasy.sh"
+  ],
+  "hits": {},
+  "new_types": []
+ },
+ "nodemcu/nodemcu-firmware": {
+  "scripts": [],
+  "hits": {},
+  "new_types": []
+ }
+}

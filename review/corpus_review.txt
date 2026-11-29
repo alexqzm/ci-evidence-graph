@@ -11,9 +11,7 @@
     KW build-release.yml:ci/test | make EXTRA_FLAGS=-Werror test-all
     KW build-release.yml:ci/test | make -C src/test test-ch32
 
-##### iNavFlight/inav  линия=21 сборок=13
-    KW pr-test-builds.yml:publish | --repo iNavFlight/pr-test-builds --cleanup-tag --yes 2>/dev/null || true
-    KW pr-test-builds.yml:publish | "Test build for [PR #${PR_NUMBER}](${PR_URL}) — commit \`${SHORT_SHA}\`" \
+##### iNavFlight/inav  линия=12 сборок=7
 
 ##### EdgeTX/edgetx  линия=3 сборок=1
 
@@ -41,7 +39,6 @@
       ← uses actions/attest@v4
       ← uses actions/attest@v4
       ← uses actions/attest@v4
-  s32 android.yml:build
   s41 android.yml:build
       ← uses anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610
       ← uses actions/attest@v4
@@ -184,7 +181,6 @@
 ##### zephyrproject-rtos/zephyr  линия=1 сборок=0
   s13 [вне линии] codeql.yml:analyze
       ← uses github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066
-  s32 release.yml:release
   s41 release.yml:release
   s43 [вне линии] devicetree_checks.yml:devicetree-checks
       ← cmd tox
@@ -201,7 +197,6 @@
 ##### openthread/openthread  линия=1 сборок=0
   s13 [вне линии] codeql.yml:analyze
       ← uses github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066
-  s32 monthly-release.yml:create-release
   s43 [вне линии] build.yml:cmake-presets
       ← cmd ctest --preset simulation
 
@@ -211,26 +206,18 @@
   s13 [вне линии] ci.yml:clang-tidy-single
       ← cmd script/clang-tidy --all-headers --fix $changed --environment "$env" ${{ matrix.options }} ${{ matrix.ignore_er
       ← cmd script/clang-tidy --all-headers --fix $changed ${{ matrix.options }} ${{ matrix.ignore_errors && '|| true' || 
-  s32 release.yml:deploy-pypi
+  s42 release.yml:deploy-pypi
+      ← uses pypa/gh-action-pypi-publish@v1.14.3 (аттестация PEP 740 по умолчанию)
+      Т7: .github/workflows/release.yml:deploy-pypi: действие pypa/gh-action-pypi-publish@v1.14.3; пакеты без хешей
   s43 [вне линии] ci-github-scripts.yml:test-auto-label-pr
       ← cmd npm test
 
 ##### openwrt/openwrt  линия=1 сборок=0
-  s32 github-release.yml:release
 
 ##### home-assistant/operating-system  линия=4 сборок=3
   s42 build.yaml:sign
       ← run …cosign sign-blob --yes SHA256SUMS --bundle SHA256SUMS.si
       Т7: .github/workflows/build.yaml:sign: действие sigstore/cosign-installer@v4.1.3; действие shogo82148/actions-upload-release-asset@v1.10.7; пакеты без хешей
-  s51 build.yaml:build
-      ← secret RAUC_CERTIFICATE
-      ← secret RAUC_PRIVATE_KEY
-  s51 build.yaml:prepare
-      ← secret RAUC_CERTIFICATE
-      ← secret RAUC_PRIVATE_KEY
-      ← secret RAUC_CERTIFICATE
-      Т7: .github/workflows/build.yaml:build: действие shogo82148/actions-upload-release-asset@v1.10.7; загрузка https://api.github.com/repos/home-assistant/landingpage/r
-      Т7: .github/workflows/build.yaml:prepare: действие docker/setup-buildx-action@v4.4.1; действие docker/login-action@v4.8.0; действие docker/build-push-action@v7.4.0
     KW build.yaml:build | sudo rm -rf /opt/hostedtoolcache/CodeQL
     KW build.yaml:build | sha256sum haos_* > SHA256SUMS.${{ matrix.board.id }}
     KW build.yaml:build | landingpage_version=$(curl -fsSL https://api.github.com/repos/home-assistant/landingpage/releases/latest | jq -r '.tag_n
@@ -242,7 +229,6 @@
     KW build.yaml:sign | --include "SHA256SUMS" \
 
 ##### meshtastic/firmware  линия=25 сборок=10
-  s32 main_matrix.yml:MacOS/build-MacOS
   s42 main_matrix.yml:build-debian-src/build-debian-src
       ← secret PPA_GPG_PRIVATE_KEY
   s42 main_matrix.yml:release-artifacts
@@ -313,7 +299,6 @@
 ##### LinuxCNC/linuxcnc  линия=6 сборок=5
   s13 [вне линии] ci.yml:cppcheck
       ← cmd scripts/cppcheck.sh
-  s32 ci.yml:htmldocs
     KW ci.yml:htmldocs | .github/scripts/verify-clean-repo.sh ':(exclude)docs/po/*.po' ':(exclude)docs/po/documentation.pot'
     KW ci.yml:package-arch | .github/scripts/verify-clean-repo.sh ':(exclude)VERSION' ':(exclude)debian/changelog'
     KW ci.yml:package-arch | adduser --disabled-password --gecos "" testrunner
@@ -328,4 +313,4 @@
     KW ci.yml:rip-and-test-clang | scripts/rip-environment runtests -j $RUNTEST_JOBS -p -d
     KW ci.yml:rip-and-test-clang | .github/scripts/verify-clean-repo.sh
 
-срабатываний: 46
+срабатываний: 38

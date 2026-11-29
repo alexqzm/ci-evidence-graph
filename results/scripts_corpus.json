@@ -1,0 +1,364 @@
+{
+ "PX4/PX4-Autopilot": {
+  "scripts": [
+   "Tools/ci/generate_board_targets_json.py",
+   "Tools/ci/filter_cold_seeders.py",
+   "Tools/ci/build_all_runner.py",
+   "Tools/ci/package_build_artifacts.py"
+  ],
+  "hits": {},
+  "new_types": []
+ },
+ "betaflight/betaflight": {
+  "scripts": [],
+  "hits": {},
+  "new_types": []
+ },
+ "iNavFlight/inav": {
+  "scripts": [
+   ".github/scripts/extract-size-report.sh",
+   ".github/scripts/merge-size-reports.sh",
+   ".github/scripts/compute-region-sizes.py"
+  ],
+  "hits": {},
+  "new_types": []
+ },
+ "EdgeTX/edgetx": {
+  "scripts": [
+   "tools/build-gh.sh"
+  ],
+  "hits": {},
+  "new_types": []
+ },
+ "ExpressLRS/ExpressLRS": {
+  "scripts": [],
+  "hits": {},
+  "new_types": []
+ },
+ "mavlink/qgroundcontrol": {
+  "scripts": [
+   "tools/setup/install_python.py",
+   "tools/ci/cache/build_cache_artifact.py",
+   "tools/ci/cache/ccache_helper.py",
+   "tools/ci/runner/enable_kvm.py",
+   "tools/ci/publish/publish_decide.py",
+   "tools/ci/publish/daily_release.py",
+   "tools/ci/publish/release_assets.py",
+   "tools/ci/publish/aws_upload.py",
+   "tools/ci/publish/publish_set.py",
+   "deploy/windows/verify-installer.ps1",
+   "tools/ci/cache/cache_plan.py"
+  ],
+  "hits": {
+   "s23": [
+    {
+     "file": "tools/setup/install_python.py",
+     "job": ".github/workflows/android.yml:build",
+     "lines": [
+      [
+       36,
+       "if not alias.is_file() or not filecmp.cmp(python, alias, shallow=False):"
+      ]
+     ]
+    }
+   ],
+   "s31": [
+    {
+     "file": "tools/ci/publish/daily_release.py",
+     "job": ".github/workflows/publish.yml:daily-release",
+     "lines": [
+      [
+       257,
+       "f\"gh attestation verify {example} --repo {repo}\\n```\","
+      ]
+     ]
+    },
+    {
+     "file": "tools/ci/publish/publish_set.py",
+     "job": ".github/workflows/publish.yml:verify",
+     "lines": [
+      [
+       73,
+       "from common.io import read_json, sha256_file, verify_sha256_sidecar, write_json"
+      ],
+      [
+       529,
+       "def verify_attestation("
+      ],
+      [
+       539,
+       "\"attestation verify\","
+      ],
+      [
+       559,
+       "f\"{ref} at {commit}: {detail[-1] if detail else 'gh attestation verify failed'}\""
+      ],
+      [
+       608,
+       "verify_attestation(path, repo=repo, ref=ref, commit=commit, run=run)"
+      ]
+     ]
+    }
+   ]
+  },
+  "new_types": [
+   "s23",
+   "s31"
+  ]
+ },
+ "ArduPilot/MissionPlanner": {
+  "scripts": [
+   "Linux/build.sh",
+   "Linux/test-package.sh",
+   "Linux/run.sh"
+  ],
+  "hits": {},
+  "new_types": []
+ },
+ "ArduPilot/MAVProxy": {
+  "scripts": [],
+  "hits": {},
+  "new_types": []
+ },
+ "zephyrproject-rtos/zephyr": {
+  "scripts": [],
+  "hits": {},
+  "new_types": []
+ },
+ "adafruit/circuitpython": {
+  "scripts": [
+   "tools/ci_fetch_deps.py",
+   "py/version.py",
+   "tools/ci_set_idf_constraint.py"
+  ],
+  "hits": {},
+  "new_types": []
+ },
+ "openthread/openthread": {
+  "scripts": [],
+  "hits": {},
+  "new_types": []
+ },
+ "arendst/Tasmota": {
+  "scripts": [],
+  "hits": {},
+  "new_types": []
+ },
+ "esphome/esphome": {
+  "scripts": [],
+  "hits": {},
+  "new_types": []
+ },
+ "openwrt/openwrt": {
+  "scripts": [],
+  "hits": {},
+  "new_types": []
+ },
+ "home-assistant/operating-system": {
+  "scripts": [
+   "buildroot-external/meta",
+   "buildroot-external/scripts/generate-signing-key.sh",
+   "scripts/check-signing-validity.sh"
+  ],
+  "hits": {},
+  "new_types": []
+ },
+ "meshtastic/firmware": {
+  "scripts": [
+   "bin/buildinfo.py",
+   "bin/build-winget-package.ps1",
+   "debian/control",
+   "debian/ci_pack_sdeb.sh",
+   "bin/collect_sizes.py",
+   "bin/size_report.py",
+   "bin/generate_release_notes.py",
+   "bin/generate_ci_matrix.py",
+   "bin/test-attribution-canary.sh",
+   "bin/test-shards.py",
+   "bin/check-test-attribution.py",
+   "bin/test-config-check.sh",
+   "bin/test-state-check.sh",
+   "bin/check-sanitizer-log.sh",
+   "bin/readprops.py",
+   "debian/changelog",
+   "bin/platformio-custom.py",
+   "bin/run-tests.sh",
+   "bin/pio-test-isolate.sh",
+   "bin/lib/shuffle.sh",
+   "bin/lib/test-state.sh",
+   "bin/lib/sanitizer.sh"
+  ],
+  "hits": {
+   "s43": [
+    {
+     "file": "bin/test-shards.py",
+     "job": ".github/workflows/main_matrix.yml:test-native/discover",
+     "lines": [
+      [
+       16,
+       "bin/test-shards.py                       # matrix JSON on stdout"
+      ],
+      [
+       17,
+       "bin/test-shards.py --summary             # ... plus a human-readable table on stderr"
+      ],
+      [
+       18,
+       "bin/test-shards.py --max-suites 8        # smaller shards, more of them"
+      ],
+      [
+       19,
+       "bin/test-shards.py --seed 12345          # vary which suites share a shard"
+      ]
+     ]
+    }
+   ]
+  },
+  "new_types": []
+ },
+ "flipperdevices/flipperzero-firmware": {
+  "scripts": [
+   "scripts/get_env.py",
+   "fbt",
+   "scripts/toolchain/fbtenv.sh",
+   "scripts/map_analyse_upload.py",
+   "scripts/fwsize.py",
+   "fbt.cmd"
+  ],
+  "hits": {},
+  "new_types": []
+ },
+ "OpenIPC/firmware": {
+  "scripts": [
+   ".github/scripts/check_target_modules.sh",
+   ".github/scripts/ci-matrix.py",
+   "general/scripts/verify-asan-toolchain.sh",
+   ".github/scripts/test_check_mac.sh",
+   ".github/scripts/test_strip_shell_comments.sh",
+   ".github/scripts/test_automount.sh",
+   ".github/scripts/test_excludes_report.sh",
+   ".github/scripts/build-summary.py",
+   ".github/scripts/enrich_manifest.py",
+   ".github/scripts/lint-issue-forms.py",
+   ".github/scripts/test_ca_bundle_lite.sh",
+   ".github/scripts/test_network_failover.sh",
+   ".github/scripts/lint-workflow-shell.py",
+   ".github/scripts/push_build.py",
+   ".github/scripts/soc_aliases.py",
+   ".github/scripts/test_load_hisilicon.sh",
+   ".github/scripts/test_load_goke.sh",
+   ".github/scripts/test_load_novatek.sh",
+   ".github/scripts/test_load_fullhan.sh",
+   ".github/scripts/test_load_fullhan_v100.sh",
+   ".github/scripts/test_load_hisilicon_layout.sh",
+   ".github/scripts/test_push_build.py",
+   ".github/scripts/test_shell_parse.sh",
+   ".github/scripts/test_sysupgrade.sh",
+   ".github/scripts/test_crashlog.sh",
+   ".github/scripts/test_failsafe_log.sh",
+   ".github/scripts/test_majestic_supervise.sh",
+   ".github/scripts/test_vigil_supervise.sh",
+   ".github/scripts/test_init_overlay.sh",
+   ".github/scripts/build_request.sh",
+   ".github/scripts/test_build_request.sh",
+   "general/package/hisilicon-osdrv-hi3516ev200/files/script/load_hisilicon",
+   "general/package/hisilicon-osdrv-hi3520dv200/files/script/load_hisilicon",
+   "br-ext-chip-goke/configs/gk7205v200_lite_defconfig",
+   "general/package/hisilicon-osdrv-hi3516cv200/files/script/load_hisilicon",
+   "br-ext-chip-hisilicon/configs/hi3516cv200_lite_defconfig",
+   "br-ext-chip-allwinner/configs/v83x_lite_defconfig",
+   "general/overlay/etc/init.d/rcS",
+   "general/scripts/rootfs_script.sh",
+   "general/package/legacy/datalink/files/tweaksys",
+   "general/overlay/etc/passwd"
+  ],
+  "hits": {
+   "s23": [
+    {
+     "file": ".github/scripts/test_strip_shell_comments.sh",
+     "job": ".github/workflows/build.yml:select",
+     "lines": [
+      [
+       136,
+       "if cmp -s \"$WORK/fixture.out\" \"$WORK/fixture.twice\"; then"
+      ]
+     ]
+    },
+    {
+     "file": ".github/scripts/test_ca_bundle_lite.sh",
+     "job": ".github/workflows/build.yml:select",
+     "lines": [
+      [
+       98,
+       "cmp -s \"$BUNDLE\" \"$t/etc/ssl/certs/ca-certificates.crt\" && ok \"ultimate ships the full bundle\"  \t|| bad \"ultimate's bundle was changed\""
+      ],
+      [
+       111,
+       "cmp -s \"$BUNDLE\" \"$t/etc/ssl/certs/ca-certificates.crt\" && ok \"and leaves the bundle whole\"  \t|| bad \"the bundle was rewritten despite the failure\""
+      ]
+     ]
+    },
+    {
+     "file": ".github/scripts/test_vigil_supervise.sh",
+     "job": ".github/workflows/build.yml:select",
+     "lines": [
+      [
+       167,
+       "cmp -s \"$CONF\" \"$SB/converted\" && [ ! -e \"$SB/wargs\" ] && [ ! -s \"$SB/log\" ] && ok \"a second start converts nothing\"      || bad \"second start: $(cat \"$SB/log\")"
+      ]
+     ]
+    },
+    {
+     "file": ".github/scripts/test_init_overlay.sh",
+     "job": ".github/workflows/build.yml:select",
+     "lines": [
+      [
+       127,
+       "if [ \"$(cat \"$SB/mnt/etc/marker\" 2>/dev/null)\" = kept ] && cmp -s \"$SB/mnt/etc/big\" \"$SB/settings/etc/big\" &&"
+      ]
+     ]
+    }
+   ]
+  },
+  "new_types": [
+   "s23"
+  ]
+ },
+ "project-chip/connectedhomeip": {
+  "scripts": [
+   "scripts/bootstrap.sh",
+   "scripts/examples/gn_silabs_example.sh",
+   "scripts/helpers/upload_release_asset.py",
+   "scripts/examples/esp_example.sh",
+   "scripts/setup/bootstrap.sh",
+   "scripts/activate.sh"
+  ],
+  "hits": {},
+  "new_types": []
+ },
+ "LinuxCNC/linuxcnc": {
+  "scripts": [
+   ".github/scripts/install-deps.sh",
+   ".github/scripts/build-doc.sh",
+   "scripts/manpage-name-check.py",
+   "scripts/docs-anchor-check.py",
+   ".github/scripts/verify-clean-repo.sh",
+   "scripts/htmlcheck.sh",
+   ".github/scripts/build-package-arch.sh",
+   "debian/changelog",
+   ".github/scripts/build-package-indep.sh",
+   ".github/scripts/build-rip.sh",
+   ".github/scripts/setup-apt-mirrors.sh",
+   ".github/scripts/apt-archive-cache.sh",
+   ".github/scripts/apt-get-retry.sh",
+   "debian/configure",
+   "docs/src/extensions/xref_resolver.rb",
+   "debian/update-dch-from-git",
+   "scripts/get-version-from-git",
+   "configs/apps/gladevcp/animated-backdrop/cairodraw.py",
+   "debian/copyright"
+  ],
+  "hits": {},
+  "new_types": []
+ }
+}

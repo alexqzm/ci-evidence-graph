@@ -1,0 +1,27 @@
+# Тип выпуска и канал публикующих конвейеров корпуса (проверено 29.11.2026).
+# Тип: device - встроенное ПО устройства, host - приложение или пакет для ПК, source - только исходный код.
+# Канал: official - конвейер публикует официальные выпуски; dev - только ночные и предварительные сборки;
+# unused - задача публикации есть, но последние выпуски создаются без неё.
+# Основание: события запуска и адресаты задач публикации в описании, страница последнего выпуска
+# (кто создал выпуск, число файлов) и, где нужно, API выпусков GitHub.
+# repo	type	channel	basis
+PX4/PX4-Autopilot	device	official	выпуск по тегу создаёт github-actions[bot]; v1.17.0, 214 файлов
+betaflight/betaflight	device	official	задача запускается событием выпуска и выгружает в него прошивки; 2026.6.2, 37 файлов
+iNavFlight/inav	device	dev	публикует только ночные сборки в репозиторий iNavFlight/inav-nightly; выпуск 9.1.0 выгружен сопровождающим
+EdgeTX/edgetx	device	official	черновик выпуска с прошивками создаёт задача по ручному запуску; v2.12.5 создан github-actions[bot], 6 файлов
+ExpressLRS/ExpressLRS	device	official	прошивки каждого коммита выгружаются в хранилище S3 проекта по хешу коммита; выпуск 4.1.0 на GitHub содержит только сценарий Lua
+adafruit/circuitpython	device	official	выгрузка прошивок в хранилище S3 adafruit-circuit-python по событию выпуска
+arendst/Tasmota	device	official	выпуск v16.0.0 создан github-actions, 289 файлов
+home-assistant/operating-system	device	official	сборка и подпись по событию выпуска, файлы в выпуске и хранилище; 18.3, 37 файлов
+meshtastic/firmware	device	official	выпуск 2.7.26 создан github-actions, 21 файл
+flipperdevices/flipperzero-firmware	device	official	выгрузка на сервер обновлений update.flipperzero.one по тегам; выпуск 1.4.3 на GitHub без файлов
+OpenIPC/firmware	device	official	скользящий выпуск nightly отмечен как последний; создан github-actions, 443 файла
+project-chip/connectedhomeip	device	unused	задача публикации запускается вручную; выпуски v1.5.0.0-v1.6.1.0 созданы сопровождающим без файлов
+mavlink/qgroundcontrol	host	official	пакеты прикрепляются к черновику выпуска тега и выгружаются в S3; v5.1.5, 9 файлов
+ArduPilot/MissionPlanner	host	dev	только предварительные выпуски сборок разработки и бета-версии (osxlatest, linux-latest, latest, betarelease)
+ArduPilot/MAVProxy	host	official	публикация в PyPI по событию выпуска
+esphome/esphome	host	official	публикация в PyPI по событию выпуска
+LinuxCNC/linuxcnc	host	official	пакеты прикрепляет github-actions[bot]; v2.9.10, 45 файлов
+zephyrproject-rtos/zephyr	source	official	черновик выпуска с файлом SPDX по тегу
+openthread/openthread	source	official	ежемесячный выпуск исходного кода
+openwrt/openwrt	source	official	запись выпуска без файлов (v25.12.6 создан github-actions[bot]); образы собирает инфраструктура проекта

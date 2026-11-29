@@ -1,0 +1,40 @@
+
+##### qmk/qmk_firmware  линия=7 сборок=1
+
+##### speeduino/speeduino  линия=2 сборок=2
+  s43 [вне линии] code-coverage.yml:code-coverage
+      ← cmd platformio test -e ${{ env.PIO_ENV }} ${{ vars.PIO_CMD_PARAMS }}
+      ← cmd platformio test -e ${{ env.PIO_ENV }} ${{ vars.PIO_CMD_PARAMS }}
+
+##### rotorflight/rotorflight-firmware  линия=3 сборок=3
+
+##### emuflight/EmuFlight  линия=2 сборок=1
+  s43 [вне линии] test-macos.yml:test
+      ← cmd make clean_test && make test
+
+##### betaflight/betaflight-configurator  линия=11 сборок=2
+  s42 build-release.yml:modern_build/build
+      ← secret RELEASE_KEYSTORE
+      ← secret RELEASE_KEYSTORE_PASSWORD
+  s42 tauri-nightly.yml:android
+      ← secret RELEASE_KEYSTORE
+      ← secret RELEASE_KEYSTORE_PASSWORD
+  s43 [вне линии] test.yml:test
+      ← cmd npm run test
+    KW build-release.yml:modern_build/build | -Pandroid.injected.signing.store.file="$PWD/keystore/release.jks" \
+    KW build-release.yml:modern_release/desktop | : "${MACOS_SIGNING_IDENTITY:?Set the MACOS_SIGNING_IDENTITY variable}"
+    KW build-release.yml:modern_release/desktop | spctl -a -t open --context context:primary-signature -v "$dmg"
+    KW tauri-nightly.yml:android | -Pandroid.injected.signing.store.file="$PWD/keystore/release.jks" \
+    KW tauri-nightly.yml:desktop | : "${MACOS_SIGNING_IDENTITY:?Set the MACOS_SIGNING_IDENTITY variable}"
+    KW tauri-nightly.yml:desktop | spctl -a -t open --context context:primary-signature -v "$dmg"
+    KW tauri-release-assets.yml:desktop | : "${MACOS_SIGNING_IDENTITY:?Set the MACOS_SIGNING_IDENTITY variable}"
+    KW tauri-release-assets.yml:desktop | spctl -a -t open --context context:primary-signature -v "$dmg"
+
+##### bdring/FluidNC  линия=1 сборок=1
+    KW manual.yml:build | git tag "${{ github.event.inputs.tag }}" -a -m "Release test"
+
+##### letscontrolit/ESPEasy  линия=5 сборок=2
+
+##### nodemcu/nodemcu-firmware  линия=2 сборок=1
+
+срабатываний: 5

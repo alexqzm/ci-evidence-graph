@@ -98,8 +98,9 @@ def test_release_lineage_and_evidence(tmp_path):
     r = analyze_repo("t", load_repo(root))
     assert r.category == "publish"
     assert {k.split(":")[-1] for k in r.lineage} == {"build", "release"}
-    assert {"s22", "s42", "s32"} <= set(r.evidence)
-    assert r.edges["e12"]["class"] == 3 and r.edges["e34"]["class"] == 3
+    assert {"s22", "s42"} <= set(r.evidence) and "s32" not in r.evidence   # права GITHUB_TOKEN не дают s32
+    assert r.hygiene["perm_release_write_only_publish"]
+    assert all(r.edges[e]["class"] == 3 for e in ("e12", "e23", "e34", "e45"))
     assert not r.evidence["s22"]["dependent"]          # платформенные действия не делают свидетельство зависимым
 
 
@@ -144,8 +145,8 @@ def test_rebuild_comparison_and_shared_input(tmp_path):
     r = analyze_repo("t", load_repo(root))
     assert "s23" in r.evidence
     assert r.evidence["s23"]["dependent"]               # общий незакреплённый вход двух сборок
-    assert r.edges["e34"]["class"] == 1                  # без учёта Т7 пересборка даёт К = 2
-    assert r.edges_t7["e34"]["class"] == 3               # зависимая пересборка не даёт К = 2
+    assert r.edges["e34"]["class"] == 1                  # блокирующее сравнение перед публикацией: C = 2
+    assert r.edges_t7["e34"]["class"] == 3               # зависимое сравнение контролем не считается
 
 
 def test_command_position_and_attest_variants(tmp_path):
@@ -167,8 +168,8 @@ def test_command_position_and_attest_variants(tmp_path):
     """
     root = make_repo(tmp_path, {".github/workflows/w.yml": text})
     r = analyze_repo("t", load_repo(root))
-    assert {"s22", "s41", "s51"} <= set(r.evidence)
-    assert r.edges["e45"]["class"] == 2
+    assert {"s22", "s41"} <= set(r.evidence) and "s51" not in r.evidence   # s51 - вне описания
+    assert r.hygiene["device_sign_jobs"] and r.edges["e45"]["class"] == 3
 
 
 def test_docs_and_containers_are_not_releases(tmp_path):
@@ -250,7 +251,7 @@ VAL = Path(__file__).resolve().parents[1] / "validation"
 def test_stand_ci_workflow():
     r = analyze_repo("scii-gate", load_repo(VAL / "scii-gate"))
     assert {"s22", "s24"} <= set(r.evidence)
-    assert r.edges["e12"]["class"] == 2                  # исходный код ArduPilot закреплён по коммиту
+    assert r.edges["e12"]["class"] == 3                  # закрепление по коммиту - неизменность, а не подлинность
     assert r.inputs["third_party_unpinned"] == 0 and r.inputs["downloads_unverified"] == 0
 
 
@@ -268,7 +269,8 @@ def test_rbpo_pipeline():
         rules.set_org_extension(False)
     assert {"s13", "s22", "s23", "s31", "s41"} <= set(r.evidence)
     assert "s42" not in r.evidence
-    assert r.edges["e34"]["class"] == 1
+    # сверка и сравнение есть, но не предшествуют выходам конвейера (публикации нет): контроль не засчитан
+    assert r.hygiene["strict_checks"]["verify"] and r.edges["e34"]["class"] == 3
 
 
 def test_narrow_events_by_job_condition():
@@ -277,3 +279,74 @@ def test_narrow_events_by_job_condition():
     assert narrow_events(ev, "github.event_name == 'pull_request'") == {"pull_request"}
     assert narrow_events(ev, "${{ github.event_name != 'pull_request' }}") == {"push"}
     assert narrow_events(ev, "github.event_name == 'push' || inputs.force") == ev
+
+
+STRICT = """
+on: {push: {tags: ['v*']}}
+permissions: {contents: read}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: make
+      - uses: actions/upload-artifact@v4
+        with: {name: fw}
+  release:
+    needs: [build]
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: fw}
+      - CHECK
+      - uses: softprops/action-gh-release@v2
+"""
+
+
+@pytest.mark.parametrize("check,cls", [
+    ("run: gh attestation verify fw.bin -R o/r", 2),                                  # безусловная сверка: C = 1
+    ("{if: \"github.event_name == 'push'\", run: gh attestation verify fw.bin -R o/r}", 3),   # условный шаг
+    ("{continue-on-error: true, run: gh attestation verify fw.bin -R o/r}", 3),
+    ("run: gh attestation verify fw.bin -R o/r || true", 3),                          # подавлен код возврата
+    ("{if: always(), run: gh attestation verify fw.bin -R o/r}", 2),
+])
+def test_strict_control(tmp_path, check, cls):
+    root = make_repo(tmp_path, {".github/workflows/r.yml": STRICT.replace("CHECK", check)})
+    r = analyze_repo("t", load_repo(root))
+    assert "s31" in r.evidence                           # полный поиск засчитывает свидетельство всегда
+    assert r.edges["e34"]["class"] == cls
+
+
+def test_check_after_publication_is_not_control(tmp_path):
+    text = STRICT.replace("      - CHECK\n", "").replace("      - uses: softprops/action-gh-release@v2",
+                          "      - uses: softprops/action-gh-release@v2\n      - run: gh attestation verify fw.bin -R o/r")
+    r = analyze_repo("t", load_repo(make_repo(tmp_path, {".github/workflows/r.yml": text})))
+    assert "s31" in r.evidence and r.edges["e34"]["class"] == 3
+
+
+def test_untrusted_workflow_run_is_not_release(tmp_path):
+    files = {".github/workflows/ci.yml": """
+on: {pull_request: {}, push: {branches: [main]}}
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    steps: [{run: make}, {uses: actions/upload-artifact@v4, with: {name: fw}}]
+""", ".github/workflows/pr.yml": """
+on: {workflow_run: {workflows: [ci.yml], types: [completed]}}
+jobs:
+  pub:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {run-id: "${{ github.event.workflow_run.id }}"}
+      - run: gh release create pr-1 fw.bin --repo o/test-builds
+"""}
+    r = analyze_repo("t", load_repo(make_repo(tmp_path, files)))
+    assert r.category != "publish" and r.hygiene["untrusted_wfrun_publish"]
+
+
+def test_key_only_signature_is_marked(tmp_path):
+    text = RELEASE.replace("cosign sign-blob --yes fw.bin --bundle fw.sig", "./tools/release.sh ${{ secrets.GPG_KEY }}")
+    r = analyze_repo("t", load_repo(make_repo(tmp_path, {".github/workflows/release.yml": text})))
+    assert "s42" in r.evidence and r.evidence["s42"]["key_only"]

@@ -35,62 +35,62 @@
   },
   "edges": {
    "e12": {
-    "c": 1,
-    "k": 0,
-    "why": "исходный код не проверяется",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "подписи исходного кода не проверяются"
    },
    "e23": {
-    "c": 1,
-    "k": 0,
-    "why": "хранилище не проверяет результат сборки",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "хранилище артефактов не проверяет результат сборки (свойство модели)"
    },
    "e34": {
-    "c": 1,
-    "k": 0,
-    "why": "получатель не проверяет результат из хранилища",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "нет блокирующей проверки перед каждой публикацией"
    },
    "e45": {
-    "c": 1,
-    "k": 0,
-    "why": "подписи для загрузчика нет",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "проверка подписи на устройстве в описании не видна (свойство модели)"
    }
   },
   "edges_t7": {
    "e12": {
-    "c": 1,
-    "k": 0,
-    "why": "исходный код не проверяется",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "подписи исходного кода не проверяются"
    },
    "e23": {
-    "c": 1,
-    "k": 0,
-    "why": "хранилище не проверяет результат сборки",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "хранилище артефактов не проверяет результат сборки (свойство модели)"
    },
    "e34": {
-    "c": 1,
-    "k": 0,
-    "why": "получатель не проверяет результат из хранилища",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "нет блокирующей проверки перед каждой публикацией"
    },
    "e45": {
-    "c": 1,
-    "k": 0,
-    "why": "подписи для загрузчика нет",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "проверка подписи на устройстве в описании не видна (свойство модели)"
    }
   },
   "inputs": {
@@ -128,48 +128,67 @@
    "write_all": [],
    "idtoken_unpinned": [],
    "self_hosted_pr": [],
-   "self_hosted": 0
+   "self_hosted": 0,
+   "all_third_party_unpinned_nonplatform": 7,
+   "perm_release_write_only_publish": false,
+   "device_sign_jobs": [],
+   "untrusted_wfrun_publish": [],
+   "strict_checks": {
+    "verify": [],
+    "compare": [],
+    "source": []
+   },
+   "liberal_checks": {
+    "verify": [],
+    "compare": [],
+    "source": []
+   }
   },
   "detailed": {
    "nodes": [
     {
      "id": "SRC",
      "label": "исходный код (ревизия запуска)",
-     "stage": "ИК"
+     "stage": "v1"
     },
     {
      "id": ".github/workflows/nightly.yml:nightly",
      "label": "nightly",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": "A:.github/workflows/nightly.yml:${{ steps.artifact_name.outputs.name }}",
      "label": "артефакт ${{ steps.artifact_name.outputs.name }}",
-     "stage": "Р3"
+     "stage": "v3"
     },
     {
      "id": ".github/workflows/nightly.yml:wled_build",
      "label": "wled_build",
-     "stage": "Р4/контроль",
+     "stage": "check",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/nightly.yml:wled_build/build",
      "label": "build",
-     "stage": "С",
+     "stage": "build",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/nightly.yml:wled_build/get_default_envs",
      "label": "get_default_envs",
-     "stage": "Р4/контроль",
+     "stage": "check",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/nightly.yml:wled_build/testCdata",
      "label": "testCdata",
-     "stage": "Р4/контроль",
+     "stage": "check",
+     "device_sign": false,
      "evidence": [
       "s43"
      ]
@@ -177,36 +196,41 @@
     {
      "id": ".github/workflows/release.yml:release",
      "label": "release",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": "A:.github/workflows/release.yml:${{ steps.artifact_name.outputs.name }}",
      "label": "артефакт ${{ steps.artifact_name.outputs.name }}",
-     "stage": "Р3"
+     "stage": "v3"
     },
     {
      "id": ".github/workflows/release.yml:wled_build",
      "label": "wled_build",
-     "stage": "Р4/контроль",
+     "stage": "check",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/release.yml:wled_build/build",
      "label": "build",
-     "stage": "С",
+     "stage": "build",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/release.yml:wled_build/get_default_envs",
      "label": "get_default_envs",
-     "stage": "Р4/контроль",
+     "stage": "check",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/release.yml:wled_build/testCdata",
      "label": "testCdata",
-     "stage": "Р4/контроль",
+     "stage": "check",
+     "device_sign": false,
      "evidence": [
       "s43"
      ]
@@ -214,210 +238,220 @@
     {
      "id": "INP",
      "label": "закреплённые внешние входы",
-     "stage": "С"
+     "stage": "input"
     },
     {
      "id": "INU",
      "label": "незакреплённые внешние входы",
-     "stage": "С"
+     "stage": "input"
     },
     {
      "id": "REL",
      "label": "хранилище выпусков",
-     "stage": "Р4"
+     "stage": "v4"
     },
     {
      "id": "DEV",
      "label": "устройство",
-     "stage": "О"
+     "stage": "v5"
     }
    ],
    "edges": [
     {
      "u": "INP",
      "v": ".github/workflows/nightly.yml:nightly",
-     "c": 1,
-     "k": 1,
-     "class": 2
+     "t": 1,
+     "c": 0,
+     "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/nightly.yml:nightly",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/nightly.yml:wled_build",
      "v": ".github/workflows/nightly.yml:nightly",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": ".github/workflows/nightly.yml:wled_build/build",
      "v": "A:.github/workflows/nightly.yml:${{ steps.artifact_name.outputs.name }}",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "A:.github/workflows/nightly.yml:${{ steps.artifact_name.outputs.name }}",
      "v": ".github/workflows/nightly.yml:nightly",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/nightly.yml:nightly",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/nightly.yml:wled_build/get_default_envs",
      "v": ".github/workflows/nightly.yml:wled_build",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": ".github/workflows/nightly.yml:wled_build/build",
      "v": ".github/workflows/nightly.yml:wled_build",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": ".github/workflows/nightly.yml:wled_build/testCdata",
      "v": ".github/workflows/nightly.yml:wled_build",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "SRC",
      "v": ".github/workflows/nightly.yml:wled_build/build",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/nightly.yml:wled_build/get_default_envs",
      "v": ".github/workflows/nightly.yml:wled_build/build",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "SRC",
      "v": ".github/workflows/nightly.yml:wled_build/get_default_envs",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "SRC",
      "v": ".github/workflows/nightly.yml:wled_build/testCdata",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "INU",
      "v": ".github/workflows/release.yml:release",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/release.yml:wled_build",
      "v": ".github/workflows/release.yml:release",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": ".github/workflows/release.yml:wled_build/build",
      "v": "A:.github/workflows/release.yml:${{ steps.artifact_name.outputs.name }}",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "A:.github/workflows/release.yml:${{ steps.artifact_name.outputs.name }}",
      "v": ".github/workflows/release.yml:release",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/release.yml:release",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/release.yml:wled_build/get_default_envs",
      "v": ".github/workflows/release.yml:wled_build",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": ".github/workflows/release.yml:wled_build/build",
      "v": ".github/workflows/release.yml:wled_build",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": ".github/workflows/release.yml:wled_build/testCdata",
      "v": ".github/workflows/release.yml:wled_build",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "SRC",
      "v": ".github/workflows/release.yml:wled_build/build",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/release.yml:wled_build/get_default_envs",
      "v": ".github/workflows/release.yml:wled_build/build",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "SRC",
      "v": ".github/workflows/release.yml:wled_build/get_default_envs",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "SRC",
      "v": ".github/workflows/release.yml:wled_build/testCdata",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "REL",
      "v": "DEV",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     }
    ]
   },
   "errors": [],
+  "controls": {
+   "all": {
+    "c12": 0,
+    "c34": 0
+   },
+   "independent": {
+    "c12": 0,
+    "c34": 0
+   }
+  },
   "profile": {
    "all": {
     "w": {
@@ -426,23 +460,106 @@
      "e34": 1.0,
      "e45": 1.0
     },
+    "controls": {
+     "c12": 0,
+     "c34": 0
+    },
     "evidence": [
      "s43"
     ],
-    "r_v4": 0.0,
-    "R_plus": 0.0,
-    "R_plus_min": 0.0,
-    "R_plus_max": 0.12,
-    "gate": null,
-    "decision_stand": "запрос свидетельств",
     "labels": {
      "v1": 0.8,
      "v2": 0,
      "v3": 0,
      "v4": 0.3,
-     "v5": 0.6
+     "v5": 1.0
     },
-    "R_plus_demo_w": 0.1488
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.2,
+    "R_plus_box": [
+     0.0,
+     0.248
+    ],
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "decisions": {
+     "N": "запрос свидетельств",
+     "B": "запрос свидетельств",
+     "B_0.496": "запрос свидетельств"
+    },
+    "R_plus_demo_w": 0.248,
+    "min_add": {
+     "N": {
+      "size": 7,
+      "types": 6,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "src-verify"
+       ]
+      ]
+     },
+     "B": {
+      "size": 4,
+      "types": 4,
+      "sets": [
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s42"
+       ]
+      ]
+     },
+     "B_0.496": {
+      "size": 7,
+      "types": 7,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42"
+       ]
+      ]
+     }
+    }
    },
    "t7": {
     "w": {
@@ -451,26 +568,109 @@
      "e34": 1.0,
      "e45": 1.0
     },
+    "controls": {
+     "c12": 0,
+     "c34": 0
+    },
     "evidence": [
      "s43"
     ],
-    "r_v4": 0.0,
-    "R_plus": 0.0,
-    "R_plus_min": 0.0,
-    "R_plus_max": 0.12,
-    "gate": null,
-    "decision_stand": "запрос свидетельств",
     "labels": {
      "v1": 0.8,
      "v2": 0,
      "v3": 0,
      "v4": 0.3,
-     "v5": 0.6
+     "v5": 1.0
     },
-    "R_plus_demo_w": 0.1488
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.2,
+    "R_plus_box": [
+     0.0,
+     0.248
+    ],
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "decisions": {
+     "N": "запрос свидетельств",
+     "B": "запрос свидетельств",
+     "B_0.496": "запрос свидетельств"
+    },
+    "R_plus_demo_w": 0.248,
+    "min_add": {
+     "N": {
+      "size": 7,
+      "types": 6,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "src-verify"
+       ]
+      ]
+     },
+     "B": {
+      "size": 4,
+      "types": 4,
+      "sets": [
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s42"
+       ]
+      ]
+     },
+     "B_0.496": {
+      "size": 7,
+      "types": 7,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42"
+       ]
+      ]
+     }
+    }
    }
   },
-  "seconds": 0.0382,
+  "seconds": 0.0399,
   "workflow_files": 8,
   "steps": 81,
   "group": "iot",
@@ -514,62 +714,62 @@
   },
   "edges": {
    "e12": {
-    "c": 1,
-    "k": 0,
-    "why": "исходный код не проверяется",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "подписи исходного кода не проверяются"
    },
    "e23": {
-    "c": 1,
-    "k": 0,
-    "why": "хранилище не проверяет результат сборки",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "хранилище артефактов не проверяет результат сборки (свойство модели)"
    },
    "e34": {
-    "c": 1,
-    "k": 0,
-    "why": "получатель не проверяет результат из хранилища",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "нет блокирующей проверки перед каждой публикацией"
    },
    "e45": {
-    "c": 1,
-    "k": 0,
-    "why": "подписи для загрузчика нет",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "проверка подписи на устройстве в описании не видна (свойство модели)"
    }
   },
   "edges_t7": {
    "e12": {
-    "c": 1,
-    "k": 0,
-    "why": "исходный код не проверяется",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "подписи исходного кода не проверяются"
    },
    "e23": {
-    "c": 1,
-    "k": 0,
-    "why": "хранилище не проверяет результат сборки",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "хранилище артефактов не проверяет результат сборки (свойство модели)"
    },
    "e34": {
-    "c": 1,
-    "k": 0,
-    "why": "получатель не проверяет результат из хранилища",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "нет блокирующей проверки перед каждой публикацией"
    },
    "e45": {
-    "c": 1,
-    "k": 0,
-    "why": "подписи для загрузчика нет",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "проверка подписи на устройстве в описании не видна (свойство модели)"
    }
   },
   "inputs": {
@@ -603,204 +803,234 @@
    "write_all": [],
    "idtoken_unpinned": [],
    "self_hosted_pr": [],
-   "self_hosted": 0
+   "self_hosted": 0,
+   "all_third_party_unpinned_nonplatform": 46,
+   "perm_release_write_only_publish": false,
+   "device_sign_jobs": [],
+   "untrusted_wfrun_publish": [],
+   "strict_checks": {
+    "verify": [],
+    "compare": [],
+    "source": []
+   },
+   "liberal_checks": {
+    "verify": [],
+    "compare": [],
+    "source": []
+   }
   },
   "detailed": {
    "nodes": [
     {
      "id": "SRC",
      "label": "исходный код (ревизия запуска)",
-     "stage": "ИК"
+     "stage": "v1"
     },
     {
      "id": ".github/workflows/build-android.yaml:build",
      "label": "build",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/build-firmware.yaml:build-firmware",
      "label": "build-firmware",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/build-firmware.yaml:build-universal-bundle",
      "label": "build-universal-bundle",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/build-firmware.yaml:generate-matrix",
      "label": "generate-matrix",
-     "stage": "Р4/контроль",
+     "stage": "check",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/build-firmware.yaml:release",
      "label": "release",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/build-tsplugin-body.yaml:build",
      "label": "build",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": "INU",
      "label": "незакреплённые внешние входы",
-     "stage": "С"
+     "stage": "input"
     },
     {
      "id": "REL",
      "label": "хранилище выпусков",
-     "stage": "Р4"
+     "stage": "v4"
     },
     {
      "id": "DEV",
      "label": "устройство",
-     "stage": "О"
+     "stage": "v5"
     }
    ],
    "edges": [
     {
      "u": "SRC",
      "v": ".github/workflows/build-android.yaml:build",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/build-android.yaml:build",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/build-android.yaml:build",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/build-firmware.yaml:build-firmware",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/build-firmware.yaml:build-firmware",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/build-firmware.yaml:release",
      "v": ".github/workflows/build-firmware.yaml:build-firmware",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": ".github/workflows/build-firmware.yaml:generate-matrix",
      "v": ".github/workflows/build-firmware.yaml:build-firmware",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": ".github/workflows/build-firmware.yaml:build-firmware",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/build-firmware.yaml:build-universal-bundle",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/build-firmware.yaml:build-universal-bundle",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/build-firmware.yaml:build-universal-bundle",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/build-firmware.yaml:generate-matrix",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "SRC",
      "v": ".github/workflows/build-firmware.yaml:release",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "INU",
      "v": ".github/workflows/build-firmware.yaml:release",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/build-firmware.yaml:release",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/build-tsplugin-body.yaml:build",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/build-tsplugin-body.yaml:build",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/build-tsplugin-body.yaml:build",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "REL",
      "v": "DEV",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     }
    ]
   },
   "errors": [],
+  "controls": {
+   "all": {
+    "c12": 0,
+    "c34": 0
+   },
+   "independent": {
+    "c12": 0,
+    "c34": 0
+   }
+  },
   "profile": {
    "all": {
     "w": {
@@ -809,23 +1039,106 @@
      "e34": 1.0,
      "e45": 1.0
     },
+    "controls": {
+     "c12": 0,
+     "c34": 0
+    },
     "evidence": [
      "s43"
     ],
-    "r_v4": 0.0,
-    "R_plus": 0.0,
-    "R_plus_min": 0.0,
-    "R_plus_max": 0.12,
-    "gate": null,
-    "decision_stand": "запрос свидетельств",
     "labels": {
      "v1": 0.8,
      "v2": 0,
      "v3": 0,
      "v4": 0.3,
-     "v5": 0.6
+     "v5": 1.0
     },
-    "R_plus_demo_w": 0.1488
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.2,
+    "R_plus_box": [
+     0.0,
+     0.248
+    ],
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "decisions": {
+     "N": "запрос свидетельств",
+     "B": "запрос свидетельств",
+     "B_0.496": "запрос свидетельств"
+    },
+    "R_plus_demo_w": 0.248,
+    "min_add": {
+     "N": {
+      "size": 7,
+      "types": 6,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "src-verify"
+       ]
+      ]
+     },
+     "B": {
+      "size": 4,
+      "types": 4,
+      "sets": [
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s42"
+       ]
+      ]
+     },
+     "B_0.496": {
+      "size": 7,
+      "types": 7,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42"
+       ]
+      ]
+     }
+    }
    },
    "t7": {
     "w": {
@@ -834,26 +1147,109 @@
      "e34": 1.0,
      "e45": 1.0
     },
+    "controls": {
+     "c12": 0,
+     "c34": 0
+    },
     "evidence": [
      "s43"
     ],
-    "r_v4": 0.0,
-    "R_plus": 0.0,
-    "R_plus_min": 0.0,
-    "R_plus_max": 0.12,
-    "gate": null,
-    "decision_stand": "запрос свидетельств",
     "labels": {
      "v1": 0.8,
      "v2": 0,
      "v3": 0,
      "v4": 0.3,
-     "v5": 0.6
+     "v5": 1.0
     },
-    "R_plus_demo_w": 0.1488
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.2,
+    "R_plus_box": [
+     0.0,
+     0.248
+    ],
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "decisions": {
+     "N": "запрос свидетельств",
+     "B": "запрос свидетельств",
+     "B_0.496": "запрос свидетельств"
+    },
+    "R_plus_demo_w": 0.248,
+    "min_add": {
+     "N": {
+      "size": 7,
+      "types": 6,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "src-verify"
+       ]
+      ]
+     },
+     "B": {
+      "size": 4,
+      "types": 4,
+      "sets": [
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s42"
+       ]
+      ]
+     },
+     "B_0.496": {
+      "size": 7,
+      "types": 7,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42"
+       ]
+      ]
+     }
+    }
    }
   },
-  "seconds": 0.1931,
+  "seconds": 0.1808,
   "workflow_files": 35,
   "steps": 362,
   "group": "auto",
@@ -881,62 +1277,62 @@
   "evidence": {},
   "edges": {
    "e12": {
-    "c": 1,
-    "k": 0,
-    "why": "исходный код не проверяется",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "подписи исходного кода не проверяются"
    },
    "e23": {
-    "c": 1,
-    "k": 0,
-    "why": "хранилище не проверяет результат сборки",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "хранилище артефактов не проверяет результат сборки (свойство модели)"
    },
    "e34": {
-    "c": 1,
-    "k": 0,
-    "why": "получатель не проверяет результат из хранилища",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "нет блокирующей проверки перед каждой публикацией"
    },
    "e45": {
-    "c": 1,
-    "k": 0,
-    "why": "подписи для загрузчика нет",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "проверка подписи на устройстве в описании не видна (свойство модели)"
    }
   },
   "edges_t7": {
    "e12": {
-    "c": 1,
-    "k": 0,
-    "why": "исходный код не проверяется",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "подписи исходного кода не проверяются"
    },
    "e23": {
-    "c": 1,
-    "k": 0,
-    "why": "хранилище не проверяет результат сборки",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "хранилище артефактов не проверяет результат сборки (свойство модели)"
    },
    "e34": {
-    "c": 1,
-    "k": 0,
-    "why": "получатель не проверяет результат из хранилища",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "нет блокирующей проверки перед каждой публикацией"
    },
    "e45": {
-    "c": 1,
-    "k": 0,
-    "why": "подписи для загрузчика нет",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "проверка подписи на устройстве в описании не видна (свойство модели)"
    }
   },
   "inputs": {
@@ -972,214 +1368,242 @@
    "write_all": [],
    "idtoken_unpinned": [],
    "self_hosted_pr": [],
-   "self_hosted": 0
+   "self_hosted": 0,
+   "all_third_party_unpinned_nonplatform": 10,
+   "perm_release_write_only_publish": false,
+   "device_sign_jobs": [],
+   "untrusted_wfrun_publish": [],
+   "strict_checks": {
+    "verify": [],
+    "compare": [],
+    "source": []
+   },
+   "liberal_checks": {
+    "verify": [],
+    "compare": [],
+    "source": []
+   }
   },
   "detailed": {
    "nodes": [
     {
      "id": "SRC",
      "label": "исходный код (ревизия запуска)",
-     "stage": "ИК"
+     "stage": "v1"
     },
     {
      "id": ".github/workflows/firmware.yml:build-firmware",
      "label": "build-firmware",
-     "stage": "С",
+     "stage": "build",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/firmware.yml:code-size-report",
      "label": "code-size-report",
-     "stage": "Р4/контроль",
+     "stage": "check",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": "A:.github/workflows/firmware.yml:${{ matrix.target }}",
      "label": "артефакт ${{ matrix.target }}",
-     "stage": "Р3"
+     "stage": "v3"
     },
     {
      "id": "A:.github/workflows/firmware.yml:code-size-report",
      "label": "артефакт code-size-report",
-     "stage": "Р3"
+     "stage": "v3"
     },
     {
      "id": ".github/workflows/firmware.yml:development-release",
      "label": "development-release",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/firmware.yml:stable-release",
      "label": "stable-release",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": "INP",
      "label": "закреплённые внешние входы",
-     "stage": "С"
+     "stage": "input"
     },
     {
      "id": "INU",
      "label": "незакреплённые внешние входы",
-     "stage": "С"
+     "stage": "input"
     },
     {
      "id": "REL",
      "label": "хранилище выпусков",
-     "stage": "Р4"
+     "stage": "v4"
     },
     {
      "id": "DEV",
      "label": "устройство",
-     "stage": "О"
+     "stage": "v5"
     }
    ],
    "edges": [
     {
      "u": "SRC",
      "v": ".github/workflows/firmware.yml:build-firmware",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/firmware.yml:code-size-report",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "INU",
      "v": ".github/workflows/firmware.yml:code-size-report",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/firmware.yml:build-firmware",
      "v": "A:.github/workflows/firmware.yml:${{ matrix.target }}",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "A:.github/workflows/firmware.yml:${{ matrix.target }}",
      "v": ".github/workflows/firmware.yml:code-size-report",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/firmware.yml:code-size-report",
      "v": "A:.github/workflows/firmware.yml:code-size-report",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "A:.github/workflows/firmware.yml:code-size-report",
      "v": ".github/workflows/firmware.yml:code-size-report",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/firmware.yml:development-release",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "INP",
      "v": ".github/workflows/firmware.yml:development-release",
-     "c": 1,
-     "k": 1,
-     "class": 2
+     "t": 1,
+     "c": 0,
+     "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/firmware.yml:development-release",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "A:.github/workflows/firmware.yml:${{ matrix.target }}",
      "v": ".github/workflows/firmware.yml:development-release",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "A:.github/workflows/firmware.yml:code-size-report",
      "v": ".github/workflows/firmware.yml:development-release",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/firmware.yml:development-release",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/firmware.yml:stable-release",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "INP",
      "v": ".github/workflows/firmware.yml:stable-release",
-     "c": 1,
-     "k": 1,
-     "class": 2
+     "t": 1,
+     "c": 0,
+     "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/firmware.yml:stable-release",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "A:.github/workflows/firmware.yml:${{ matrix.target }}",
      "v": ".github/workflows/firmware.yml:stable-release",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "A:.github/workflows/firmware.yml:code-size-report",
      "v": ".github/workflows/firmware.yml:stable-release",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/firmware.yml:stable-release",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "REL",
      "v": "DEV",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     }
    ]
   },
   "errors": [],
+  "controls": {
+   "all": {
+    "c12": 0,
+    "c34": 0
+   },
+   "independent": {
+    "c12": 0,
+    "c34": 0
+   }
+  },
   "profile": {
    "all": {
     "w": {
@@ -1188,21 +1612,117 @@
      "e34": 1.0,
      "e45": 1.0
     },
+    "controls": {
+     "c12": 0,
+     "c34": 0
+    },
     "evidence": [],
-    "r_v4": 0.0,
-    "R_plus": 0.0,
-    "R_plus_min": 0.0,
-    "R_plus_max": 0.12,
-    "gate": null,
-    "decision_stand": "запрос свидетельств",
     "labels": {
      "v1": 0.8,
      "v2": 0,
      "v3": 0,
      "v4": 0,
-     "v5": 0.6
+     "v5": 1.0
     },
-    "R_plus_demo_w": 0.12
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.2,
+    "R_plus_box": [
+     0.0,
+     0.2
+    ],
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "decisions": {
+     "N": "запрос свидетельств",
+     "B": "запрос свидетельств",
+     "B_0.496": "запрос свидетельств"
+    },
+    "R_plus_demo_w": 0.2,
+    "min_add": {
+     "N": {
+      "size": 8,
+      "types": 7,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43",
+        "src-verify"
+       ]
+      ]
+     },
+     "B": {
+      "size": 5,
+      "types": 5,
+      "sets": [
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s42",
+        "s43"
+       ]
+      ]
+     },
+     "B_0.496": {
+      "size": 8,
+      "types": 8,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ]
+      ]
+     }
+    }
    },
    "t7": {
     "w": {
@@ -1211,24 +1731,120 @@
      "e34": 1.0,
      "e45": 1.0
     },
+    "controls": {
+     "c12": 0,
+     "c34": 0
+    },
     "evidence": [],
-    "r_v4": 0.0,
-    "R_plus": 0.0,
-    "R_plus_min": 0.0,
-    "R_plus_max": 0.12,
-    "gate": null,
-    "decision_stand": "запрос свидетельств",
     "labels": {
      "v1": 0.8,
      "v2": 0,
      "v3": 0,
      "v4": 0,
-     "v5": 0.6
+     "v5": 1.0
     },
-    "R_plus_demo_w": 0.12
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.2,
+    "R_plus_box": [
+     0.0,
+     0.2
+    ],
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "decisions": {
+     "N": "запрос свидетельств",
+     "B": "запрос свидетельств",
+     "B_0.496": "запрос свидетельств"
+    },
+    "R_plus_demo_w": 0.2,
+    "min_add": {
+     "N": {
+      "size": 8,
+      "types": 7,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43",
+        "src-verify"
+       ]
+      ]
+     },
+     "B": {
+      "size": 5,
+      "types": 5,
+      "sets": [
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s42",
+        "s43"
+       ]
+      ]
+     },
+     "B_0.496": {
+      "size": 8,
+      "types": 8,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ]
+      ]
+     }
+    }
    }
   },
-  "seconds": 0.0238,
+  "seconds": 0.0233,
   "workflow_files": 7,
   "steps": 47,
   "group": "iot",
@@ -1250,72 +1866,65 @@
    ".github/workflows/release.yml:upload"
   ],
   "build_jobs": [],
-  "evidence": {
-   "s32": {
-    "jobs": [
-     ".github/workflows/release.yml:read_targets_from_file"
-    ],
-    "dependent": []
-   }
-  },
+  "evidence": {},
   "edges": {
    "e12": {
-    "c": 1,
-    "k": 0,
-    "why": "исходный код не проверяется",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "подписи исходного кода не проверяются"
    },
    "e23": {
-    "c": 1,
-    "k": 0,
-    "why": "хранилище не проверяет результат сборки",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "хранилище артефактов не проверяет результат сборки (свойство модели)"
    },
    "e34": {
-    "c": 1,
-    "k": 0,
-    "why": "получатель не проверяет результат из хранилища",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "нет блокирующей проверки перед каждой публикацией"
    },
    "e45": {
-    "c": 1,
-    "k": 0,
-    "why": "подписи для загрузчика нет",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "проверка подписи на устройстве в описании не видна (свойство модели)"
    }
   },
   "edges_t7": {
    "e12": {
-    "c": 1,
-    "k": 0,
-    "why": "исходный код не проверяется",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "подписи исходного кода не проверяются"
    },
    "e23": {
-    "c": 1,
-    "k": 0,
-    "why": "хранилище не проверяет результат сборки",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "хранилище артефактов не проверяет результат сборки (свойство модели)"
    },
    "e34": {
-    "c": 1,
-    "k": 0,
-    "why": "получатель не проверяет результат из хранилища",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "нет блокирующей проверки перед каждой публикацией"
    },
    "e45": {
-    "c": 1,
-    "k": 0,
-    "why": "подписи для загрузчика нет",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "проверка подписи на устройстве в описании не видна (свойство модели)"
    }
   },
   "inputs": {
@@ -1346,118 +1955,143 @@
    "write_all": [],
    "idtoken_unpinned": [],
    "self_hosted_pr": [],
-   "self_hosted": 0
+   "self_hosted": 0,
+   "all_third_party_unpinned_nonplatform": 0,
+   "perm_release_write_only_publish": true,
+   "device_sign_jobs": [],
+   "untrusted_wfrun_publish": [],
+   "strict_checks": {
+    "verify": [],
+    "compare": [],
+    "source": []
+   },
+   "liberal_checks": {
+    "verify": [],
+    "compare": [],
+    "source": []
+   }
   },
   "detailed": {
    "nodes": [
     {
      "id": "SRC",
      "label": "исходный код (ревизия запуска)",
-     "stage": "ИК"
+     "stage": "v1"
     },
     {
      "id": ".github/workflows/release.yml:read_targets_from_file",
      "label": "read_targets_from_file",
-     "stage": "Р4/контроль",
-     "evidence": [
-      "s32"
-     ]
+     "stage": "check",
+     "device_sign": false,
+     "evidence": []
     },
     {
      "id": ".github/workflows/release.yml:release",
      "label": "release",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/release.yml:upload",
      "label": "upload",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": "INP",
      "label": "закреплённые внешние входы",
-     "stage": "С"
+     "stage": "input"
     },
     {
      "id": "REL",
      "label": "хранилище выпусков",
-     "stage": "Р4"
+     "stage": "v4"
     },
     {
      "id": "DEV",
      "label": "устройство",
-     "stage": "О"
+     "stage": "v5"
     }
    ],
    "edges": [
     {
      "u": "INP",
      "v": ".github/workflows/release.yml:read_targets_from_file",
-     "c": 1,
-     "k": 1,
-     "class": 2
+     "t": 1,
+     "c": 0,
+     "class": 3
     },
     {
      "u": "INP",
      "v": ".github/workflows/release.yml:release",
-     "c": 1,
-     "k": 1,
-     "class": 2
+     "t": 1,
+     "c": 0,
+     "class": 3
     },
     {
      "u": ".github/workflows/release.yml:release",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/release.yml:upload",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "INP",
      "v": ".github/workflows/release.yml:upload",
-     "c": 1,
-     "k": 1,
-     "class": 2
+     "t": 1,
+     "c": 0,
+     "class": 3
     },
     {
      "u": ".github/workflows/release.yml:release",
      "v": ".github/workflows/release.yml:upload",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": ".github/workflows/release.yml:read_targets_from_file",
      "v": ".github/workflows/release.yml:upload",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": ".github/workflows/release.yml:upload",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "REL",
      "v": "DEV",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     }
    ]
   },
   "errors": [],
+  "controls": {
+   "all": {
+    "c12": 0,
+    "c34": 0
+   },
+   "independent": {
+    "c12": 0,
+    "c34": 0
+   }
+  },
   "profile": {
    "all": {
     "w": {
@@ -1466,23 +2100,117 @@
      "e34": 1.0,
      "e45": 1.0
     },
-    "evidence": [
-     "s32"
-    ],
-    "r_v4": 0.0,
-    "R_plus": 0.0,
-    "R_plus_min": 0.0,
-    "R_plus_max": 0.12,
-    "gate": null,
-    "decision_stand": "запрос свидетельств",
+    "controls": {
+     "c12": 0,
+     "c34": 0
+    },
+    "evidence": [],
     "labels": {
      "v1": 0.8,
      "v2": 0,
-     "v3": 0.5,
+     "v3": 0,
      "v4": 0,
-     "v5": 0.6
+     "v5": 1.0
     },
-    "R_plus_demo_w": 0.12
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.2,
+    "R_plus_box": [
+     0.0,
+     0.2
+    ],
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "decisions": {
+     "N": "запрос свидетельств",
+     "B": "запрос свидетельств",
+     "B_0.496": "запрос свидетельств"
+    },
+    "R_plus_demo_w": 0.2,
+    "min_add": {
+     "N": {
+      "size": 8,
+      "types": 7,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43",
+        "src-verify"
+       ]
+      ]
+     },
+     "B": {
+      "size": 5,
+      "types": 5,
+      "sets": [
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s42",
+        "s43"
+       ]
+      ]
+     },
+     "B_0.496": {
+      "size": 8,
+      "types": 8,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ]
+      ]
+     }
+    }
    },
    "t7": {
     "w": {
@@ -1491,26 +2219,120 @@
      "e34": 1.0,
      "e45": 1.0
     },
-    "evidence": [
-     "s32"
-    ],
-    "r_v4": 0.0,
-    "R_plus": 0.0,
-    "R_plus_min": 0.0,
-    "R_plus_max": 0.12,
-    "gate": null,
-    "decision_stand": "запрос свидетельств",
+    "controls": {
+     "c12": 0,
+     "c34": 0
+    },
+    "evidence": [],
     "labels": {
      "v1": 0.8,
      "v2": 0,
-     "v3": 0.5,
+     "v3": 0,
      "v4": 0,
-     "v5": 0.6
+     "v5": 1.0
     },
-    "R_plus_demo_w": 0.12
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.2,
+    "R_plus_box": [
+     0.0,
+     0.2
+    ],
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "decisions": {
+     "N": "запрос свидетельств",
+     "B": "запрос свидетельств",
+     "B_0.496": "запрос свидетельств"
+    },
+    "R_plus_demo_w": 0.2,
+    "min_add": {
+     "N": {
+      "size": 8,
+      "types": 7,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43",
+        "src-verify"
+       ]
+      ]
+     },
+     "B": {
+      "size": 5,
+      "types": 5,
+      "sets": [
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s42",
+        "s43"
+       ]
+      ]
+     },
+     "B_0.496": {
+      "size": 8,
+      "types": 8,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ]
+      ]
+     }
+    }
    }
   },
-  "seconds": 0.0108,
+  "seconds": 0.0109,
   "workflow_files": 2,
   "steps": 17,
   "group": "autopilot",
@@ -1581,66 +2403,78 @@
      ".github/workflows/macos.yml:macOS"
     ],
     "dependent": []
+   },
+   "s42": {
+    "jobs": [
+     ".github/workflows/pypi.yml:publish"
+    ],
+    "dependent": [
+     ".github/workflows/pypi.yml:publish: действие pypa/gh-action-pypi-publish@release/v1"
+    ],
+    "key_only": false,
+    "implicit": [
+     "s42: аттестация публикации PEP 740 по умолчанию"
+    ]
    }
   },
   "edges": {
    "e12": {
-    "c": 1,
-    "k": 0,
-    "why": "исходный код не проверяется",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "подписи исходного кода не проверяются"
    },
    "e23": {
-    "c": 1,
-    "k": 0,
-    "why": "хранилище не проверяет результат сборки",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "хранилище артефактов не проверяет результат сборки (свойство модели)"
    },
    "e34": {
-    "c": 1,
-    "k": 0,
-    "why": "получатель не проверяет результат из хранилища",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "нет блокирующей проверки перед каждой публикацией"
    },
    "e45": {
-    "c": 1,
-    "k": 0,
-    "why": "подписи для загрузчика нет",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "проверка подписи на устройстве в описании не видна (свойство модели)"
    }
   },
   "edges_t7": {
    "e12": {
-    "c": 1,
-    "k": 0,
-    "why": "исходный код не проверяется",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "подписи исходного кода не проверяются"
    },
    "e23": {
-    "c": 1,
-    "k": 0,
-    "why": "хранилище не проверяет результат сборки",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "хранилище артефактов не проверяет результат сборки (свойство модели)"
    },
    "e34": {
-    "c": 1,
-    "k": 0,
-    "why": "получатель не проверяет результат из хранилища",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "нет блокирующей проверки перед каждой публикацией"
    },
    "e45": {
-    "c": 1,
-    "k": 0,
-    "why": "подписи для загрузчика нет",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "проверка подписи на устройстве в описании не видна (свойство модели)"
    }
   },
   "inputs": {
@@ -1685,19 +2519,34 @@
     ".github/workflows/pypi.yml:publish"
    ],
    "self_hosted_pr": [],
-   "self_hosted": 0
+   "self_hosted": 0,
+   "all_third_party_unpinned_nonplatform": 27,
+   "perm_release_write_only_publish": false,
+   "device_sign_jobs": [],
+   "untrusted_wfrun_publish": [],
+   "strict_checks": {
+    "verify": [],
+    "compare": [],
+    "source": []
+   },
+   "liberal_checks": {
+    "verify": [],
+    "compare": [],
+    "source": []
+   }
   },
   "detailed": {
    "nodes": [
     {
      "id": "SRC",
      "label": "исходный код (ревизия запуска)",
-     "stage": "ИК"
+     "stage": "v1"
     },
     {
      "id": ".github/workflows/linux.yml:alpine-linux",
      "label": "alpine-linux",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": [
       "s43"
      ]
@@ -1705,13 +2554,15 @@
     {
      "id": ".github/workflows/linux.yml:check-docker-changes",
      "label": "check-docker-changes",
-     "stage": "Р4/контроль",
+     "stage": "check",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/linux.yml:deb-package",
      "label": "deb-package",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": [
       "s43"
      ]
@@ -1719,31 +2570,36 @@
     {
      "id": ".github/workflows/linux.yml:dockcross-android",
      "label": "dockcross-android",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/linux.yml:dockcross-linux",
      "label": "dockcross-linux",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/linux.yml:dockcross-linux-musl",
      "label": "dockcross-linux-musl",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/linux.yml:dockcross-manylinux",
      "label": "dockcross-manylinux",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/linux.yml:ubuntu-superbuild",
      "label": "ubuntu-superbuild",
-     "stage": "С",
+     "stage": "build",
+     "device_sign": false,
      "evidence": [
       "s43"
      ]
@@ -1751,37 +2607,43 @@
     {
      "id": ".github/workflows/linux.yml:update-docker-images",
      "label": "update-docker-images",
-     "stage": "Р4/контроль",
+     "stage": "check",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/linux.yml:update-docker-images/build-docker-images",
      "label": "build-docker-images",
-     "stage": "С",
+     "stage": "build",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/linux.yml:update-docker-images/determine-docker-tag",
      "label": "determine-docker-tag",
-     "stage": "Р4/контроль",
+     "stage": "check",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/macos.yml:iOS",
      "label": "iOS",
-     "stage": "С",
+     "stage": "build",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/macos.yml:iOS-XCFramework",
      "label": "iOS-XCFramework",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/macos.yml:macOS",
      "label": "macOS",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": [
       "s43"
      ]
@@ -1789,599 +2651,616 @@
     {
      "id": ".github/workflows/pypi.yml:check",
      "label": "check",
-     "stage": "Р4/контроль",
+     "stage": "check",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/pypi.yml:publish",
      "label": "publish",
-     "stage": "Р4",
-     "evidence": []
+     "stage": "publish",
+     "device_sign": false,
+     "evidence": [
+      "s42"
+     ]
     },
     {
      "id": "A:.github/workflows/pypi.yml:pypi-dist",
      "label": "артефакт pypi-dist",
-     "stage": "Р3"
+     "stage": "v3"
     },
     {
      "id": ".github/workflows/windows.yml:Windows-mavsdk-library-builds",
      "label": "Windows-mavsdk-library-builds",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
      "label": "Windows-mavsdk-library-combine",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": "A:.github/workflows/windows.yml:mavsdk_wheel_windows_${{ matrix.arch }}",
      "label": "артефакт mavsdk_wheel_windows_${{ matrix.arch }}",
-     "stage": "Р3"
+     "stage": "v3"
     },
     {
      "id": "A:.github/workflows/windows.yml:mavsdk_debug_symbols_windows_${{ matrix.arch }}",
      "label": "артефакт mavsdk_debug_symbols_windows_${{ matrix.arch }}",
-     "stage": "Р3"
+     "stage": "v3"
     },
     {
      "id": "A:.github/workflows/windows.yml:mavsdk_server-windows-${{ matrix.arch }}-release",
      "label": "артефакт mavsdk_server-windows-${{ matrix.arch }}-release",
-     "stage": "Р3"
+     "stage": "v3"
     },
     {
      "id": "A:.github/workflows/windows.yml:mavsdk-windows-${{ matrix.arch }}-${{ matrix.config }}",
      "label": "артефакт mavsdk-windows-${{ matrix.arch }}-${{ matrix.config }}",
-     "stage": "Р3"
+     "stage": "v3"
     },
     {
      "id": "A:.github/workflows/windows.yml:mavsdk-windows-${{ matrix.arch }}",
      "label": "артефакт mavsdk-windows-${{ matrix.arch }}",
-     "stage": "Р3"
+     "stage": "v3"
     },
     {
      "id": ".github/workflows/windows.yml:Windows-mavsdk_server",
      "label": "Windows-mavsdk_server",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": "INP",
      "label": "закреплённые внешние входы",
-     "stage": "С"
+     "stage": "input"
     },
     {
      "id": "INU",
      "label": "незакреплённые внешние входы",
-     "stage": "С"
+     "stage": "input"
     },
     {
      "id": "REL",
      "label": "хранилище выпусков",
-     "stage": "Р4"
+     "stage": "v4"
     },
     {
      "id": "DEV",
      "label": "устройство",
-     "stage": "О"
+     "stage": "v5"
     }
    ],
    "edges": [
     {
      "u": "SRC",
      "v": ".github/workflows/linux.yml:alpine-linux",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/linux.yml:alpine-linux",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/linux.yml:alpine-linux",
      "v": "REL",
-     "c": 1,
-     "k": 0,
-     "class": 3
-    },
-    {
-     "u": "SRC",
-     "v": ".github/workflows/linux.yml:check-docker-changes",
+     "t": 1,
      "c": 0,
-     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/linux.yml:check-docker-changes",
+     "t": 0,
+     "c": 0,
      "class": 2
     },
     {
      "u": "INP",
      "v": ".github/workflows/linux.yml:check-docker-changes",
-     "c": 1,
-     "k": 1,
-     "class": 2
+     "t": 1,
+     "c": 0,
+     "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/linux.yml:deb-package",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INP",
      "v": ".github/workflows/linux.yml:deb-package",
-     "c": 1,
-     "k": 1,
-     "class": 2
+     "t": 1,
+     "c": 0,
+     "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/linux.yml:deb-package",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/linux.yml:check-docker-changes",
      "v": ".github/workflows/linux.yml:deb-package",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": ".github/workflows/linux.yml:update-docker-images",
      "v": ".github/workflows/linux.yml:deb-package",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": ".github/workflows/linux.yml:deb-package",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/linux.yml:dockcross-android",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/linux.yml:dockcross-android",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/linux.yml:dockcross-android",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/linux.yml:dockcross-linux",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/linux.yml:dockcross-linux",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/linux.yml:check-docker-changes",
      "v": ".github/workflows/linux.yml:dockcross-linux",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": ".github/workflows/linux.yml:update-docker-images",
      "v": ".github/workflows/linux.yml:dockcross-linux",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": ".github/workflows/linux.yml:dockcross-linux",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/linux.yml:dockcross-linux-musl",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/linux.yml:dockcross-linux-musl",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/linux.yml:dockcross-linux-musl",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/linux.yml:dockcross-manylinux",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/linux.yml:dockcross-manylinux",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/linux.yml:dockcross-manylinux",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/linux.yml:ubuntu-superbuild",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INP",
      "v": ".github/workflows/linux.yml:ubuntu-superbuild",
-     "c": 1,
-     "k": 1,
-     "class": 2
+     "t": 1,
+     "c": 0,
+     "class": 3
     },
     {
      "u": ".github/workflows/linux.yml:check-docker-changes",
      "v": ".github/workflows/linux.yml:ubuntu-superbuild",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": ".github/workflows/linux.yml:update-docker-images",
      "v": ".github/workflows/linux.yml:ubuntu-superbuild",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": ".github/workflows/linux.yml:check-docker-changes",
      "v": ".github/workflows/linux.yml:update-docker-images",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": ".github/workflows/linux.yml:update-docker-images/determine-docker-tag",
      "v": ".github/workflows/linux.yml:update-docker-images",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": ".github/workflows/linux.yml:update-docker-images/build-docker-images",
      "v": ".github/workflows/linux.yml:update-docker-images",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "SRC",
      "v": ".github/workflows/linux.yml:update-docker-images/build-docker-images",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/linux.yml:update-docker-images/build-docker-images",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/linux.yml:update-docker-images/determine-docker-tag",
      "v": ".github/workflows/linux.yml:update-docker-images/build-docker-images",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": ".github/workflows/linux.yml:check-docker-changes",
      "v": ".github/workflows/linux.yml:update-docker-images/determine-docker-tag",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "SRC",
      "v": ".github/workflows/macos.yml:iOS",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/macos.yml:iOS",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/macos.yml:iOS-XCFramework",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "INU",
      "v": ".github/workflows/macos.yml:iOS-XCFramework",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/macos.yml:iOS-XCFramework",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/macos.yml:macOS",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/macos.yml:macOS",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/macos.yml:macOS",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/pypi.yml:publish",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/pypi.yml:check",
      "v": "A:.github/workflows/pypi.yml:pypi-dist",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "A:.github/workflows/pypi.yml:pypi-dist",
      "v": ".github/workflows/pypi.yml:publish",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/pypi.yml:publish",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/windows.yml:Windows-mavsdk-library-builds",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/windows.yml:Windows-mavsdk-library-builds",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/windows.yml:Windows-mavsdk-library-builds",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/windows.yml:Windows-mavsdk_server",
      "v": "A:.github/workflows/windows.yml:mavsdk_wheel_windows_${{ matrix.arch }}",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "A:.github/workflows/windows.yml:mavsdk_wheel_windows_${{ matrix.arch }}",
      "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/windows.yml:Windows-mavsdk_server",
      "v": "A:.github/workflows/windows.yml:mavsdk_debug_symbols_windows_${{ matrix.arch }}",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "A:.github/workflows/windows.yml:mavsdk_debug_symbols_windows_${{ matrix.arch }}",
      "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/windows.yml:Windows-mavsdk_server",
      "v": "A:.github/workflows/windows.yml:mavsdk_server-windows-${{ matrix.arch }}-release",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "A:.github/workflows/windows.yml:mavsdk_server-windows-${{ matrix.arch }}-release",
      "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/windows.yml:Windows-mavsdk-library-builds",
      "v": "A:.github/workflows/windows.yml:mavsdk-windows-${{ matrix.arch }}-${{ matrix.config }}",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "A:.github/workflows/windows.yml:mavsdk-windows-${{ matrix.arch }}-${{ matrix.config }}",
      "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
      "v": "A:.github/workflows/windows.yml:mavsdk-windows-${{ matrix.arch }}",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "A:.github/workflows/windows.yml:mavsdk-windows-${{ matrix.arch }}",
      "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "A:.github/workflows/windows.yml:mavsdk_wheel_windows_${{ matrix.arch }}",
      "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "A:.github/workflows/windows.yml:mavsdk_debug_symbols_windows_${{ matrix.arch }}",
      "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "A:.github/workflows/windows.yml:mavsdk_server-windows-${{ matrix.arch }}-release",
      "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "A:.github/workflows/windows.yml:mavsdk-windows-${{ matrix.arch }}-${{ matrix.config }}",
      "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "A:.github/workflows/windows.yml:mavsdk-windows-${{ matrix.arch }}",
      "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/windows.yml:Windows-mavsdk_server",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/windows.yml:Windows-mavsdk_server",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/windows.yml:Windows-mavsdk_server",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "REL",
      "v": "DEV",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     }
    ]
   },
   "errors": [],
+  "controls": {
+   "all": {
+    "c12": 0,
+    "c34": 0
+   },
+   "independent": {
+    "c12": 0,
+    "c34": 0
+   }
+  },
   "profile": {
    "all": {
     "w": {
@@ -2390,23 +3269,101 @@
      "e34": 1.0,
      "e45": 1.0
     },
+    "controls": {
+     "c12": 0,
+     "c34": 0
+    },
     "evidence": [
+     "s42",
      "s43"
     ],
-    "r_v4": 0.0,
-    "R_plus": 0.0,
-    "R_plus_min": 0.0,
-    "R_plus_max": 0.12,
-    "gate": null,
-    "decision_stand": "запрос свидетельств",
     "labels": {
      "v1": 0.8,
      "v2": 0,
      "v3": 0,
-     "v4": 0.3,
-     "v5": 0.6
+     "v4": 0.7,
+     "v5": 1.0
     },
-    "R_plus_demo_w": 0.1488
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.2,
+    "R_plus_box": [
+     0.0,
+     0.312
+    ],
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "decisions": {
+     "N": "запрос свидетельств",
+     "B": "запрос свидетельств",
+     "B_0.496": "запрос свидетельств"
+    },
+    "R_plus_demo_w": 0.312,
+    "min_add": {
+     "N": {
+      "size": 6,
+      "types": 5,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "src-verify"
+       ]
+      ]
+     },
+     "B": {
+      "size": 3,
+      "types": 3,
+      "sets": [
+       [
+        "s22",
+        "s23",
+        "s31"
+       ]
+      ]
+     },
+     "B_0.496": {
+      "size": 6,
+      "types": 6,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41"
+       ]
+      ]
+     }
+    }
    },
    "t7": {
     "w": {
@@ -2415,26 +3372,109 @@
      "e34": 1.0,
      "e45": 1.0
     },
+    "controls": {
+     "c12": 0,
+     "c34": 0
+    },
     "evidence": [
      "s43"
     ],
-    "r_v4": 0.0,
-    "R_plus": 0.0,
-    "R_plus_min": 0.0,
-    "R_plus_max": 0.12,
-    "gate": null,
-    "decision_stand": "запрос свидетельств",
     "labels": {
      "v1": 0.8,
      "v2": 0,
      "v3": 0,
      "v4": 0.3,
-     "v5": 0.6
+     "v5": 1.0
     },
-    "R_plus_demo_w": 0.1488
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.2,
+    "R_plus_box": [
+     0.0,
+     0.248
+    ],
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "decisions": {
+     "N": "запрос свидетельств",
+     "B": "запрос свидетельств",
+     "B_0.496": "запрос свидетельств"
+    },
+    "R_plus_demo_w": 0.248,
+    "min_add": {
+     "N": {
+      "size": 7,
+      "types": 6,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "src-verify"
+       ]
+      ]
+     },
+     "B": {
+      "size": 4,
+      "types": 4,
+      "sets": [
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s42"
+       ]
+      ]
+     },
+     "B_0.496": {
+      "size": 7,
+      "types": 7,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42"
+       ]
+      ]
+     }
+    }
    }
   },
-  "seconds": 0.1497,
+  "seconds": 0.1457,
   "workflow_files": 9,
   "steps": 359,
   "group": "gcs",
@@ -2465,62 +3505,62 @@
   "evidence": {},
   "edges": {
    "e12": {
-    "c": 1,
-    "k": 0,
-    "why": "исходный код не проверяется",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "подписи исходного кода не проверяются"
    },
    "e23": {
-    "c": 1,
-    "k": 0,
-    "why": "хранилище не проверяет результат сборки",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "хранилище артефактов не проверяет результат сборки (свойство модели)"
    },
    "e34": {
-    "c": 1,
-    "k": 0,
-    "why": "получатель не проверяет результат из хранилища",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "нет блокирующей проверки перед каждой публикацией"
    },
    "e45": {
-    "c": 1,
-    "k": 0,
-    "why": "подписи для загрузчика нет",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "проверка подписи на устройстве в описании не видна (свойство модели)"
    }
   },
   "edges_t7": {
    "e12": {
-    "c": 1,
-    "k": 0,
-    "why": "исходный код не проверяется",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "подписи исходного кода не проверяются"
    },
    "e23": {
-    "c": 1,
-    "k": 0,
-    "why": "хранилище не проверяет результат сборки",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "хранилище артефактов не проверяет результат сборки (свойство модели)"
    },
    "e34": {
-    "c": 1,
-    "k": 0,
-    "why": "получатель не проверяет результат из хранилища",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "нет блокирующей проверки перед каждой публикацией"
    },
    "e45": {
-    "c": 1,
-    "k": 0,
-    "why": "подписи для загрузчика нет",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "проверка подписи на устройстве в описании не видна (свойство модели)"
    }
   },
   "inputs": {
@@ -2554,126 +3594,154 @@
    "write_all": [],
    "idtoken_unpinned": [],
    "self_hosted_pr": [],
-   "self_hosted": 0
+   "self_hosted": 0,
+   "all_third_party_unpinned_nonplatform": 6,
+   "perm_release_write_only_publish": false,
+   "device_sign_jobs": [],
+   "untrusted_wfrun_publish": [],
+   "strict_checks": {
+    "verify": [],
+    "compare": [],
+    "source": []
+   },
+   "liberal_checks": {
+    "verify": [],
+    "compare": [],
+    "source": []
+   }
   },
   "detailed": {
    "nodes": [
     {
      "id": "SRC",
      "label": "исходный код (ревизия запуска)",
-     "stage": "ИК"
+     "stage": "v1"
     },
     {
      "id": ".github/workflows/workflow.yaml:build",
      "label": "build",
-     "stage": "С",
+     "stage": "build",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/workflow.yaml:build2",
      "label": "build2",
-     "stage": "С",
+     "stage": "build",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/workflow.yaml:build_idf",
      "label": "build_idf",
-     "stage": "С",
+     "stage": "build",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/workflow.yaml:refs",
      "label": "refs",
-     "stage": "Р4/контроль",
+     "stage": "check",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": "INU",
      "label": "незакреплённые внешние входы",
-     "stage": "С"
+     "stage": "input"
     }
    ],
    "edges": [
     {
      "u": "SRC",
      "v": ".github/workflows/workflow.yaml:build",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/workflow.yaml:build",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/workflow.yaml:refs",
      "v": ".github/workflows/workflow.yaml:build",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "SRC",
      "v": ".github/workflows/workflow.yaml:build2",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/workflow.yaml:build2",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/workflow.yaml:refs",
      "v": ".github/workflows/workflow.yaml:build2",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "SRC",
      "v": ".github/workflows/workflow.yaml:build_idf",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/workflow.yaml:build_idf",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/workflow.yaml:refs",
      "v": ".github/workflows/workflow.yaml:build_idf",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "SRC",
      "v": ".github/workflows/workflow.yaml:refs",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "INU",
      "v": ".github/workflows/workflow.yaml:refs",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     }
    ]
   },
   "errors": [],
+  "controls": {
+   "all": {
+    "c12": 0,
+    "c34": 0
+   },
+   "independent": {
+    "c12": 0,
+    "c34": 0
+   }
+  },
   "profile": {
    "all": {
     "w": {
@@ -2682,21 +3750,117 @@
      "e34": 1.0,
      "e45": 1.0
     },
+    "controls": {
+     "c12": 0,
+     "c34": 0
+    },
     "evidence": [],
-    "r_v4": 0.0,
-    "R_plus": 0.0,
-    "R_plus_min": 0.0,
-    "R_plus_max": 0.12,
-    "gate": null,
-    "decision_stand": "запрос свидетельств",
     "labels": {
      "v1": 0.8,
      "v2": 0,
      "v3": 0,
      "v4": 0,
-     "v5": 0.6
+     "v5": 1.0
     },
-    "R_plus_demo_w": 0.12
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.2,
+    "R_plus_box": [
+     0.0,
+     0.2
+    ],
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "decisions": {
+     "N": "запрос свидетельств",
+     "B": "запрос свидетельств",
+     "B_0.496": "запрос свидетельств"
+    },
+    "R_plus_demo_w": 0.2,
+    "min_add": {
+     "N": {
+      "size": 8,
+      "types": 7,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43",
+        "src-verify"
+       ]
+      ]
+     },
+     "B": {
+      "size": 5,
+      "types": 5,
+      "sets": [
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s42",
+        "s43"
+       ]
+      ]
+     },
+     "B_0.496": {
+      "size": 8,
+      "types": 8,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ]
+      ]
+     }
+    }
    },
    "t7": {
     "w": {
@@ -2705,24 +3869,120 @@
      "e34": 1.0,
      "e45": 1.0
     },
+    "controls": {
+     "c12": 0,
+     "c34": 0
+    },
     "evidence": [],
-    "r_v4": 0.0,
-    "R_plus": 0.0,
-    "R_plus_min": 0.0,
-    "R_plus_max": 0.12,
-    "gate": null,
-    "decision_stand": "запрос свидетельств",
     "labels": {
      "v1": 0.8,
      "v2": 0,
      "v3": 0,
      "v4": 0,
-     "v5": 0.6
+     "v5": 1.0
     },
-    "R_plus_demo_w": 0.12
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.2,
+    "R_plus_box": [
+     0.0,
+     0.2
+    ],
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "decisions": {
+     "N": "запрос свидетельств",
+     "B": "запрос свидетельств",
+     "B_0.496": "запрос свидетельств"
+    },
+    "R_plus_demo_w": 0.2,
+    "min_add": {
+     "N": {
+      "size": 8,
+      "types": 7,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43",
+        "src-verify"
+       ]
+      ]
+     },
+     "B": {
+      "size": 5,
+      "types": 5,
+      "sets": [
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s42",
+        "s43"
+       ]
+      ]
+     },
+     "B_0.496": {
+      "size": 8,
+      "types": 8,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ]
+      ]
+     }
+    }
    }
   },
-  "seconds": 0.0284,
+  "seconds": 0.0281,
   "workflow_files": 1,
   "steps": 44,
   "group": "iot",
@@ -2768,62 +4028,62 @@
   },
   "edges": {
    "e12": {
-    "c": 1,
-    "k": 0,
-    "why": "исходный код не проверяется",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "подписи исходного кода не проверяются"
    },
    "e23": {
-    "c": 1,
-    "k": 0,
-    "why": "хранилище не проверяет результат сборки",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "хранилище артефактов не проверяет результат сборки (свойство модели)"
    },
    "e34": {
-    "c": 1,
-    "k": 0,
-    "why": "получатель не проверяет результат из хранилища",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "нет блокирующей проверки перед каждой публикацией"
    },
    "e45": {
-    "c": 1,
-    "k": 0,
-    "why": "подписи для загрузчика нет",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "проверка подписи на устройстве в описании не видна (свойство модели)"
    }
   },
   "edges_t7": {
    "e12": {
-    "c": 1,
-    "k": 0,
-    "why": "исходный код не проверяется",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "подписи исходного кода не проверяются"
    },
    "e23": {
-    "c": 1,
-    "k": 0,
-    "why": "хранилище не проверяет результат сборки",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "хранилище артефактов не проверяет результат сборки (свойство модели)"
    },
    "e34": {
-    "c": 1,
-    "k": 0,
-    "why": "получатель не проверяет результат из хранилища",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "нет блокирующей проверки перед каждой публикацией"
    },
    "e45": {
-    "c": 1,
-    "k": 0,
-    "why": "подписи для загрузчика нет",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "проверка подписи на устройстве в описании не видна (свойство модели)"
    }
   },
   "inputs": {
@@ -2854,69 +4114,94 @@
    "write_all": [],
    "idtoken_unpinned": [],
    "self_hosted_pr": [],
-   "self_hosted": 0
+   "self_hosted": 0,
+   "all_third_party_unpinned_nonplatform": 12,
+   "perm_release_write_only_publish": false,
+   "device_sign_jobs": [],
+   "untrusted_wfrun_publish": [],
+   "strict_checks": {
+    "verify": [],
+    "compare": [],
+    "source": []
+   },
+   "liberal_checks": {
+    "verify": [],
+    "compare": [],
+    "source": []
+   }
   },
   "detailed": {
    "nodes": [
     {
      "id": "SRC",
      "label": "исходный код (ревизия запуска)",
-     "stage": "ИК"
+     "stage": "v1"
     },
     {
      "id": ".github/workflows/release.yml:publish-release",
      "label": "publish-release",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": "INU",
      "label": "незакреплённые внешние входы",
-     "stage": "С"
+     "stage": "input"
     },
     {
      "id": "REL",
      "label": "хранилище выпусков",
-     "stage": "Р4"
+     "stage": "v4"
     },
     {
      "id": "DEV",
      "label": "устройство",
-     "stage": "О"
+     "stage": "v5"
     }
    ],
    "edges": [
     {
      "u": "SRC",
      "v": ".github/workflows/release.yml:publish-release",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/release.yml:publish-release",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/release.yml:publish-release",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "REL",
      "v": "DEV",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     }
    ]
   },
   "errors": [],
+  "controls": {
+   "all": {
+    "c12": 0,
+    "c34": 0
+   },
+   "independent": {
+    "c12": 0,
+    "c34": 0
+   }
+  },
   "profile": {
    "all": {
     "w": {
@@ -2925,24 +4210,78 @@
      "e34": 1.0,
      "e45": 1.0
     },
+    "controls": {
+     "c12": 0,
+     "c34": 0
+    },
     "evidence": [
      "s13",
      "s43"
     ],
-    "r_v4": 0.0,
-    "R_plus": 0.0,
-    "R_plus_min": 0.0,
-    "R_plus_max": 0.12,
-    "gate": null,
-    "decision_stand": "запрос свидетельств",
     "labels": {
      "v1": 1.0,
      "v2": 0,
      "v3": 0,
      "v4": 0.3,
-     "v5": 0.6
+     "v5": 1.0
     },
-    "R_plus_demo_w": 0.1488
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.2,
+    "R_plus_box": [
+     0.0,
+     0.248
+    ],
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "decisions": {
+     "N": "запрос свидетельств",
+     "B": "запрос свидетельств",
+     "B_0.496": "запрос свидетельств"
+    },
+    "R_plus_demo_w": 0.248,
+    "min_add": {
+     "N": {
+      "size": 6,
+      "types": 6,
+      "sets": [
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42"
+       ]
+      ]
+     },
+     "B": {
+      "size": 4,
+      "types": 4,
+      "sets": [
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s42"
+       ]
+      ]
+     },
+     "B_0.496": {
+      "size": 6,
+      "types": 6,
+      "sets": [
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42"
+       ]
+      ]
+     }
+    }
    },
    "t7": {
     "w": {
@@ -2951,27 +4290,81 @@
      "e34": 1.0,
      "e45": 1.0
     },
+    "controls": {
+     "c12": 0,
+     "c34": 0
+    },
     "evidence": [
      "s13",
      "s43"
     ],
-    "r_v4": 0.0,
-    "R_plus": 0.0,
-    "R_plus_min": 0.0,
-    "R_plus_max": 0.12,
-    "gate": null,
-    "decision_stand": "запрос свидетельств",
     "labels": {
      "v1": 1.0,
      "v2": 0,
      "v3": 0,
      "v4": 0.3,
-     "v5": 0.6
+     "v5": 1.0
     },
-    "R_plus_demo_w": 0.1488
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.2,
+    "R_plus_box": [
+     0.0,
+     0.248
+    ],
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "decisions": {
+     "N": "запрос свидетельств",
+     "B": "запрос свидетельств",
+     "B_0.496": "запрос свидетельств"
+    },
+    "R_plus_demo_w": 0.248,
+    "min_add": {
+     "N": {
+      "size": 6,
+      "types": 6,
+      "sets": [
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42"
+       ]
+      ]
+     },
+     "B": {
+      "size": 4,
+      "types": 4,
+      "sets": [
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s42"
+       ]
+      ]
+     },
+     "B_0.496": {
+      "size": 6,
+      "types": 6,
+      "sets": [
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42"
+       ]
+      ]
+     }
+    }
    }
   },
-  "seconds": 0.0338,
+  "seconds": 0.0266,
   "workflow_files": 10,
   "steps": 75,
   "group": "iot",
@@ -3031,72 +4424,66 @@
      ".github/workflows/publish_x21_inputs.yml:publish"
     ],
     "dependent": []
-   },
-   "s32": {
-    "jobs": [
-     ".github/workflows/build_components.yml:component"
-    ],
-    "dependent": []
    }
   },
   "edges": {
    "e12": {
-    "c": 1,
-    "k": 0,
-    "why": "исходный код не проверяется",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "подписи исходного кода не проверяются"
    },
    "e23": {
-    "c": 1,
-    "k": 0,
-    "why": "хранилище не проверяет результат сборки",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "хранилище артефактов не проверяет результат сборки (свойство модели)"
    },
    "e34": {
-    "c": 1,
-    "k": 1,
-    "why": "сверка с дайджестом или аттестацией",
-    "class": 2,
-    "w": 0.8
+    "t": 1,
+    "c": 0,
+    "class": 3,
+    "w": 1.0,
+    "why": "нет блокирующей проверки перед каждой публикацией"
    },
    "e45": {
-    "c": 1,
-    "k": 0,
-    "why": "подписи для загрузчика нет",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "проверка подписи на устройстве в описании не видна (свойство модели)"
    }
   },
   "edges_t7": {
    "e12": {
-    "c": 1,
-    "k": 0,
-    "why": "исходный код не проверяется",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "подписи исходного кода не проверяются"
    },
    "e23": {
-    "c": 1,
-    "k": 0,
-    "why": "хранилище не проверяет результат сборки",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "хранилище артефактов не проверяет результат сборки (свойство модели)"
    },
    "e34": {
-    "c": 1,
-    "k": 1,
-    "why": "сверка с дайджестом или аттестацией",
-    "class": 2,
-    "w": 0.8
+    "t": 1,
+    "c": 0,
+    "class": 3,
+    "w": 1.0,
+    "why": "нет блокирующей проверки перед каждой публикацией"
    },
    "e45": {
-    "c": 1,
-    "k": 0,
-    "why": "подписи для загрузчика нет",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "проверка подписи на устройстве в описании не видна (свойство модели)"
    }
   },
   "inputs": {
@@ -3127,57 +4514,92 @@
    "write_all": [],
    "idtoken_unpinned": [],
    "self_hosted_pr": [],
-   "self_hosted": 0
+   "self_hosted": 0,
+   "all_third_party_unpinned_nonplatform": 11,
+   "perm_release_write_only_publish": true,
+   "device_sign_jobs": [],
+   "untrusted_wfrun_publish": [],
+   "strict_checks": {
+    "verify": [
+     ".github/workflows/publish_luckfox_inputs.yml:publish",
+     ".github/workflows/publish_x21_inputs.yml:publish"
+    ],
+    "compare": [
+     ".github/workflows/publish_luckfox_inputs.yml:publish",
+     ".github/workflows/publish_x21_inputs.yml:publish"
+    ],
+    "source": []
+   },
+   "liberal_checks": {
+    "verify": [
+     ".github/workflows/build_components.yml:component",
+     ".github/workflows/final_ci.yml:architecture-packages",
+     ".github/workflows/publish_luckfox_inputs.yml:publish",
+     ".github/workflows/publish_x21_inputs.yml:publish"
+    ],
+    "compare": [
+     ".github/workflows/build_components.yml:component",
+     ".github/workflows/final_ci.yml:architecture-packages",
+     ".github/workflows/publish_luckfox_inputs.yml:publish",
+     ".github/workflows/publish_x21_inputs.yml:publish"
+    ],
+    "source": []
+   }
   },
   "detailed": {
    "nodes": [
     {
      "id": "SRC",
      "label": "исходный код (ревизия запуска)",
-     "stage": "ИК"
+     "stage": "v1"
     },
     {
      "id": ".github/workflows/build_components.yml:component",
      "label": "component",
-     "stage": "Р4",
-     "evidence": [
-      "s32"
-     ]
+     "stage": "publish",
+     "device_sign": false,
+     "evidence": []
     },
     {
      "id": ".github/workflows/build_luckfox_sysroot.yml:build-sysroot",
      "label": "build-sysroot",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/build_video_crypto_plugin.yml:build-and-publish",
      "label": "build-and-publish",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/final_ci.yml:architecture-packages",
      "label": "architecture-packages",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/final_ci.yml:x20",
      "label": "x20",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/prepare_cross_sysroots.yml:sysroot",
      "label": "sysroot",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/publish_luckfox_inputs.yml:publish",
      "label": "publish",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": [
       "s31"
      ]
@@ -3185,7 +4607,8 @@
     {
      "id": ".github/workflows/publish_x21_inputs.yml:publish",
      "label": "publish",
-     "stage": "Р4",
+     "stage": "publish",
+     "device_sign": false,
      "evidence": [
       "s31"
      ]
@@ -3193,241 +4616,351 @@
     {
      "id": "INP",
      "label": "закреплённые внешние входы",
-     "stage": "С"
+     "stage": "input"
     },
     {
      "id": "INU",
      "label": "незакреплённые внешние входы",
-     "stage": "С"
+     "stage": "input"
     },
     {
      "id": "REL",
      "label": "хранилище выпусков",
-     "stage": "Р4"
+     "stage": "v4"
     },
     {
      "id": "DEV",
      "label": "устройство",
-     "stage": "О"
+     "stage": "v5"
     }
    ],
    "edges": [
     {
      "u": "SRC",
      "v": ".github/workflows/build_components.yml:component",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/build_components.yml:component",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/build_luckfox_sysroot.yml:build-sysroot",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/build_luckfox_sysroot.yml:build-sysroot",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/build_luckfox_sysroot.yml:build-sysroot",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/build_video_crypto_plugin.yml:build-and-publish",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/build_video_crypto_plugin.yml:build-and-publish",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/build_video_crypto_plugin.yml:build-and-publish",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/final_ci.yml:architecture-packages",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INP",
      "v": ".github/workflows/final_ci.yml:architecture-packages",
-     "c": 1,
-     "k": 1,
-     "class": 2
+     "t": 1,
+     "c": 0,
+     "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/final_ci.yml:architecture-packages",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/final_ci.yml:architecture-packages",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/final_ci.yml:x20",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/final_ci.yml:x20",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/final_ci.yml:architecture-packages",
      "v": ".github/workflows/final_ci.yml:x20",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": ".github/workflows/final_ci.yml:x20",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "SRC",
      "v": ".github/workflows/prepare_cross_sysroots.yml:sysroot",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "INU",
      "v": ".github/workflows/prepare_cross_sysroots.yml:sysroot",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/prepare_cross_sysroots.yml:sysroot",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/publish_luckfox_inputs.yml:publish",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/publish_x21_inputs.yml:publish",
      "v": "REL",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "REL",
      "v": "DEV",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     }
    ]
   },
   "errors": [],
+  "controls": {
+   "all": {
+    "c12": 0,
+    "c34": 0
+   },
+   "independent": {
+    "c12": 0,
+    "c34": 0
+   }
+  },
   "profile": {
    "all": {
     "w": {
      "e12": 1.0,
      "e23": 1.0,
-     "e34": 0.8,
+     "e34": 1.0,
      "e45": 1.0
+    },
+    "controls": {
+     "c12": 0,
+     "c34": 0
     },
     "evidence": [
      "s13",
      "s31",
-     "s32",
      "s43"
     ],
-    "r_v4": 0.06,
-    "R_plus": 0.036,
-    "R_plus_min": 0.0,
-    "R_plus_max": 0.1488,
-    "gate": null,
-    "decision_stand": "запрос свидетельств",
     "labels": {
      "v1": 1.0,
      "v2": 0,
-     "v3": 1.0,
+     "v3": 0.5,
      "v4": 0.3,
-     "v5": 0.6
+     "v5": 1.0
     },
-    "R_plus_demo_w": 0.1488
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.2,
+    "R_plus_box": [
+     0.0,
+     0.2672
+    ],
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "decisions": {
+     "N": "запрос свидетельств",
+     "B": "запрос свидетельств",
+     "B_0.496": "запрос свидетельств"
+    },
+    "R_plus_demo_w": 0.248,
+    "min_add": {
+     "N": {
+      "size": 5,
+      "types": 5,
+      "sets": [
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s41",
+        "s42"
+       ]
+      ]
+     },
+     "B": {
+      "size": 3,
+      "types": 3,
+      "sets": [
+       [
+        "s22",
+        "s23",
+        "s42"
+       ]
+      ]
+     },
+     "B_0.496": {
+      "size": 5,
+      "types": 5,
+      "sets": [
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s41",
+        "s42"
+       ]
+      ]
+     }
+    }
    },
    "t7": {
     "w": {
      "e12": 1.0,
      "e23": 1.0,
-     "e34": 0.8,
+     "e34": 1.0,
      "e45": 1.0
+    },
+    "controls": {
+     "c12": 0,
+     "c34": 0
     },
     "evidence": [
      "s13",
      "s31",
-     "s32",
      "s43"
     ],
-    "r_v4": 0.06,
-    "R_plus": 0.036,
-    "R_plus_min": 0.0,
-    "R_plus_max": 0.1488,
-    "gate": null,
-    "decision_stand": "запрос свидетельств",
     "labels": {
      "v1": 1.0,
      "v2": 0,
-     "v3": 1.0,
+     "v3": 0.5,
      "v4": 0.3,
-     "v5": 0.6
+     "v5": 1.0
     },
-    "R_plus_demo_w": 0.1488
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.2,
+    "R_plus_box": [
+     0.0,
+     0.2672
+    ],
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "decisions": {
+     "N": "запрос свидетельств",
+     "B": "запрос свидетельств",
+     "B_0.496": "запрос свидетельств"
+    },
+    "R_plus_demo_w": 0.248,
+    "min_add": {
+     "N": {
+      "size": 5,
+      "types": 5,
+      "sets": [
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s41",
+        "s42"
+       ]
+      ]
+     },
+     "B": {
+      "size": 3,
+      "types": 3,
+      "sets": [
+       [
+        "s22",
+        "s23",
+        "s42"
+       ]
+      ]
+     },
+     "B_0.496": {
+      "size": 5,
+      "types": 5,
+      "sets": [
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s41",
+        "s42"
+       ]
+      ]
+     }
+    }
    }
   },
-  "seconds": 0.149,
+  "seconds": 0.104,
   "workflow_files": 17,
   "steps": 199,
   "group": "autopilot",
@@ -3452,62 +4985,62 @@
   "evidence": {},
   "edges": {
    "e12": {
-    "c": 1,
-    "k": 0,
-    "why": "исходный код не проверяется",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "подписи исходного кода не проверяются"
    },
    "e23": {
-    "c": 1,
-    "k": 0,
-    "why": "хранилище не проверяет результат сборки",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "хранилище артефактов не проверяет результат сборки (свойство модели)"
    },
    "e34": {
-    "c": 1,
-    "k": 0,
-    "why": "получатель не проверяет результат из хранилища",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "нет блокирующей проверки перед каждой публикацией"
    },
    "e45": {
-    "c": 1,
-    "k": 0,
-    "why": "подписи для загрузчика нет",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "проверка подписи на устройстве в описании не видна (свойство модели)"
    }
   },
   "edges_t7": {
    "e12": {
-    "c": 1,
-    "k": 0,
-    "why": "исходный код не проверяется",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "подписи исходного кода не проверяются"
    },
    "e23": {
-    "c": 1,
-    "k": 0,
-    "why": "хранилище не проверяет результат сборки",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "хранилище артефактов не проверяет результат сборки (свойство модели)"
    },
    "e34": {
-    "c": 1,
-    "k": 0,
-    "why": "получатель не проверяет результат из хранилища",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "нет блокирующей проверки перед каждой публикацией"
    },
    "e45": {
-    "c": 1,
-    "k": 0,
-    "why": "подписи для загрузчика нет",
+    "t": 1,
+    "c": 0,
     "class": 3,
-    "w": 1.0
+    "w": 1.0,
+    "why": "проверка подписи на устройстве в описании не видна (свойство модели)"
    }
   },
   "inputs": {
@@ -3540,65 +5073,91 @@
    "write_all": [],
    "idtoken_unpinned": [],
    "self_hosted_pr": [],
-   "self_hosted": 0
+   "self_hosted": 0,
+   "all_third_party_unpinned_nonplatform": 4,
+   "perm_release_write_only_publish": false,
+   "device_sign_jobs": [],
+   "untrusted_wfrun_publish": [],
+   "strict_checks": {
+    "verify": [],
+    "compare": [],
+    "source": []
+   },
+   "liberal_checks": {
+    "verify": [],
+    "compare": [],
+    "source": []
+   }
   },
   "detailed": {
    "nodes": [
     {
      "id": "SRC",
      "label": "исходный код (ревизия запуска)",
-     "stage": "ИК"
+     "stage": "v1"
     },
     {
      "id": ".github/workflows/ble-test.yml:collect-tests",
      "label": "collect-tests",
-     "stage": "Р4/контроль",
+     "stage": "check",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": ".github/workflows/ble-test.yml:run-tests",
      "label": "run-tests",
-     "stage": "С",
+     "stage": "build",
+     "device_sign": false,
      "evidence": []
     },
     {
      "id": "INU",
      "label": "незакреплённые внешние входы",
-     "stage": "С"
+     "stage": "input"
     }
    ],
    "edges": [
     {
      "u": "SRC",
      "v": ".github/workflows/ble-test.yml:collect-tests",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     },
     {
      "u": "SRC",
      "v": ".github/workflows/ble-test.yml:run-tests",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": "INU",
      "v": ".github/workflows/ble-test.yml:run-tests",
-     "c": 1,
-     "k": 0,
+     "t": 1,
+     "c": 0,
      "class": 3
     },
     {
      "u": ".github/workflows/ble-test.yml:collect-tests",
      "v": ".github/workflows/ble-test.yml:run-tests",
+     "t": 0,
      "c": 0,
-     "k": 0,
      "class": 2
     }
    ]
   },
   "errors": [],
+  "controls": {
+   "all": {
+    "c12": 0,
+    "c34": 0
+   },
+   "independent": {
+    "c12": 0,
+    "c34": 0
+   }
+  },
   "profile": {
    "all": {
     "w": {
@@ -3607,21 +5166,117 @@
      "e34": 1.0,
      "e45": 1.0
     },
+    "controls": {
+     "c12": 0,
+     "c34": 0
+    },
     "evidence": [],
-    "r_v4": 0.0,
-    "R_plus": 0.0,
-    "R_plus_min": 0.0,
-    "R_plus_max": 0.12,
-    "gate": null,
-    "decision_stand": "запрос свидетельств",
     "labels": {
      "v1": 0.8,
      "v2": 0,
      "v3": 0,
      "v4": 0,
-     "v5": 0.6
+     "v5": 1.0
     },
-    "R_plus_demo_w": 0.12
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.2,
+    "R_plus_box": [
+     0.0,
+     0.2
+    ],
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "decisions": {
+     "N": "запрос свидетельств",
+     "B": "запрос свидетельств",
+     "B_0.496": "запрос свидетельств"
+    },
+    "R_plus_demo_w": 0.2,
+    "min_add": {
+     "N": {
+      "size": 8,
+      "types": 7,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43",
+        "src-verify"
+       ]
+      ]
+     },
+     "B": {
+      "size": 5,
+      "types": 5,
+      "sets": [
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s42",
+        "s43"
+       ]
+      ]
+     },
+     "B_0.496": {
+      "size": 8,
+      "types": 8,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ]
+      ]
+     }
+    }
    },
    "t7": {
     "w": {
@@ -3630,24 +5285,120 @@
      "e34": 1.0,
      "e45": 1.0
     },
+    "controls": {
+     "c12": 0,
+     "c34": 0
+    },
     "evidence": [],
-    "r_v4": 0.0,
-    "R_plus": 0.0,
-    "R_plus_min": 0.0,
-    "R_plus_max": 0.12,
-    "gate": null,
-    "decision_stand": "запрос свидетельств",
     "labels": {
      "v1": 0.8,
      "v2": 0,
      "v3": 0,
      "v4": 0,
-     "v5": 0.6
+     "v5": 1.0
     },
-    "R_plus_demo_w": 0.12
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.2,
+    "R_plus_box": [
+     0.0,
+     0.2
+    ],
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "decisions": {
+     "N": "запрос свидетельств",
+     "B": "запрос свидетельств",
+     "B_0.496": "запрос свидетельств"
+    },
+    "R_plus_demo_w": 0.2,
+    "min_add": {
+     "N": {
+      "size": 8,
+      "types": 7,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43",
+        "src-verify"
+       ]
+      ]
+     },
+     "B": {
+      "size": 5,
+      "types": 5,
+      "sets": [
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42"
+       ],
+       [
+        "s22",
+        "s23",
+        "s31",
+        "s42",
+        "s43"
+       ]
+      ]
+     },
+     "B_0.496": {
+      "size": 8,
+      "types": 8,
+      "sets": [
+       [
+        "s13",
+        "s21",
+        "s22",
+        "s23",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ],
+       [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s31",
+        "s41",
+        "s42",
+        "s43"
+       ]
+      ]
+     }
+    }
    }
   },
-  "seconds": 0.0485,
+  "seconds": 0.039,
   "workflow_files": 9,
   "steps": 70,
   "group": "iot",

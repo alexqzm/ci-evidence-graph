@@ -34,6 +34,8 @@ class Step:
     with_: dict
     env: dict
     origin: str = "job"
+    if_: str = ""                  # условие шага
+    continue_on_error: bool = False
 
 
 @dataclass
@@ -58,6 +60,7 @@ class Job:
     wf_env: dict
     job_env: dict
     matrix_text: str = ""
+    continue_on_error: bool = False
 
 
 @dataclass
@@ -176,6 +179,11 @@ def _composite_steps(root: Path, local: str, depth: int, seen: set) -> list | No
     return None
 
 
+def _truthy(v) -> bool:
+    """continue-on-error: выражение считается возможной истиной (консервативно для проверок)."""
+    return v is not None and v is not False and str(v).strip().lower() not in ("false", "0", "")
+
+
 def _steps(root: Path, raw: list, origin: str, depth: int = 0, seen: set = frozenset()) -> list:
     out = []
     for s in raw or []:
@@ -185,7 +193,10 @@ def _steps(root: Path, raw: list, origin: str, depth: int = 0, seen: set = froze
         run = s.get("run") if isinstance(s.get("run"), str) else ""
         w = s.get("with") if isinstance(s.get("with"), dict) else {}
         env = s.get("env") if isinstance(s.get("env"), dict) else {}
-        step = Step(str(s.get("name") or (ref.raw if ref else run.split("\n")[0][:60])), ref, run, w, env, origin)
+        cond = s.get("if")
+        coe = s.get("continue-on-error")
+        step = Step(str(s.get("name") or (ref.raw if ref else run.split("\n")[0][:60])), ref, run, w, env, origin,
+                    "" if cond is None else str(cond), _truthy(coe))
         out.append(step)
         if ref and ref.kind == "local" and depth < 4:
             inner = _composite_steps(root, ref.name, depth, set(seen))
@@ -240,7 +251,8 @@ def load_workflow(root: Path, path: Path, caller: dict | None = None, depth: int
                   None, j.get("outputs") if isinstance(j.get("outputs"), dict) else {},
                   (j.get("environment") if isinstance(j.get("environment"), str)
                    else (j.get("environment") or {}).get("name") if isinstance(j.get("environment"), dict) else None),
-                  jev, tag_push, wf_env, j.get("env") if isinstance(j.get("env"), dict) else {}, matrix_text)
+                  jev, tag_push, wf_env, j.get("env") if isinstance(j.get("env"), dict) else {}, matrix_text,
+                  _truthy(j.get("continue-on-error")))
         if jref and jref.kind == "local" and depth < 3:
             target = (root / jref.name[2:]).resolve()
             if not str(target).startswith(str(root)):

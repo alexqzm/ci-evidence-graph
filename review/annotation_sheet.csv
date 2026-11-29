@@ -1,0 +1,45 @@
+id,выборка,проект,вид,код,решение анализатора,разметчик 1 (tp/fp),разметчик 2 (tp/fp),пояснение разметчика 1
+1,корпус,mavlink/qgroundcontrol,свидетельство,s13 статический анализ,найдено анализатором,tp,,CodeQL при отправке в ветку
+2,корпус,zephyrproject-rtos/zephyr,свидетельство,s13 статический анализ,найдено анализатором,tp,,CodeQL
+3,корпус,openthread/openthread,свидетельство,s13 статический анализ,найдено анализатором,tp,,CodeQL
+4,корпус,esphome/esphome,свидетельство,s13 статический анализ,найдено анализатором,tp,,"clang-tidy в ci.yml при отправке в ветки dev, beta, release"
+5,корпус,flipperdevices/flipperzero-firmware,свидетельство,s13 статический анализ,найдено анализатором,tp,,PVS-Studio при отправке в ветку dev
+6,корпус,project-chip/connectedhomeip,свидетельство,s13 статический анализ,найдено анализатором,tp,,CodeQL в задаче сборки при вызове с run-codeql
+7,корпус,LinuxCNC/linuxcnc,свидетельство,s13 статический анализ,найдено анализатором,tp,,scripts/cppcheck.sh
+8,корпус,mavlink/qgroundcontrol,свидетельство,s22 аттестация происхождения,найдено анализатором,tp,,actions/attest без предиката: аттестация происхождения
+9,корпус,mavlink/qgroundcontrol,свидетельство,s41 SBOM,найдено анализатором,tp,,anchore/sbom-action и аттестация SBOM
+10,корпус,zephyrproject-rtos/zephyr,свидетельство,s41 SBOM,найдено анализатором,tp,,reuse spdx в задаче выпуска
+11,корпус,mavlink/qgroundcontrol,свидетельство,s42 подпись пакета,найдено анализатором,tp,,подпись приложения macOS (сертификат P12)
+12,корпус,ArduPilot/MissionPlanner,свидетельство,s42 подпись пакета,найдено анализатором,tp,,подпись APK r0adkll/sign-android-release
+13,корпус,home-assistant/operating-system,свидетельство,s42 подпись пакета,найдено анализатором,tp,,cosign sign-blob файла SHA256SUMS
+14,корпус,meshtastic/firmware,свидетельство,s42 подпись пакета,найдено анализатором,tp,,подпись GPG пакета для PPA и SignPath
+15,корпус,esphome/esphome,свидетельство,s42 подпись пакета,найдено анализатором,tp,,"аттестация публикации PEP 740 по умолчанию: доверенная публикация (id-token: write), pypa/gh-action-pypi-publish v1.14.3"
+16,корпус,PX4/PX4-Autopilot,свидетельство,s43 результаты тестирования,найдено анализатором,fp,,"unittest сценариев формирования целей сборки, а не прошивки"
+17,корпус,betaflight/betaflight,свидетельство,s43 результаты тестирования,найдено анализатором,tp,,make test-all
+18,корпус,ExpressLRS/ExpressLRS,свидетельство,s43 результаты тестирования,найдено анализатором,tp,,pio test -e native
+19,корпус,mavlink/qgroundcontrol,свидетельство,s43 результаты тестирования,найдено анализатором,tp,,gradlew testDebugUnitTest
+20,корпус,ArduPilot/MissionPlanner,свидетельство,s43 результаты тестирования,найдено анализатором,tp,,"dotnet test, test-package.sh"
+21,корпус,zephyrproject-rtos/zephyr,свидетельство,s43 результаты тестирования,найдено анализатором,tp,,tox для библиотеки devicetree из выпускаемого дерева исходного кода
+22,корпус,adafruit/circuitpython,свидетельство,s43 результаты тестирования,найдено анализатором,tp,,run-tests.py
+23,корпус,openthread/openthread,свидетельство,s43 результаты тестирования,найдено анализатором,tp,,ctest --preset simulation
+24,корпус,esphome/esphome,свидетельство,s43 результаты тестирования,найдено анализатором,fp,,"npm test сценариев GitHub, не входящих в пакет"
+25,корпус,meshtastic/firmware,свидетельство,s43 результаты тестирования,найдено анализатором,tp,,platformio test и отчёт dorny/test-reporter
+26,корпус,project-chip/connectedhomeip,свидетельство,s43 результаты тестирования,найдено анализатором,tp,,unittest библиотеки Python из SDK
+27,корпус,ArduPilot/MissionPlanner,пометка зависимости,s42,зависимое,tp,,"ключ подписи APK получает действие r0adkll/sign-android-release, заданное тегом v1"
+28,корпус,home-assistant/operating-system,пометка зависимости,s42,зависимое,tp,,cosign-installer@v4.1.3 выполняется перед подписью в задаче с id-token: write
+29,корпус,esphome/esphome,пометка зависимости,s42,зависимое,tp,,"токен OIDC для аттестации получает pypa/gh-action-pypi-publish, заданное тегом v1.14.3"
+30,корпус,meshtastic/firmware,пометка зависимости,s42,зависимое,tp,,"ключ GPG импортирует crazy-max/ghaction-import-gpg, заданное тегом v7"
+31,К1,Hypfer/Valetudo,свидетельство,s13 статический анализ,найдено анализатором,tp,,CodeQL
+32,К1,OpenHD/OpenHD,свидетельство,s13 статический анализ,найдено анализатором,tp,,SonarQube
+33,К1,OpenHD/OpenHD,свидетельство,s31 сверка артефакта с дайджестом или аттестацией,найдено анализатором,fp,,sha256sum -c по файлу контрольной суммы из того же артефакта: проверка не независима
+34,К1,wled/WLED,свидетельство,s43 результаты тестирования,найдено анализатором,fp,,npm test средства генерации веб-интерфейса (testCdata)
+35,К1,rusefi/rusefi,свидетельство,s43 результаты тестирования,найдено анализатором,tp,,gradlew test консоли из комплекта выпуска
+36,К1,mavlink/MAVSDK,свидетельство,s43 результаты тестирования,найдено анализатором,tp,,unit_tests_runner
+37,К1,Hypfer/Valetudo,свидетельство,s43 результаты тестирования,найдено анализатором,tp,,npm test серверной части
+38,К1,OpenHD/OpenHD,свидетельство,s43 результаты тестирования,найдено анализатором,tp,,ctest наземной части
+39,К1,mavlink/MAVSDK,свидетельство,s42 подпись пакета,найдено анализатором,tp,,"аттестация публикации PEP 740 по умолчанию: доверенная публикация (id-token: write), pypa/gh-action-pypi-publish ветки release/v1"
+40,К1,mavlink/MAVSDK,пометка зависимости,s42,зависимое,tp,,"токен OIDC для аттестации получает pypa/gh-action-pypi-publish, заданное веткой release/v1"
+41,К2,speeduino/speeduino,свидетельство,s43 результаты тестирования,найдено анализатором,tp,,platformio test: модульные тесты прошивки (вне линии)
+42,К2,emuflight/EmuFlight,свидетельство,s43 результаты тестирования,найдено анализатором,tp,,make test: модульные тесты прошивки (вне линии)
+43,К2,betaflight/betaflight-configurator,свидетельство,s43 результаты тестирования,найдено анализатором,tp,,npm run test: тесты конфигуратора (вне линии)
+44,К2,betaflight/betaflight-configurator,свидетельство,s42 подпись пакета,найдено анализатором,tp,,подпись APK ключом из RELEASE_KEYSTORE (android.injected.signing) и подпись приложения macOS; ключ в секретах подтверждён командой подписи

@@ -1,0 +1,16 @@
+
+##### qmk/qmk_firmware  сценариев: 3  свидетельства описания: []
+
+##### speeduino/speeduino  сценариев: 0  свидетельства описания: ['s43']
+
+##### rotorflight/rotorflight-firmware  сценариев: 1  свидетельства описания: []
+
+##### emuflight/EmuFlight  сценариев: 0  свидетельства описания: ['s43']
+
+##### betaflight/betaflight-configurator  сценариев: 2  свидетельства описания: ['s42', 's43']
+
+##### bdring/FluidNC  сценариев: 3  свидетельства описания: []
+
+##### letscontrolit/ESPEasy  сценариев: 2  свидетельства описания: []
+
+##### nodemcu/nodemcu-firmware  сценариев: 0  свидетельства описания: []

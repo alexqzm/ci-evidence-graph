@@ -1,63 +1,383 @@
 {
- "_описание": "Ручная проверка срабатываний правил на уровне проекта (тип свидетельства в проекте). verdict: tp - признак есть в описании и относится к выпускаемому ПО; fp - срабатывание ложное. misses - пропуски, найденные поиском ключевых слов по задачам линии происхождения. Проверку выполнил Claude (Anthropic) по тексту описаний; автору статьи следует перепроверить выборочно.",
+ "_описание": "Ручная проверка анализатора. evidence: вердикт по каждому срабатыванию правила свидетельства на уровне «тип свидетельства в проекте» (tp - признак есть в описании и относится к выпускаемому ПО, fp - срабатывание ложное). misses: пропуски, найденные поиском ключевых слов по задачам линии. dependency: вердикт по каждой пометке зависимости (tp - отмеченный незакреплённый код действительно исполняется в задаче, порождающей свидетельство, и получает ключ или токен). controls: засчитанный строгими правилами контроль (в корпусе и контрольной выборке не засчитан ни один). Проверку выполнил Claude (Anthropic) по тексту описаний; автору статьи и второму разметчику следует проверить независимо по листам review/corpus_review.txt и review/holdout_review.txt.",
  "corpus": {
-  "s13": {"mavlink/qgroundcontrol": ["tp", "CodeQL при отправке в ветку"],
-          "zephyrproject-rtos/zephyr": ["tp", "CodeQL"],
-          "openthread/openthread": ["tp", "CodeQL"],
-          "esphome/esphome": ["tp", "clang-tidy в ci.yml при отправке в ветки dev, beta, release"],
-          "flipperdevices/flipperzero-firmware": ["tp", "PVS-Studio при отправке в ветку dev"],
-          "project-chip/connectedhomeip": ["tp", "CodeQL в задаче сборки при вызове с run-codeql"],
-          "LinuxCNC/linuxcnc": ["tp", "scripts/cppcheck.sh"]},
-  "s22": {"mavlink/qgroundcontrol": ["tp", "actions/attest без предиката: аттестация происхождения"]},
-  "s32": {"mavlink/qgroundcontrol": ["tp", "права заданы явно, запись только у задач публикации"],
-          "zephyrproject-rtos/zephyr": ["tp", "то же"],
-          "openthread/openthread": ["tp", "то же"],
-          "esphome/esphome": ["tp", "то же"],
-          "openwrt/openwrt": ["tp", "то же"],
-          "meshtastic/firmware": ["tp", "то же"],
-          "LinuxCNC/linuxcnc": ["tp", "то же"]},
-  "s41": {"mavlink/qgroundcontrol": ["tp", "anchore/sbom-action и аттестация SBOM"],
-          "zephyrproject-rtos/zephyr": ["tp", "reuse spdx в задаче выпуска"]},
-  "s42": {"mavlink/qgroundcontrol": ["tp", "подпись приложения macOS (сертификат P12)"],
-          "ArduPilot/MissionPlanner": ["tp", "подпись APK r0adkll/sign-android-release"],
-          "home-assistant/operating-system": ["tp", "cosign sign-blob файла SHA256SUMS"],
-          "meshtastic/firmware": ["tp", "подпись GPG пакета для PPA и SignPath"]},
-  "s43": {"PX4/PX4-Autopilot": ["fp", "unittest сценариев формирования целей сборки, а не прошивки"],
-          "betaflight/betaflight": ["tp", "make test-all"],
-          "ExpressLRS/ExpressLRS": ["tp", "pio test -e native"],
-          "mavlink/qgroundcontrol": ["tp", "gradlew testDebugUnitTest"],
-          "ArduPilot/MissionPlanner": ["tp", "dotnet test, test-package.sh"],
-          "zephyrproject-rtos/zephyr": ["tp", "tox для библиотеки devicetree из выпускаемого дерева исходного кода"],
-          "adafruit/circuitpython": ["tp", "run-tests.py"],
-          "openthread/openthread": ["tp", "ctest --preset simulation"],
-          "esphome/esphome": ["fp", "npm test сценариев GitHub, не входящих в пакет"],
-          "meshtastic/firmware": ["tp", "platformio test и отчёт dorny/test-reporter"],
-          "project-chip/connectedhomeip": ["tp", "unittest библиотеки Python из SDK"]},
-  "s51": {"home-assistant/operating-system": ["tp", "подпись пакета RAUC ключом из секретов, проверяется агентом обновления"]},
-  "misses": [["mavlink/qgroundcontrol", "s31", "сверка аттестаций пакетов внутри сценария tools/ci/publish/publish_set.py"]]
+  "evidence": {
+   "s13": {
+    "mavlink/qgroundcontrol": [
+     "tp",
+     "CodeQL при отправке в ветку"
+    ],
+    "zephyrproject-rtos/zephyr": [
+     "tp",
+     "CodeQL"
+    ],
+    "openthread/openthread": [
+     "tp",
+     "CodeQL"
+    ],
+    "esphome/esphome": [
+     "tp",
+     "clang-tidy в ci.yml при отправке в ветки dev, beta, release"
+    ],
+    "flipperdevices/flipperzero-firmware": [
+     "tp",
+     "PVS-Studio при отправке в ветку dev"
+    ],
+    "project-chip/connectedhomeip": [
+     "tp",
+     "CodeQL в задаче сборки при вызове с run-codeql"
+    ],
+    "LinuxCNC/linuxcnc": [
+     "tp",
+     "scripts/cppcheck.sh"
+    ]
+   },
+   "s22": {
+    "mavlink/qgroundcontrol": [
+     "tp",
+     "actions/attest без предиката: аттестация происхождения"
+    ]
+   },
+   "s41": {
+    "mavlink/qgroundcontrol": [
+     "tp",
+     "anchore/sbom-action и аттестация SBOM"
+    ],
+    "zephyrproject-rtos/zephyr": [
+     "tp",
+     "reuse spdx в задаче выпуска"
+    ]
+   },
+   "s42": {
+    "mavlink/qgroundcontrol": [
+     "tp",
+     "подпись приложения macOS (сертификат P12)"
+    ],
+    "ArduPilot/MissionPlanner": [
+     "tp",
+     "подпись APK r0adkll/sign-android-release"
+    ],
+    "home-assistant/operating-system": [
+     "tp",
+     "cosign sign-blob файла SHA256SUMS"
+    ],
+    "meshtastic/firmware": [
+     "tp",
+     "подпись GPG пакета для PPA и SignPath"
+    ],
+    "esphome/esphome": [
+     "tp",
+     "аттестация публикации PEP 740 по умолчанию: доверенная публикация (id-token: write), pypa/gh-action-pypi-publish v1.14.3"
+    ]
+   },
+   "s43": {
+    "PX4/PX4-Autopilot": [
+     "fp",
+     "unittest сценариев формирования целей сборки, а не прошивки"
+    ],
+    "betaflight/betaflight": [
+     "tp",
+     "make test-all"
+    ],
+    "ExpressLRS/ExpressLRS": [
+     "tp",
+     "pio test -e native"
+    ],
+    "mavlink/qgroundcontrol": [
+     "tp",
+     "gradlew testDebugUnitTest"
+    ],
+    "ArduPilot/MissionPlanner": [
+     "tp",
+     "dotnet test, test-package.sh"
+    ],
+    "zephyrproject-rtos/zephyr": [
+     "tp",
+     "tox для библиотеки devicetree из выпускаемого дерева исходного кода"
+    ],
+    "adafruit/circuitpython": [
+     "tp",
+     "run-tests.py"
+    ],
+    "openthread/openthread": [
+     "tp",
+     "ctest --preset simulation"
+    ],
+    "esphome/esphome": [
+     "fp",
+     "npm test сценариев GitHub, не входящих в пакет"
+    ],
+    "meshtastic/firmware": [
+     "tp",
+     "platformio test и отчёт dorny/test-reporter"
+    ],
+    "project-chip/connectedhomeip": [
+     "tp",
+     "unittest библиотеки Python из SDK"
+    ]
+   }
+  },
+  "misses": [
+   [
+    "mavlink/qgroundcontrol",
+    "s31",
+    "сверка аттестаций пакетов внутри сценария tools/ci/publish/publish_set.py"
+   ],
+   [
+    "PX4/PX4-Autopilot",
+    "s13",
+    "make clang-tidy: цель системы сборки в задаче на ветке main (вне линии); найдено при сравнении с проверкой SAST средства Scorecard"
+   ]
+  ],
+  "dependency": {
+   "ArduPilot/MissionPlanner": {
+    "s42": [
+     "tp",
+     "ключ подписи APK получает действие r0adkll/sign-android-release, заданное тегом v1"
+    ]
+   },
+   "home-assistant/operating-system": {
+    "s42": [
+     "tp",
+     "cosign-installer@v4.1.3 выполняется перед подписью в задаче с id-token: write"
+    ]
+   },
+   "esphome/esphome": {
+    "s42": [
+     "tp",
+     "токен OIDC для аттестации получает pypa/gh-action-pypi-publish, заданное тегом v1.14.3"
+    ]
+   },
+   "meshtastic/firmware": {
+    "s42": [
+     "tp",
+     "ключ GPG импортирует crazy-max/ghaction-import-gpg, заданное тегом v7"
+    ]
+   }
+  },
+  "controls": {},
+  "channel_misses": [
+   [
+    "mcu-tools/mcuboot",
+    "host",
+    "публикация imgtool в PyPI командой twine внутри сценария ci/imgtool_run.sh",
+    []
+   ]
+  ]
  },
  "holdout": {
-  "s13": {"Hypfer/Valetudo": ["tp", "CodeQL"], "OpenHD/OpenHD": ["tp", "SonarQube"]},
-  "s31": {"OpenHD/OpenHD": ["fp", "sha256sum -c по файлу контрольной суммы из того же артефакта: проверка не независима"]},
-  "s32": {"bitcraze/crazyflie-firmware": ["tp", "права заданы явно"], "OpenHD/OpenHD": ["tp", "права заданы явно"]},
-  "s43": {"wled/WLED": ["fp", "npm test средства генерации веб-интерфейса (testCdata)"],
-          "rusefi/rusefi": ["tp", "gradlew test консоли из комплекта выпуска"],
-          "mavlink/MAVSDK": ["tp", "unit_tests_runner"],
-          "Hypfer/Valetudo": ["tp", "npm test серверной части"],
-          "OpenHD/OpenHD": ["tp", "ctest наземной части"]},
-  "misses": [["openmv/openmv", "s43", "тесты в QEMU через функцию ci_run_qemu_tests из подключаемого сценария"]]
+  "evidence": {
+   "s13": {
+    "Hypfer/Valetudo": [
+     "tp",
+     "CodeQL"
+    ],
+    "OpenHD/OpenHD": [
+     "tp",
+     "SonarQube"
+    ]
+   },
+   "s31": {
+    "OpenHD/OpenHD": [
+     "fp",
+     "sha256sum -c по файлу контрольной суммы из того же артефакта: проверка не независима"
+    ]
+   },
+   "s43": {
+    "wled/WLED": [
+     "fp",
+     "npm test средства генерации веб-интерфейса (testCdata)"
+    ],
+    "rusefi/rusefi": [
+     "tp",
+     "gradlew test консоли из комплекта выпуска"
+    ],
+    "mavlink/MAVSDK": [
+     "tp",
+     "unit_tests_runner"
+    ],
+    "Hypfer/Valetudo": [
+     "tp",
+     "npm test серверной части"
+    ],
+    "OpenHD/OpenHD": [
+     "tp",
+     "ctest наземной части"
+    ]
+   },
+   "s42": {
+    "mavlink/MAVSDK": [
+     "tp",
+     "аттестация публикации PEP 740 по умолчанию: доверенная публикация (id-token: write), pypa/gh-action-pypi-publish ветки release/v1"
+    ]
+   }
+  },
+  "misses": [
+   [
+    "openmv/openmv",
+    "s43",
+    "тесты в QEMU через функцию ci_run_qemu_tests из подключаемого сценария"
+   ]
+  ],
+  "dependency": {
+   "mavlink/MAVSDK": {
+    "s42": [
+     "tp",
+     "токен OIDC для аттестации получает pypa/gh-action-pypi-publish, заданное веткой release/v1"
+    ]
+   }
+  },
+  "controls": {},
+  "channel_misses": []
  },
  "validation": {
-  "scii-gate": {"truth": ["s22", "s24", "s32"], "fp": [["s43", "тесты кода модуля допуска, а не прошивки (вне линии)"]],
-                "misses": [], "e12": "класс 2 верно: исходный код ArduPilot клонируется по тегу и сверяется с коммитом"},
-  "rbpo-pipeline": {"truth": ["s11", "s13", "s22", "s23", "s31", "s32", "s41", "s43"],
-                    "fp": [["s43", "тесты самого набора rbpo-pipeline (ci.yml), а не демонстрационного приложения"],
-                           ["Т7 s22", "зависимость из-за pip install по умолчанию в самопроверке"]],
-                    "misses_generic": [["s11", "проверка подписей коммитов внутри команды rbpo-pipeline source"],
-                                       ["s23", "сравнение с повторной сборкой командой rbpo-pipeline repro"],
-                                       ["s31", "сверка командами store-verify и attest-verify"],
-                                       ["s43", "тесты приложения внутри команды rbpo-pipeline tests"]],
-                    "misses_ext": [["s11", "проверка подписей коммитов внутри команды rbpo-pipeline source"],
-                                   ["s43", "тесты приложения внутри команды rbpo-pipeline tests"]]}
+  "scii-gate": {
+   "truth": [
+    "s22",
+    "s24"
+   ],
+   "fp": [
+    [
+     "s43",
+     "тесты кода модуля допуска, а не прошивки (вне линии)"
+    ]
+   ],
+   "misses": [],
+   "e12": "класс 3: исходный код ArduPilot клонируется по тегу и сверяется с коммитом, это неизменность ссылки, а не проверка подписи",
+   "note": "s32 из прав задач больше не засчитывается; s43 вне линии - тесты кода модуля допуска"
+  },
+  "rbpo-pipeline": {
+   "truth": [
+    "s13",
+    "s22",
+    "s23",
+    "s31",
+    "s41",
+    "s43"
+   ],
+   "fp": [
+    [
+     "s43",
+     "тесты самого набора rbpo-pipeline (ci.yml), а не демонстрационного приложения"
+    ]
+   ],
+   "misses_generic": [
+    [
+     "s11",
+     "проверка подписей коммитов внутри команды rbpo-pipeline source"
+    ],
+    [
+     "s23",
+     "сравнение с повторной сборкой командой rbpo-pipeline repro"
+    ],
+    [
+     "s31",
+     "сверка командами store-verify и attest-verify"
+    ],
+    [
+     "s43",
+     "тесты приложения внутри команды rbpo-pipeline tests"
+    ]
+   ],
+   "misses_ext": [
+    [
+     "s11",
+     "проверка подписей коммитов внутри команды rbpo-pipeline source"
+    ],
+    [
+     "s43",
+     "тесты приложения внутри команды rbpo-pipeline tests"
+    ]
+   ],
+   "note": "s11 - вне описания; s32 не засчитывается; сверка и сравнение строгие, но не предшествуют выходам конвейера (публикации нет), поэтому контроль e34 не засчитан",
+   "dependency": [
+    [
+     "s22",
+     "tp",
+     "в задачах build и report пакеты PyPI устанавливаются без хешей (pip install), сторонний код исполняется рядом с токеном аттестации"
+    ]
+   ]
+  }
+ },
+ "scripts": {
+  "_описание": "Срабатывания правил в сценариях, вызываемых задачами линии (scripts/scan_scripts.py), по типам, которых нет в описании.",
+  "corpus": {
+   "mavlink/qgroundcontrol": {
+    "s31": [
+     "tp",
+     "tools/ci/publish/publish_set.py: сверка контрольной суммы и аттестации происхождения (gh attestation verify) каждого пакета; задача verify, вызывающая сценарий безусловным шагом, предшествует всем задачам публикации"
+    ],
+    "s23": [
+     "fp",
+     "tools/setup/install_python.py: filecmp.cmp сравнивает исполняемые файлы Python, а не результаты сборки"
+    ]
+   },
+   "OpenIPC/firmware": {
+    "s23": [
+     "fp",
+     ".github/scripts/test_*.sh: cmp в модульных тестах сценариев, а не сравнение сборок"
+    ]
+   }
+  },
+  "holdout": {},
+  "holdout2": {}
+ },
+ "holdout2": {
+  "evidence": {
+   "s43": {
+    "speeduino/speeduino": [
+     "tp",
+     "platformio test: модульные тесты прошивки (вне линии)"
+    ],
+    "emuflight/EmuFlight": [
+     "tp",
+     "make test: модульные тесты прошивки (вне линии)"
+    ],
+    "betaflight/betaflight-configurator": [
+     "tp",
+     "npm run test: тесты конфигуратора (вне линии)"
+    ]
+   },
+   "s42": {
+    "betaflight/betaflight-configurator": [
+     "tp",
+     "подпись APK ключом из RELEASE_KEYSTORE (android.injected.signing) и подпись приложения macOS; ключ в секретах подтверждён командой подписи"
+    ]
+   }
+  },
+  "misses": [],
+  "channel_misses": [
+   [
+    "Koenkk/zigbee2mqtt",
+    "host",
+    "pnpm publish (реестр npm) с NPM_CONFIG_PROVENANCE=true: пропущены канал публикации и аттестация происхождения npm (s22)",
+    [
+     "s22",
+     "s43"
+    ]
+   ],
+   [
+    "ExpressLRS/ExpressLRS-Configurator",
+    "host",
+    "electron-builder --publish always: выпуск на GitHub; подпись приложения macOS при наличии секретов (s42)",
+    [
+     "s42"
+    ]
+   ],
+   [
+    "1technophile/OpenMQTTGateway",
+    "device",
+    "действие bgpat/release-asset-action по событию выпуска",
+    []
+   ],
+   [
+    "Duet3D/RepRapFirmware",
+    "device",
+    "действие Creepios/sftp-action: выгрузка файлов выпуска на pkg.duet3d.com",
+    []
+   ]
+  ],
+  "dependency": {},
+  "controls": {}
  }
 }

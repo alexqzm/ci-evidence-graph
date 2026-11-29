@@ -20,10 +20,12 @@
     KW firmware.yml:build-firmware | source tools/ci.sh && ci_run_fvp_tests ${{ matrix.target }}
 
 ##### bitcraze/crazyflie-firmware  линия=3 сборок=0
-  s32 release.yml:read_targets_from_file
     KW release.yml:upload | docker run --rm -v ${PWD}:/module bitcraze/builder bash -c "make ${{ matrix.platform }}_defconfig && ./tools/build/build
 
 ##### mavlink/MAVSDK  линия=19 сборок=13
+  s42 pypi.yml:publish
+      ← uses pypa/gh-action-pypi-publish@release/v1 (аттестация PEP 740 по умолчанию)
+      Т7: .github/workflows/pypi.yml:publish: действие pypa/gh-action-pypi-publish@release/v1
   s43 linux.yml:alpine-linux
       ← cmd ./build/release/src/unit_tests/unit_tests_runner
   s43 linux.yml:deb-package
@@ -64,8 +66,9 @@
   s13 [вне линии] sonar.yml:sonarcloud
       ← uses SonarSource/sonarqube-scan-action@v6
   s31 publish_luckfox_inputs.yml:publish
+      ← run …set -euo pipefail ⏎ sha256sum -c openhd-luckfox-pico-sdk.tar.gz.sha256 ⏎ test -s openhd-luckfox-pico-sdk.manifest.
   s31 publish_x21_inputs.yml:publish
-  s32 build_components.yml:component
+      ← run …set -euo pipefail ⏎ sha256sum -c openhd-x21b-sdk.tar.gz.sha256 ⏎ sha256sum -c openhd-x21b-ohd-root.tar.gz.sha256 ⏎ t
   s43 [вне линии] gui.yml:windows
       ← cmd ctest --test-dir out/gui-windows -R '^(ground_(udp|pipeline|help)|wifi_test_(contract|gui))$' --output-on-fail
     KW build_components.yml:component | test -n "${OPENHD_SUBMODULE_TOKEN}" || {
@@ -86,4 +89,4 @@
     KW publish_x21_inputs.yml:publish | test -n "${OPENHD_SUBMODULE_TOKEN}" || {
     KW publish_x21_inputs.yml:publish | sha256sum -c openhd-x21b-sdk.tar.gz.sha256
 
-срабатываний: 15
+срабатываний: 14

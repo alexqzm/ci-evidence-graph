@@ -9,3 +9,5 @@ corpus/data/repos/
 corpus/holdout_data/repos/
 validation/scii-gate/
 validation/rbpo-pipeline/
+corpus/holdout2_data/repos/
+corpus/scripts_cache/

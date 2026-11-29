@@ -17,13 +17,16 @@ from dataclasses import dataclass, field
 from . import rules
 from .workflow import Job, Workflow, has_write
 
+# события, по которым код и данные могут прийти от недоверенного участника
+PR_LIKE = {"pull_request", "pull_request_target", "merge_group", "issue_comment",
+           "pull_request_review", "pull_request_review_comment", "issues"}
 CODES = {3: 1.0, 2: 0.8, 1: 0.5, 0: 0.2}          # класс -> код веса ребра (табл. 2.2)
 CLASS_NAME = {3: "критическая", 2: "сильная", 1: "средняя", 0: "слабая"}
 
 
-def edge_class(c: int, k: int) -> int:
-    """Номер класса = Ц + 2 - К (табл. 2.2)."""
-    return c + 2 - k
+def edge_class(t: int, c: int) -> int:
+    """Номер класса = T + 2 - C (T - результат передаётся целиком, C - уровень контроля)."""
+    return t + 2 - c
 
 
 @dataclass
@@ -56,6 +59,16 @@ class JobFacts:
     injection: int = 0
     checkout_self: bool = False
     text: str = ""
+    # строгое засчитывание контроля: шаг безусловный, без continue-on-error и подавления кода возврата
+    verify_strict: bool = False
+    compare_strict: bool = False
+    source_verify_strict: set = field(default_factory=set)
+    first_check_step: int = 10 ** 6       # номер первого шага строгой сверки или сравнения
+    first_publish_step: int = 10 ** 6     # номер первого шага публикации
+    device_sign: bool = False             # подпись образа ключом загрузчика или агента обновления
+    s42_explicit: bool = False            # подпись пакета явной командой или действием, а не только ключ в секретах
+    cache_save: bool = False              # задача может записать кэш
+    implicit: set = field(default_factory=set)   # свидетельства, создаваемые действием по умолчанию
 
     @property
     def unpinned_code(self) -> list:
@@ -89,7 +102,8 @@ def job_facts(j: Job) -> JobFacts:
         if ev:
             f.evidence.add(ev)
     names = " ".join([j.id, j.name, j.wf]).lower()
-    for s in j.steps:
+    for i, s in enumerate(j.steps):
+        strict = (not s.if_ or bool(rules.TRIVIAL_IF.match(s.if_))) and not s.continue_on_error and not j.continue_on_error
         r = s.uses
         if r:
             if r.kind in ("action", "reusable"):
@@ -100,6 +114,8 @@ def job_facts(j: Job) -> JobFacts:
             ev = rules.ACTION_EVIDENCE.get(pre)
             if ev:
                 f.evidence.add(ev)
+                if ev == "s42":
+                    f.s42_explicit = True
             if pre == "actions/attest":
                 # actions/attest: по умолчанию аттестация происхождения SLSA, с sbom-path - аттестация SBOM
                 if s.with_.get("sbom-path"):
@@ -109,6 +125,12 @@ def job_facts(j: Job) -> JobFacts:
                     f.evidence.add("s22")
                 else:
                     f.evidence.add("s21")
+            if r.name.startswith("pypa/gh-action-pypi-publish") and _pep740_default(r.ref, s.with_, j):
+                # аттестация публикации PEP 740 по умолчанию (версия 1.11.0 и новее, доверенная публикация):
+                # подпись дистрибутива удостоверением рабочего процесса, а не аттестация происхождения
+                f.evidence.add("s42")
+                f.s42_explicit = True
+                f.implicit.add("s42: аттестация публикации PEP 740 по умолчанию")
             if r.name.startswith("fsfe/reuse-action") and "spdx" in str(s.with_.get("args", "")):
                 f.evidence.add("s41")
             if r.name.startswith("aquasecurity/trivy-action") and str(s.with_.get("format", "")).lower() in ("cyclonedx", "spdx", "spdx-json"):
@@ -122,6 +144,7 @@ def job_facts(j: Job) -> JobFacts:
                     if ch == "container" and str(s.with_.get("push", "")).lower() in ("", "false"):
                         continue
                     f.channels.add(ch)
+                    f.first_publish_step = min(f.first_publish_step, i)
             if r.name.startswith("actions/upload-artifact"):
                 f.uploads.append(str(s.with_.get("name", "artifact")))
             if r.name.startswith("actions/download-artifact") or r.name.startswith("dawidd6/action-download-artifact"):
@@ -132,6 +155,8 @@ def job_facts(j: Job) -> JobFacts:
                                                          (s.with_.get("cache") not in (None, False, "false", "")
                                                           or r.name.startswith(("swatinem/", "hendrikmuhs/", "mozilla-actions/")))):
                 f.cache = True
+                if not r.name.startswith("actions/cache/restore"):
+                    f.cache_save = True
             if r.name.startswith("actions/checkout"):
                 repo = str(s.with_.get("repository", ""))
                 ref = str(s.with_.get("ref", ""))
@@ -143,20 +168,30 @@ def job_facts(j: Job) -> JobFacts:
                     f.clones.append((f"checkout {repo}", bool(rules.SHA40.match(ref))))
             if r.name.startswith(rules.VERIFY_ACTIONS[0]):
                 f.verify = True
+                if strict:
+                    f.verify_strict = True
+                    f.first_check_step = min(f.first_check_step, i)
         if s.run:
             run = s.run.replace("\\\n", " ")
             for code, rx in rules.RUN_EVIDENCE:
                 if rx.search(run):
                     f.evidence.add(code)
+                    if code == "s42":
+                        f.s42_explicit = True
+            if rules.DEVICE_SIGN.search(run):
+                f.device_sign = True
             f.evidence |= rules.command_evidence(run)
             for code, rx in rules.RUN_SOURCE_VERIFY:
                 if rx.search(run):
                     f.source_verify.add(code)
+                    if strict and _strict_line(rx, run):
+                        f.source_verify_strict.add(code)
             if rules.BUILD_RUN.search(run):
                 f.build = True
             for ch, _, rx in rules.CHANNELS:
                 if rx.search(run):
                     f.channels.add(ch)
+                    f.first_publish_step = min(f.first_publish_step, i)
             checksum_here = bool(rules.CHECKSUM.search(run))
             for m in rules.DOWNLOAD.finditer(run):
                 url = re.search(r"https?://[^\s'\"|;&)]+", m.group(0)).group(0)
@@ -176,8 +211,14 @@ def job_facts(j: Job) -> JobFacts:
                 f.system_pkg = True
             if rules.VERIFY_RUN.search(run):
                 f.verify = True
+                if strict and _strict_line(rules.VERIFY_RUN, run):
+                    f.verify_strict = True
+                    f.first_check_step = min(f.first_check_step, i)
             if rules.COMPARE_RUN.search(run):
                 f.compare = True
+                if strict and _strict_line(rules.COMPARE_RUN, run):
+                    f.compare_strict = True
+                    f.first_check_step = min(f.first_check_step, i)
             f.injection += len(rules.INJECTION.findall(run))
     # публикация ПО: выпуск, хранилище, реестр пакетов; документация и отчёты исключаются
     step_names = " ".join(st.name for st in j.steps)
@@ -196,8 +237,12 @@ def job_facts(j: Job) -> JobFacts:
     if re.search(r"needs\.[\w-]+\.outputs\.[\w-]*(digest|sha|hash)", f.text):
         f.digest_from_needs = True
     for m in rules.SIGN_SECRET.finditer(f.text):
+        # ключ в секретах - признак возможной подписи (полный поиск), но не сама подпись
         f.sign_secrets.add(m.group(1))
-        f.evidence.add("s51" if rules.BOOT_SECRET.search(m.group(1)) else "s42")
+        if rules.BOOT_SECRET.search(m.group(1)):
+            f.device_sign = True
+        else:
+            f.evidence.add("s42")
     # сверка результата сборки с внешним эталоном (дайджест официального выпуска)
     envs = {**(j.wf_env or {}), **(j.job_env or {})}
     refs = [k for k, v in envs.items() if re.search(r"(OFFICIAL|REFERENCE|EXPECTED|GOLDEN|UPSTREAM)\w*(SHA|DIGEST|HASH)", str(k))
@@ -205,6 +250,27 @@ def job_facts(j: Job) -> JobFacts:
     if refs and f.build and any(r in f.text for r in refs):
         f.ext_reference = True
     return f
+
+
+def _pep740_default(ref: str, with_: dict, j: Job) -> bool:
+    """pypa/gh-action-pypi-publish создаёт аттестации PEP 740 по умолчанию начиная с версии 1.11.0,
+    если публикация доверенная (OIDC, без пароля) и аттестации не отключены."""
+    if str(with_.get("attestations", "true")).lower() == "false" or with_.get("password"):
+        return False
+    if not has_write(j.permissions, "id-token"):
+        return False
+    m = re.match(r"^v?(\d+)\.(\d+)", ref or "")
+    return not m or (int(m.group(1)), int(m.group(2))) >= (1, 11)
+
+
+def _strict_line(rx, run: str) -> bool:
+    """Проверка в строке без подавления кода возврата и без предшествующего set +e."""
+    before = ""
+    for line in run.splitlines():
+        if rx.search(line) and not rules.SUPPRESS_LINE.search(line) and not rules.SET_PLUS_E.search(before):
+            return True
+        before += line + "\n"
+    return False
 
 
 def _run(j: Job) -> str:
@@ -221,26 +287,24 @@ def _prefix(name: str) -> str:
 
 
 # --------------------------------------------------------------------------- анализ репозитория
-def edges_from(ev: set, flags: dict) -> dict:
-    """Классы рёбер свёрнутого профиля по наличию проверок (табл. 2.2: класс = Ц + 2 - К, Ц = 1)."""
-    k12 = 1 if (ev & {"s11", "s14"} or flags["src_pinned"]) else 0
-    why12 = ("внешний исходный код закреплён по коммиту" if flags["src_pinned"] and not ev & {"s11", "s14"}
-             else "проверка подписи коммита или тега") if k12 else "исходный код не проверяется"
-    k34, why34 = 0, "получатель не проверяет результат из хранилища"
-    if "s31" in ev:
-        k34, why34 = 1, "сверка с дайджестом или аттестацией"
-    if "s23" in ev and flags["s23_consumer"]:
-        k34, why34 = 2, "сравнение с повторной сборкой"
-    k45 = 1 if "s51" in ev else 0
-    edges = {
-        "e12": {"c": 1, "k": k12, "why": why12},
-        "e23": {"c": 1, "k": 0, "why": "хранилище не проверяет результат сборки"},
-        "e34": {"c": 1, "k": k34, "why": why34},
-        "e45": {"c": 1, "k": k45, "why": "подпись образа для загрузчика" if k45 else "подписи для загрузчика нет"},
+def edges_from(ctrl: dict) -> dict:
+    """Классы рёбер профиля: класс = T + 2 - C, все рёбра передают результат целиком (T = 1).
+    Контроль C засчитывается только строгими правилами; e23 и e45 критические по построению:
+    хранилище артефактов результат не проверяет, а проверка на устройстве в описании не видна."""
+    why34 = {2: "блокирующее сравнение с повторной сборкой перед каждой публикацией",
+             1: "блокирующая сверка с дайджестом или аттестацией перед каждой публикацией",
+             0: "нет блокирующей проверки перед каждой публикацией"}
+    spec = {
+        "e12": (ctrl["c12"], "подписи коммитов или тега проверяются в каждой задаче сборки" if ctrl["c12"]
+                else "подписи исходного кода не проверяются"),
+        "e23": (0, "хранилище артефактов не проверяет результат сборки (свойство модели)"),
+        "e34": (ctrl["c34"], why34[ctrl["c34"]]),
+        "e45": (0, "проверка подписи на устройстве в описании не видна (свойство модели)"),
     }
-    for e in edges.values():
-        e["class"] = edge_class(e["c"], e["k"])
-        e["w"] = CODES[e["class"]]
+    edges = {}
+    for e, (c, why) in spec.items():
+        cls = edge_class(1, c)
+        edges[e] = {"t": 1, "c": c, "class": cls, "w": CODES[cls], "why": why}
     return edges
 
 
@@ -254,12 +318,13 @@ class RepoResult:
     lineage: list
     build_jobs: list
     evidence: dict          # тип -> {"jobs": [...], "dependent": [причины]}
-    edges: dict             # e12, e23, e34, e45 -> {"c":..,"k":..,"class":..,"why":..}
+    edges: dict             # e12, e23, e34, e45 -> {"t":..,"c":..,"class":..,"w":..,"why":..}
     edges_t7: dict          # те же рёбра, если зависимые свидетельства не учитываются
     inputs: dict            # статистика внешних входов
     hygiene: dict           # диагностика конвейера
     detailed: dict          # детальный граф для рисунков
     errors: list
+    controls: dict = field(default_factory=dict)   # строго засчитанный контроль (все и независимые свидетельства)
 
 
 def _match_artifact(pattern: str, names: list) -> list:
@@ -278,10 +343,36 @@ def analyze_repo(name: str, workflows: list[Workflow]) -> RepoResult:
     by_key = {j.key: j for j in jobs}
     wf_of = {j.key: next(w for w in wfs if j in w.jobs) for j in jobs}
 
+    def ancestors(k: str) -> list:
+        """Задачи, от которых k зависит через needs (в пределах запуска)."""
+        out, stack = [], list(by_key[k].needs) if k in by_key else []
+        while stack:
+            n = stack.pop()
+            if n in by_key and n not in out:
+                out.append(n)
+                stack += by_key[n].needs
+        return out
+
+    def run_source_trusted(j: Job) -> bool:
+        """workflow_run: результаты запуска-источника доверенные, если условие задачи или её предшественников
+        ограничивает событие источника доверенными событиями либо все процессы-источники запускаются только ими."""
+        text = " ".join(c for c in [j.if_] + [by_key[a].if_ for a in ancestors(j.key)] if c)
+        if rules.WFRUN_UNTRUSTED.search(text):
+            return False
+        if rules.WFRUN_TRUSTED.search(text):
+            return True
+        ups = (wf_of[j.key].raw_on or {}).get("workflow_run") or {}
+        up_names = ups.get("workflows", []) if isinstance(ups, dict) else []
+        srcs = [w for w in wfs if w.name in up_names or w.path.split("/")[-1] in up_names]
+        return bool(srcs) and all(not (w.events & PR_LIKE) for w in srcs)
+
     def trusted_trigger(j: Job) -> bool:
-        ev = j.events
-        return bool(ev) and not ev <= {"pull_request", "pull_request_target", "merge_group", "issue_comment",
-                                        "pull_request_review", "pull_request_review_comment", "issues"}
+        """Задача запускается хотя бы одним доверенным событием; workflow_run доверенный, только если
+        доверенный запуск-источник (результаты недоверенных запусков выпуском не считаются)."""
+        ev = set(j.events) - PR_LIKE
+        if "workflow_run" in ev and not run_source_trusted(j):
+            ev.discard("workflow_run")
+        return bool(ev)
 
     # производители артефактов (по рабочему процессу)
     producers = {}
@@ -291,15 +382,14 @@ def analyze_repo(name: str, workflows: list[Workflow]) -> RepoResult:
 
     # целевые задачи
     pub = [j.key for j in jobs if facts[j.key].publish and trusted_trigger(j)]
-    cont = [j.key for j in jobs if "container" in facts[j.key].channels and trusted_trigger(j)]
+    untrusted_wfrun_publish = [j.key for j in jobs if facts[j.key].publish and "workflow_run" in j.events
+                               and not run_source_trusted(j)]
     if pub:
         category, targets = "publish", pub
-    elif False and cont:
-        category, targets = "container", cont
     else:
         targets = [j.key for j in jobs if trusted_trigger(j) and facts[j.key].uploads and
                    (facts[j.key].build or any(n for n in facts[j.key].uploads))
-                   and (facts[j.key].build or facts[j.key].evidence & {"s22", "s42", "s51"})]
+                   and (facts[j.key].build or facts[j.key].evidence & {"s22", "s42"} or facts[j.key].device_sign)]
         category = "artifacts" if targets else "checks"
 
     # линия происхождения: обратное замыкание по needs, артефактам и workflow_run
@@ -325,10 +415,11 @@ def analyze_repo(name: str, workflows: list[Workflow]) -> RepoResult:
     lineage = sorted(lineage)
     builds = [k for k in lineage if facts[k].build]
 
-    # свидетельства и их зависимость (Т7)
+    # свидетельства (полный поиск) и их зависимость
     evidence = {}
     # задачи, выполняемые на ревизии ветки или тега (с учётом условия if задачи)
     pushed_jobs = [j for j in jobs if "push" in j.events or (j.tag_push and bool(j.events))]
+
     def add(code, k, dep=None):
         e = evidence.setdefault(code, {"jobs": [], "dependent": []})
         if k not in e["jobs"]:
@@ -339,12 +430,15 @@ def analyze_repo(name: str, workflows: list[Workflow]) -> RepoResult:
         f = facts[k]
         for code in f.evidence:
             dep = None
-            if code in ("s21", "s22", "s42", "s51") and f.unpinned_code:
+            if code in ("s21", "s22", "s42") and f.unpinned_code:
                 dep = "; ".join(f.unpinned_code[:3]) + (" …" if len(f.unpinned_code) > 3 else "")
             add(code, k, dep)
-        for code in f.source_verify:
-            add(code, k)
-    # s13 и s43 засчитываются и вне линии, если запускаются на ревизии ветки или тега (не только PR)
+    if "s42" in evidence:
+        # подпись пакета только по ключу в секретах: признак возможной подписи, сама подпись не видна
+        evidence["s42"]["key_only"] = not any(facts[k].s42_explicit for k in evidence["s42"]["jobs"])
+        evidence["s42"]["implicit"] = [x for k in evidence["s42"]["jobs"] for x in facts[k].implicit]
+    # s13 и s43 засчитываются и вне линии, если запускаются на ревизии ветки или тега (не только PR);
+    # с выпускаемым артефактом они не связаны, поэтому отмечаются отдельно
     for j in pushed_jobs:
         for code in ("s13", "s43"):
             if code in facts[j.key].evidence and code not in evidence:
@@ -352,6 +446,7 @@ def analyze_repo(name: str, workflows: list[Workflow]) -> RepoResult:
                 evidence[code]["outside_lineage"] = True
     # s23: потребитель сравнивает результаты двух задач сборки
     cache_poison = _cache_poisoning(wfs, facts)
+    s23_consumers = {}                      # задача сравнения -> признак независимости
     for k in lineage:
         f = facts[k]
         if not f.compare:
@@ -364,8 +459,9 @@ def analyze_repo(name: str, workflows: list[Workflow]) -> RepoResult:
         if len(srcs) >= 2:
             shared = _shared_unpinned([facts[x] for x in srcs])
             if all(facts[x].cache for x in srcs) and cache_poison:
-                shared.append("общий кэш, доступный недоверенным запускам")
+                shared.append("общий кэш, доступный на запись недоверенным запускам")
             add("s23", k, ("; ".join(shared)) if shared else None)
+            s23_consumers[k] = not shared
         if f.build and ("reprotest" in f.text or "diffoscope" in f.text):
             add("s23", k)
     for k in lineage:
@@ -376,25 +472,42 @@ def analyze_repo(name: str, workflows: list[Workflow]) -> RepoResult:
         f = facts[k]
         if f.downloads_art and f.verify:
             add("s31", k)
-    # s32: права заданы явно, запись в хранилище выпуска только у задач публикации
-    if lineage and all(by_key[k].perms_explicit for k in lineage) and \
-            not any(has_write(by_key[k].permissions, "contents") or has_write(by_key[k].permissions, "packages")
-                    for k in lineage if not facts[k].publish):
-        add("s32", lineage[0])
     if cache_poison:
         for k in lineage:
             if facts[k].cache:
-                for code in ("s21", "s22", "s42", "s51"):
+                for code in ("s21", "s22", "s42"):
                     if code in evidence and k in evidence[code]["jobs"]:
-                        evidence[code]["dependent"].append(f"{k}: кэш, доступный недоверенным запускам")
+                        evidence[code]["dependent"].append(f"{k}: кэш, доступный на запись недоверенным запускам")
 
-    # рёбра свёрнутого профиля
-    ext_src = [p for k in builds for _, p in facts[k].clones]
-    flags = {"src_pinned": bool(ext_src) and all(ext_src),
-             "s23_consumer": any(facts[x].downloads_art for x in evidence.get("s23", {}).get("jobs", []))}
-    edges = edges_from(set(evidence), flags)
-    independent = {c for c, e in evidence.items() if not e["dependent"]}
-    edges_t7 = edges_from(independent, flags)
+    # строгое засчитывание контроля и свёртка детального графа: класс ребра профиля - наибольший по путям H
+    pubs = [k for k in targets if k in lineage]
+
+    def covered(p: str, kinds: set, independent_only: bool) -> bool:
+        """Перед публикацией p результат из хранилища проверяется блокирующей проверкой нужного вида."""
+        for a in [p] + ancestors(p):
+            if a not in lineage:
+                continue
+            f = facts[a]
+            if not f.downloads_art:
+                continue
+            dep_cmp = a in s23_consumers and not s23_consumers[a] and independent_only   # зависимое сравнение
+            ok = ("cmp" in kinds and a in s23_consumers and f.compare_strict and not dep_cmp) or \
+                 ("ver" in kinds and (f.verify_strict or (f.compare_strict and not dep_cmp)))
+            if not ok or (a == p and not f.first_check_step < f.first_publish_step):
+                continue
+            return True
+        return False
+
+    def controls(independent_only: bool) -> dict:
+        c34 = 0
+        if pubs and all(covered(p, {"cmp"}, independent_only) for p in pubs):
+            c34 = 2
+        elif pubs and all(covered(p, {"cmp", "ver"}, independent_only) for p in pubs):
+            c34 = 1
+        c12 = 1 if builds and all(facts[b].source_verify_strict for b in builds) else 0
+        return {"c12": c12, "c34": c34}
+    ctrl, ctrl_ind = controls(False), controls(True)
+    edges, edges_t7 = edges_from(ctrl), edges_from(ctrl_ind)
 
     # внешние входы задач линии (или всех задач, если линии нет)
     scope = lineage or [j.key for j in jobs]
@@ -430,10 +543,24 @@ def analyze_repo(name: str, workflows: list[Workflow]) -> RepoResult:
         "idtoken_unpinned": [k for k in lineage if has_write(by_key[k].permissions, "id-token") and facts[k].unpinned_code],
         "self_hosted_pr": [j.key for j in jobs if j.self_hosted and j.events & {"pull_request", "pull_request_target"}],
         "self_hosted": sum(j.self_hosted for j in jobs),
+        "all_third_party_unpinned_nonplatform": sum(not r.pinned and not r.platform for r in all_tp),
+        # прежнее правило s32: права заданы явно, запись в хранилище выпусков только у задач публикации.
+        # Права GITHUB_TOKEN не ограничивают запись артефактов и кэша, поэтому s32 из них не следует.
+        "perm_release_write_only_publish": bool(lineage) and all(by_key[k].perms_explicit for k in lineage) and
+        not any(has_write(by_key[k].permissions, "contents") or has_write(by_key[k].permissions, "packages")
+                for k in lineage if not facts[k].publish),
+        "device_sign_jobs": [k for k in lineage if facts[k].device_sign],
+        "untrusted_wfrun_publish": untrusted_wfrun_publish,
+        "strict_checks": {"verify": [k for k in lineage if facts[k].verify_strict],
+                          "compare": [k for k in lineage if facts[k].compare_strict],
+                          "source": [k for k in lineage if facts[k].source_verify_strict]},
+        "liberal_checks": {"verify": [k for k in lineage if facts[k].verify],
+                           "compare": [k for k in lineage if facts[k].compare],
+                           "source": [k for k in lineage if facts[k].source_verify]},
     }
-    detailed = _detailed_graph(lineage, facts, by_key, producers, evidence)
+    detailed = _detailed_graph(lineage, facts, by_key, producers, evidence, s23_consumers)
     return RepoResult(name, len(wfs), len(jobs), category, sorted(targets), lineage, builds, evidence, edges,
-                      edges_t7, inputs, hygiene, detailed, errors)
+                      edges_t7, inputs, hygiene, detailed, errors, {"all": ctrl, "independent": ctrl_ind})
 
 
 def _shared_unpinned(fs: list) -> list:
@@ -447,63 +574,63 @@ def _shared_unpinned(fs: list) -> list:
 
 
 def _cache_poisoning(wfs: list, facts: dict) -> bool:
-    """Есть задача в недоверенном контексте, исполняющая код запроса на слияние и пишущая кэш."""
+    """Кэш доступен на запись недоверенному запуску: задача на pull_request_target, workflow_run или
+    issue_comment извлекает код запроса на слияние и может сохранить кэш в области основной ветки."""
     for w in wfs:
         if w.events & {"pull_request_target", "workflow_run", "issue_comment"}:
             for j in w.jobs:
-                if facts[j.key].cache and facts[j.key].pr_head_checkout:
+                if facts[j.key].cache_save and facts[j.key].pr_head_checkout:
                     return True
     return False
 
 
-def _detailed_graph(lineage, facts, by_key, producers, evidence) -> dict:
-    """Детальный граф для рисунков: исток, группы входов, задачи, хранилища, выпуск, устройство."""
+def _detailed_graph(lineage, facts, by_key, producers, evidence, s23_consumers) -> dict:
+    """Детальный граф H: исток, группы внешних входов, задачи, хранилища, выпуск, устройство.
+    У ребра признаки T (результат передаётся целиком) и C (строго засчитанный контроль) и класс T + 2 - C.
+    Закрепление внешнего входа обеспечивает неизменность ссылки, но не подлинность кода, и контролем не считается."""
     nodes, edges = [], []
     if not lineage:
         return {"nodes": nodes, "edges": edges}
-    nodes.append({"id": "SRC", "label": "исходный код (ревизия запуска)", "stage": "ИК"})
-    sv = 1 if evidence.get("s11") or evidence.get("s14") else 0
+    nodes.append({"id": "SRC", "label": "исходный код (ревизия запуска)", "stage": "v1"})
     pinned_any = unpinned_any = False
     for k in lineage:
         f = facts[k]
-        st = "Р4" if f.publish else ("С" if f.build else "Р4/контроль")
-        nodes.append({"id": k, "label": by_key[k].id, "stage": st,
+        st = "publish" if f.publish else ("build" if f.build else "check")
+        nodes.append({"id": k, "label": by_key[k].id, "stage": st, "device_sign": f.device_sign,
                       "evidence": sorted(c for c in evidence if k in evidence[c]["jobs"])})
         if f.checkout_self:
-            edges.append({"u": "SRC", "v": k, "c": 1 if f.build else 0, "k": sv})
+            edges.append({"u": "SRC", "v": k, "t": 1 if f.build else 0, "c": 1 if f.source_verify_strict else 0})
         pin = [x for x in f.third_party if x.pinned] + [1 for _, p in f.containers if p] + [1 for _, ok in f.downloads if ok]
-        unp = f.unpinned_code
         if pin:
             pinned_any = True
-            edges.append({"u": "INP", "v": k, "c": 1, "k": 1})
-        if unp:
+            edges.append({"u": "INP", "v": k, "t": 1, "c": 0})
+        if f.unpinned_code:
             unpinned_any = True
-            edges.append({"u": "INU", "v": k, "c": 1, "k": 0})
+            edges.append({"u": "INU", "v": k, "t": 1, "c": 0})
         for n in by_key[k].needs:
             if n in facts and n in lineage and not (facts[n].uploads and set(facts[k].downloads_art)):
-                edges.append({"u": n, "v": k, "c": 0, "k": 0})
+                edges.append({"u": n, "v": k, "t": 0, "c": 0})
         for pat in f.downloads_art:
             for (wf, n), ks in producers.items():
                 if wf == _run(by_key[k]) and _match_artifact(pat, [n]) and any(x in lineage for x in ks):
                     sid = f"A:{wf}:{n}"
                     if not any(x["id"] == sid for x in nodes):
-                        nodes.append({"id": sid, "label": f"артефакт {n}", "stage": "Р3"})
+                        nodes.append({"id": sid, "label": f"артефакт {n}", "stage": "v3"})
                         for x in ks:
                             if x in lineage:
-                                edges.append({"u": x, "v": sid, "c": 1, "k": 0})
-                    kk = 2 if (f.compare and len(ks) >= 1 and "s23" in evidence and k in evidence["s23"]["jobs"]) else \
-                        (1 if (f.verify or f.digest_from_needs) else 0)
-                    edges.append({"u": sid, "v": k, "c": 1, "k": kk})
+                                edges.append({"u": x, "v": sid, "t": 1, "c": 0})
+                    c = 2 if (k in s23_consumers and f.compare_strict) else (1 if (f.verify_strict or f.compare_strict) else 0)
+                    edges.append({"u": sid, "v": k, "t": 1, "c": c})
         if f.publish:
-            edges.append({"u": k, "v": "REL", "c": 1, "k": 0})
+            edges.append({"u": k, "v": "REL", "t": 1, "c": 0})
     if pinned_any:
-        nodes.append({"id": "INP", "label": "закреплённые внешние входы", "stage": "С"})
+        nodes.append({"id": "INP", "label": "закреплённые внешние входы", "stage": "input"})
     if unpinned_any:
-        nodes.append({"id": "INU", "label": "незакреплённые внешние входы", "stage": "С"})
+        nodes.append({"id": "INU", "label": "незакреплённые внешние входы", "stage": "input"})
     if any(e["v"] == "REL" for e in edges):
-        nodes.append({"id": "REL", "label": "хранилище выпусков", "stage": "Р4"})
-        nodes.append({"id": "DEV", "label": "устройство", "stage": "О"})
-        edges.append({"u": "REL", "v": "DEV", "c": 1, "k": 1 if "s51" in evidence else 0})
+        nodes.append({"id": "REL", "label": "хранилище выпусков", "stage": "v4"})
+        nodes.append({"id": "DEV", "label": "устройство", "stage": "v5"})
+        edges.append({"u": "REL", "v": "DEV", "t": 1, "c": 0})
     for e in edges:
-        e["class"] = edge_class(e["c"], e["k"])
+        e["class"] = edge_class(e["t"], e["c"])
     return {"nodes": nodes, "edges": edges}

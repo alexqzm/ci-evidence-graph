@@ -1,0 +1,21 @@
+# Вторая контрольная выборка (29.11.2026): проекты тех же групп, не входившие в корпус и первую выборку,
+# проверены правилами, зафиксированными после доработки по замечаниям рецензента.
+RT-Thread/rt-thread	rtos
+eclipse-threadx/threadx	rtos
+apache/mynewt-core	rtos
+embassy-rs/embassy	rtos
+qmk/qmk_firmware	iot
+RfidResearchGroup/proxmark3	iot
+greatscottgadgets/hackrf	iot
+speeduino/speeduino	auto
+rotorflight/rotorflight-firmware	autopilot
+emuflight/EmuFlight	autopilot
+betaflight/betaflight-configurator	gcs
+ExpressLRS/ExpressLRS-Configurator	gcs
+Duet3D/RepRapFirmware	fab
+bdring/FluidNC	fab
+letscontrolit/ESPEasy	iot
+1technophile/OpenMQTTGateway	iot
+mysensors/MySensors	iot
+Koenkk/zigbee2mqtt	iot
+nodemcu/nodemcu-firmware	iot

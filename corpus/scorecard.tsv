@@ -1,0 +1,26 @@
+# Результаты OpenSSF Scorecard для публикующих конвейеров корпуса: еженедельный прогон OpenSSF,
+# API https://api.securityscorecards.dev/projects/github.com/<owner>/<repo> (обращение 29.11.2026).
+# -1 - проверка не дала оценки; NA - проекта нет в наборе данных API.
+# SR_reason - причина оценки Signed-Releases (signed - подписанные файлы в выпусках, immutable - неизменяемые
+# выпуски GitHub, none - нет подписей и аттестаций, noreleases - выпусков с файлами нет).
+# repo	date	overall	signed_releases	SR_reason	pinned_dependencies	token_permissions	sast	dangerous_workflow	packaging
+PX4/PX4-Autopilot	2026-11-23	5.7	10	immutable	0	0	7	0	10
+betaflight/betaflight	2026-11-23	5.4	0	none	2	0	0	10	-1
+iNavFlight/inav	2026-11-16	3.4	0	none	0	0	0	10	-1
+EdgeTX/edgetx	NA	NA	NA	NA	NA	NA	NA	NA	NA
+ExpressLRS/ExpressLRS	NA	NA	NA	NA	NA	NA	NA	NA	NA
+adafruit/circuitpython	2026-11-23	4.8	-1	noreleases	0	0	0	10	-1
+arendst/Tasmota	2026-11-23	3.7	0	none	0	0	0	10	-1
+home-assistant/operating-system	2026-11-16	7.1	6	signed	6	0	-1	10	10
+meshtastic/firmware	NA	NA	NA	NA	NA	NA	NA	NA	NA
+flipperdevices/flipperzero-firmware	NA	NA	NA	NA	NA	NA	NA	NA	NA
+OpenIPC/firmware	NA	NA	NA	NA	NA	NA	NA	NA	NA
+project-chip/connectedhomeip	2026-04-27	6.3	-1	noreleases	2	0	0	10	10
+mavlink/qgroundcontrol	2026-10-23	5.6	0	none	8	-1	10	-1	-1
+ArduPilot/MissionPlanner	2026-10-19	3.3	0	none	0	0	0	10	-1
+ArduPilot/MAVProxy	2026-10-19	4.2	0	none	0	0	0	10	10
+esphome/esphome	2026-11-23	6.5	-1	noreleases	4	10	7	0	10
+LinuxCNC/linuxcnc	2026-11-23	4.5	0	none	-1	-1	0	-1	-1
+zephyrproject-rtos/zephyr	2026-11-10	7.1	0	none	9	10	10	0	-1
+openthread/openthread	2026-11-29	9.6	-1	noreleases	9	9	10	10	10
+openwrt/openwrt	2026-11-16	5.7	-1	noreleases	0	0	0	10	-1

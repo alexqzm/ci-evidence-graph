@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ci-evidence-graph"
-version = "0.1.0"
-description = "Построение профиля графа доказательств целостности по описанию конвейера сборки GitHub Actions"
+version = "0.2.0"
+description = "Извлечение параметров профиля графа доказательств целостности из описания конвейера сборки GitHub Actions"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}

@@ -1,0 +1,35 @@
+digraph G {
+  graph [rankdir=TB, fontname="Liberation Serif", nodesep=0.25, ranksep=0.45, pad=0.05, newrank=true];
+  node [fontname="Liberation Serif", fontsize=12, penwidth=1.0, margin="0.07,0.04", height=0.32];
+  edge [arrowsize=0.6];
+  "SRC" [shape=box, style="rounded", label="исходный код\n(ревизия запуска)"];
+  ".github/workflows/artifacts-index.yaml:build-index" [shape=box, label="build-index"];
+  ".github/workflows/build.yaml:build" [shape=box, label="build\n(s51*)"];
+  "A:.github/workflows/build.yaml:signing-key" [shape=cylinder, label="signing-key"];
+  ".github/workflows/build.yaml:prepare" [shape=box, label="prepare\n(s51*)"];
+  ".github/workflows/build.yaml:sign" [shape=box, label="sign\n(s42*)"];
+  "A:.github/workflows/build.yaml:sha256sums-${{ matrix.board.id }}" [shape=cylinder, label="sha256sums-<плата>"];
+  "INU" [shape=box, style="dashed", label="незакреплённые\nвнешние входы"];
+  "REL" [shape=cylinder, label="хранилище\nвыпусков"];
+  "DEV" [shape=box3d, label="устройство"];
+  "SRC" -> ".github/workflows/artifacts-index.yaml:build-index" [penwidth=2.4];
+  "INU" -> ".github/workflows/artifacts-index.yaml:build-index" [penwidth=2.4];
+  ".github/workflows/artifacts-index.yaml:build-index" -> "REL" [penwidth=2.4];
+  "SRC" -> ".github/workflows/build.yaml:build" [penwidth=2.4];
+  "INU" -> ".github/workflows/build.yaml:build" [penwidth=2.4];
+  ".github/workflows/build.yaml:prepare" -> "A:.github/workflows/build.yaml:signing-key" [penwidth=2.4];
+  "A:.github/workflows/build.yaml:signing-key" -> ".github/workflows/build.yaml:build" [penwidth=2.4];
+  ".github/workflows/build.yaml:build" -> "REL" [penwidth=2.4];
+  "SRC" -> ".github/workflows/build.yaml:prepare" [penwidth=2.4];
+  "INU" -> ".github/workflows/build.yaml:prepare" [penwidth=2.4];
+  "INU" -> ".github/workflows/build.yaml:sign" [penwidth=2.4];
+  ".github/workflows/build.yaml:build" -> "A:.github/workflows/build.yaml:sha256sums-${{ matrix.board.id }}" [penwidth=2.4];
+  "A:.github/workflows/build.yaml:sha256sums-${{ matrix.board.id }}" -> ".github/workflows/build.yaml:sign" [penwidth=2.4];
+  ".github/workflows/build.yaml:sign" -> "REL" [penwidth=2.4];
+  "REL" -> "DEV" [penwidth=1.0, label=" 2 ", fontname="Liberation Serif Italic", fontsize=12];
+  {rank=same; "INU"; "SRC";}
+  {rank=same; ".github/workflows/build.yaml:prepare"; "A:.github/workflows/build.yaml:signing-key"; ".github/workflows/build.yaml:build"; "A:.github/workflows/build.yaml:sha256sums-${{ matrix.board.id }}"; ".github/workflows/build.yaml:sign";}
+  {rank=same; ".github/workflows/artifacts-index.yaml:build-index"; "REL"; "DEV";}
+  "INU" -> "SRC" [style=invis];
+  ".github/workflows/artifacts-index.yaml:build-index" -> "REL" [style=invis];
+}

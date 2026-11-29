@@ -1,0 +1,521 @@
+{
+ "name": "rbpo-pipeline",
+ "workflows": 2,
+ "jobs": 8,
+ "category": "artifacts",
+ "target_jobs": [
+  ".github/workflows/selftest.yml:demo-app/build",
+  ".github/workflows/selftest.yml:demo-app/rebuild",
+  ".github/workflows/selftest.yml:demo-app/report"
+ ],
+ "lineage": [
+  ".github/workflows/selftest.yml:demo-app/analyze",
+  ".github/workflows/selftest.yml:demo-app/build",
+  ".github/workflows/selftest.yml:demo-app/rebuild",
+  ".github/workflows/selftest.yml:demo-app/report",
+  ".github/workflows/selftest.yml:demo-app/verify"
+ ],
+ "build_jobs": [
+  ".github/workflows/selftest.yml:demo-app/build",
+  ".github/workflows/selftest.yml:demo-app/rebuild"
+ ],
+ "evidence": {
+  "s41": {
+   "jobs": [
+    ".github/workflows/selftest.yml:demo-app/analyze"
+   ],
+   "dependent": []
+  },
+  "s13": {
+   "jobs": [
+    ".github/workflows/selftest.yml:demo-app/analyze"
+   ],
+   "dependent": []
+  },
+  "s22": {
+   "jobs": [
+    ".github/workflows/selftest.yml:demo-app/build",
+    ".github/workflows/selftest.yml:demo-app/report"
+   ],
+   "dependent": [
+    ".github/workflows/selftest.yml:demo-app/build: пакеты без хешей",
+    ".github/workflows/selftest.yml:demo-app/report: пакеты без хешей"
+   ]
+  },
+  "s43": {
+   "jobs": [
+    ".github/workflows/ci.yml:test"
+   ],
+   "dependent": [],
+   "outside_lineage": true
+  },
+  "s23": {
+   "jobs": [
+    ".github/workflows/selftest.yml:demo-app/verify"
+   ],
+   "dependent": []
+  },
+  "s31": {
+   "jobs": [
+    ".github/workflows/selftest.yml:demo-app/verify"
+   ],
+   "dependent": []
+  },
+  "s32": {
+   "jobs": [
+    ".github/workflows/selftest.yml:demo-app/analyze"
+   ],
+   "dependent": []
+  }
+ },
+ "edges": {
+  "e12": {
+   "c": 1,
+   "k": 0,
+   "why": "исходный код не проверяется",
+   "class": 3,
+   "w": 1.0
+  },
+  "e23": {
+   "c": 1,
+   "k": 0,
+   "why": "хранилище не проверяет результат сборки",
+   "class": 3,
+   "w": 1.0
+  },
+  "e34": {
+   "c": 1,
+   "k": 2,
+   "why": "сравнение с повторной сборкой",
+   "class": 1,
+   "w": 0.5
+  },
+  "e45": {
+   "c": 1,
+   "k": 0,
+   "why": "подписи для загрузчика нет",
+   "class": 3,
+   "w": 1.0
+  }
+ },
+ "edges_t7": {
+  "e12": {
+   "c": 1,
+   "k": 0,
+   "why": "исходный код не проверяется",
+   "class": 3,
+   "w": 1.0
+  },
+  "e23": {
+   "c": 1,
+   "k": 0,
+   "why": "хранилище не проверяет результат сборки",
+   "class": 3,
+   "w": 1.0
+  },
+  "e34": {
+   "c": 1,
+   "k": 2,
+   "why": "сравнение с повторной сборкой",
+   "class": 1,
+   "w": 0.5
+  },
+  "e45": {
+   "c": 1,
+   "k": 0,
+   "why": "подписи для загрузчика нет",
+   "class": 3,
+   "w": 1.0
+  }
+ },
+ "inputs": {
+  "third_party_refs": 22,
+  "third_party_unpinned": 0,
+  "third_party_unpinned_nonplatform": 0,
+  "containers": 0,
+  "containers_unpinned": 0,
+  "downloads": 0,
+  "downloads_unverified": 0,
+  "pipe_shell": 0,
+  "clones": 0,
+  "clones_unpinned": 0,
+  "pkg_unpinned": 6,
+  "jobs_with_unpinned_code": 5,
+  "scope_jobs": 5
+ },
+ "hygiene": {
+  "all_third_party_refs": 25,
+  "all_third_party_unpinned": 0,
+  "pwn_request_jobs": [],
+  "workflow_run_artifacts": [],
+  "cache_poisoning_path": false,
+  "lineage_cache_jobs": [],
+  "injection_points": 0,
+  "jobs_explicit_permissions": 8,
+  "jobs_total": 8,
+  "write_all": [],
+  "idtoken_unpinned": [
+   ".github/workflows/selftest.yml:demo-app/build",
+   ".github/workflows/selftest.yml:demo-app/report"
+  ],
+  "self_hosted_pr": [],
+  "self_hosted": 0
+ },
+ "detailed": {
+  "nodes": [
+   {
+    "id": "SRC",
+    "label": "исходный код (ревизия запуска)",
+    "stage": "ИК"
+   },
+   {
+    "id": ".github/workflows/selftest.yml:demo-app/analyze",
+    "label": "analyze",
+    "stage": "Р4/контроль",
+    "evidence": [
+     "s13",
+     "s32",
+     "s41"
+    ]
+   },
+   {
+    "id": ".github/workflows/selftest.yml:demo-app/build",
+    "label": "build",
+    "stage": "С",
+    "evidence": [
+     "s22"
+    ]
+   },
+   {
+    "id": ".github/workflows/selftest.yml:demo-app/rebuild",
+    "label": "rebuild",
+    "stage": "С",
+    "evidence": []
+   },
+   {
+    "id": ".github/workflows/selftest.yml:demo-app/report",
+    "label": "report",
+    "stage": "Р4/контроль",
+    "evidence": [
+     "s22"
+    ]
+   },
+   {
+    "id": "A:.github/workflows/selftest.yml:rbpo-part-analyze",
+    "label": "артефакт rbpo-part-analyze",
+    "stage": "Р3"
+   },
+   {
+    "id": "A:.github/workflows/selftest.yml:rbpo-part-build",
+    "label": "артефакт rbpo-part-build",
+    "stage": "Р3"
+   },
+   {
+    "id": "A:.github/workflows/selftest.yml:rbpo-part-rebuild",
+    "label": "артефакт rbpo-part-rebuild",
+    "stage": "Р3"
+   },
+   {
+    "id": "A:.github/workflows/selftest.yml:rbpo-part-verify",
+    "label": "артефакт rbpo-part-verify",
+    "stage": "Р3"
+   },
+   {
+    "id": ".github/workflows/selftest.yml:demo-app/verify",
+    "label": "verify",
+    "stage": "Р4/контроль",
+    "evidence": [
+     "s23",
+     "s31"
+    ]
+   },
+   {
+    "id": "A:.github/workflows/selftest.yml:dist",
+    "label": "артефакт dist",
+    "stage": "Р3"
+   },
+   {
+    "id": "INP",
+    "label": "закреплённые внешние входы",
+    "stage": "С"
+   },
+   {
+    "id": "INU",
+    "label": "незакреплённые внешние входы",
+    "stage": "С"
+   }
+  ],
+  "edges": [
+   {
+    "u": "SRC",
+    "v": ".github/workflows/selftest.yml:demo-app/analyze",
+    "c": 0,
+    "k": 0,
+    "class": 2
+   },
+   {
+    "u": "INP",
+    "v": ".github/workflows/selftest.yml:demo-app/analyze",
+    "c": 1,
+    "k": 1,
+    "class": 2
+   },
+   {
+    "u": "INU",
+    "v": ".github/workflows/selftest.yml:demo-app/analyze",
+    "c": 1,
+    "k": 0,
+    "class": 3
+   },
+   {
+    "u": "SRC",
+    "v": ".github/workflows/selftest.yml:demo-app/build",
+    "c": 1,
+    "k": 0,
+    "class": 3
+   },
+   {
+    "u": "INP",
+    "v": ".github/workflows/selftest.yml:demo-app/build",
+    "c": 1,
+    "k": 1,
+    "class": 2
+   },
+   {
+    "u": "INU",
+    "v": ".github/workflows/selftest.yml:demo-app/build",
+    "c": 1,
+    "k": 0,
+    "class": 3
+   },
+   {
+    "u": ".github/workflows/selftest.yml:demo-app/analyze",
+    "v": ".github/workflows/selftest.yml:demo-app/build",
+    "c": 0,
+    "k": 0,
+    "class": 2
+   },
+   {
+    "u": "SRC",
+    "v": ".github/workflows/selftest.yml:demo-app/rebuild",
+    "c": 1,
+    "k": 0,
+    "class": 3
+   },
+   {
+    "u": "INP",
+    "v": ".github/workflows/selftest.yml:demo-app/rebuild",
+    "c": 1,
+    "k": 1,
+    "class": 2
+   },
+   {
+    "u": "INU",
+    "v": ".github/workflows/selftest.yml:demo-app/rebuild",
+    "c": 1,
+    "k": 0,
+    "class": 3
+   },
+   {
+    "u": ".github/workflows/selftest.yml:demo-app/analyze",
+    "v": ".github/workflows/selftest.yml:demo-app/rebuild",
+    "c": 0,
+    "k": 0,
+    "class": 2
+   },
+   {
+    "u": "SRC",
+    "v": ".github/workflows/selftest.yml:demo-app/report",
+    "c": 0,
+    "k": 0,
+    "class": 2
+   },
+   {
+    "u": "INP",
+    "v": ".github/workflows/selftest.yml:demo-app/report",
+    "c": 1,
+    "k": 1,
+    "class": 2
+   },
+   {
+    "u": "INU",
+    "v": ".github/workflows/selftest.yml:demo-app/report",
+    "c": 1,
+    "k": 0,
+    "class": 3
+   },
+   {
+    "u": ".github/workflows/selftest.yml:demo-app/analyze",
+    "v": "A:.github/workflows/selftest.yml:rbpo-part-analyze",
+    "c": 1,
+    "k": 0,
+    "class": 3
+   },
+   {
+    "u": "A:.github/workflows/selftest.yml:rbpo-part-analyze",
+    "v": ".github/workflows/selftest.yml:demo-app/report",
+    "c": 1,
+    "k": 0,
+    "class": 3
+   },
+   {
+    "u": ".github/workflows/selftest.yml:demo-app/build",
+    "v": "A:.github/workflows/selftest.yml:rbpo-part-build",
+    "c": 1,
+    "k": 0,
+    "class": 3
+   },
+   {
+    "u": "A:.github/workflows/selftest.yml:rbpo-part-build",
+    "v": ".github/workflows/selftest.yml:demo-app/report",
+    "c": 1,
+    "k": 0,
+    "class": 3
+   },
+   {
+    "u": ".github/workflows/selftest.yml:demo-app/rebuild",
+    "v": "A:.github/workflows/selftest.yml:rbpo-part-rebuild",
+    "c": 1,
+    "k": 0,
+    "class": 3
+   },
+   {
+    "u": "A:.github/workflows/selftest.yml:rbpo-part-rebuild",
+    "v": ".github/workflows/selftest.yml:demo-app/report",
+    "c": 1,
+    "k": 0,
+    "class": 3
+   },
+   {
+    "u": ".github/workflows/selftest.yml:demo-app/verify",
+    "v": "A:.github/workflows/selftest.yml:rbpo-part-verify",
+    "c": 1,
+    "k": 0,
+    "class": 3
+   },
+   {
+    "u": "A:.github/workflows/selftest.yml:rbpo-part-verify",
+    "v": ".github/workflows/selftest.yml:demo-app/report",
+    "c": 1,
+    "k": 0,
+    "class": 3
+   },
+   {
+    "u": "SRC",
+    "v": ".github/workflows/selftest.yml:demo-app/verify",
+    "c": 0,
+    "k": 0,
+    "class": 2
+   },
+   {
+    "u": "INP",
+    "v": ".github/workflows/selftest.yml:demo-app/verify",
+    "c": 1,
+    "k": 1,
+    "class": 2
+   },
+   {
+    "u": "INU",
+    "v": ".github/workflows/selftest.yml:demo-app/verify",
+    "c": 1,
+    "k": 0,
+    "class": 3
+   },
+   {
+    "u": ".github/workflows/selftest.yml:demo-app/build",
+    "v": "A:.github/workflows/selftest.yml:dist",
+    "c": 1,
+    "k": 0,
+    "class": 3
+   },
+   {
+    "u": "A:.github/workflows/selftest.yml:dist",
+    "v": ".github/workflows/selftest.yml:demo-app/verify",
+    "c": 1,
+    "k": 2,
+    "class": 1
+   },
+   {
+    "u": "A:.github/workflows/selftest.yml:rbpo-part-build",
+    "v": ".github/workflows/selftest.yml:demo-app/verify",
+    "c": 1,
+    "k": 2,
+    "class": 1
+   },
+   {
+    "u": "A:.github/workflows/selftest.yml:rbpo-part-rebuild",
+    "v": ".github/workflows/selftest.yml:demo-app/verify",
+    "c": 1,
+    "k": 2,
+    "class": 1
+   }
+  ]
+ },
+ "errors": [],
+ "profile": {
+  "all": {
+   "w": {
+    "e12": 1.0,
+    "e23": 1.0,
+    "e34": 0.5,
+    "e45": 1.0
+   },
+   "evidence": [
+    "s13",
+    "s22",
+    "s23",
+    "s31",
+    "s32",
+    "s41",
+    "s43"
+   ],
+   "r_v4": 0.48,
+   "R_plus": 0.288,
+   "R_plus_min": 0.2448,
+   "R_plus_max": 0.3504,
+   "gate": null,
+   "decision_stand": "запрос свидетельств",
+   "labels": {
+    "v1": 1.0,
+    "v2": 0.6,
+    "v3": 1.0,
+    "v4": 0.6,
+    "v5": 0.6
+   },
+   "R_plus_demo_w": 0.3158
+  },
+  "t7": {
+   "w": {
+    "e12": 1.0,
+    "e23": 1.0,
+    "e34": 0.5,
+    "e45": 1.0
+   },
+   "evidence": [
+    "s13",
+    "s23",
+    "s31",
+    "s32",
+    "s41",
+    "s43"
+   ],
+   "r_v4": 0.39,
+   "R_plus": 0.234,
+   "R_plus_min": 0.1584,
+   "R_plus_max": 0.3096,
+   "gate": null,
+   "decision_stand": "запрос свидетельств",
+   "labels": {
+    "v1": 1.0,
+    "v2": 0.3,
+    "v3": 1.0,
+    "v4": 0.6,
+    "v5": 0.6
+   },
+   "R_plus_demo_w": 0.2467
+  }
+ },
+ "seconds": 0.0531,
+ "workflow_files": 3,
+ "steps": 49
+}

@@ -1,0 +1,234 @@
+{
+ "name": "scii-gate",
+ "workflows": 2,
+ "jobs": 2,
+ "category": "artifacts",
+ "target_jobs": [
+  ".github/workflows/build-attest.yml:build"
+ ],
+ "lineage": [
+  ".github/workflows/build-attest.yml:build"
+ ],
+ "build_jobs": [
+  ".github/workflows/build-attest.yml:build"
+ ],
+ "evidence": {
+  "s22": {
+   "jobs": [
+    ".github/workflows/build-attest.yml:build"
+   ],
+   "dependent": []
+  },
+  "s43": {
+   "jobs": [
+    ".github/workflows/tests.yml:pytest"
+   ],
+   "dependent": [],
+   "outside_lineage": true
+  },
+  "s24": {
+   "jobs": [
+    ".github/workflows/build-attest.yml:build"
+   ],
+   "dependent": []
+  },
+  "s32": {
+   "jobs": [
+    ".github/workflows/build-attest.yml:build"
+   ],
+   "dependent": []
+  }
+ },
+ "edges": {
+  "e12": {
+   "c": 1,
+   "k": 1,
+   "why": "внешний исходный код закреплён по коммиту",
+   "class": 2,
+   "w": 0.8
+  },
+  "e23": {
+   "c": 1,
+   "k": 0,
+   "why": "хранилище не проверяет результат сборки",
+   "class": 3,
+   "w": 1.0
+  },
+  "e34": {
+   "c": 1,
+   "k": 0,
+   "why": "получатель не проверяет результат из хранилища",
+   "class": 3,
+   "w": 1.0
+  },
+  "e45": {
+   "c": 1,
+   "k": 0,
+   "why": "подписи для загрузчика нет",
+   "class": 3,
+   "w": 1.0
+  }
+ },
+ "edges_t7": {
+  "e12": {
+   "c": 1,
+   "k": 1,
+   "why": "внешний исходный код закреплён по коммиту",
+   "class": 2,
+   "w": 0.8
+  },
+  "e23": {
+   "c": 1,
+   "k": 0,
+   "why": "хранилище не проверяет результат сборки",
+   "class": 3,
+   "w": 1.0
+  },
+  "e34": {
+   "c": 1,
+   "k": 0,
+   "why": "получатель не проверяет результат из хранилища",
+   "class": 3,
+   "w": 1.0
+  },
+  "e45": {
+   "c": 1,
+   "k": 0,
+   "why": "подписи для загрузчика нет",
+   "class": 3,
+   "w": 1.0
+  }
+ },
+ "inputs": {
+  "third_party_refs": 4,
+  "third_party_unpinned": 0,
+  "third_party_unpinned_nonplatform": 0,
+  "containers": 0,
+  "containers_unpinned": 0,
+  "downloads": 0,
+  "downloads_unverified": 0,
+  "pipe_shell": 0,
+  "clones": 1,
+  "clones_unpinned": 0,
+  "pkg_unpinned": 0,
+  "jobs_with_unpinned_code": 0,
+  "scope_jobs": 1
+ },
+ "hygiene": {
+  "all_third_party_refs": 7,
+  "all_third_party_unpinned": 0,
+  "pwn_request_jobs": [],
+  "workflow_run_artifacts": [],
+  "cache_poisoning_path": false,
+  "lineage_cache_jobs": [],
+  "injection_points": 0,
+  "jobs_explicit_permissions": 2,
+  "jobs_total": 2,
+  "write_all": [],
+  "idtoken_unpinned": [],
+  "self_hosted_pr": [],
+  "self_hosted": 0
+ },
+ "detailed": {
+  "nodes": [
+   {
+    "id": "SRC",
+    "label": "исходный код (ревизия запуска)",
+    "stage": "ИК"
+   },
+   {
+    "id": ".github/workflows/build-attest.yml:build",
+    "label": "build",
+    "stage": "С",
+    "evidence": [
+     "s22",
+     "s24",
+     "s32"
+    ]
+   },
+   {
+    "id": "INP",
+    "label": "закреплённые внешние входы",
+    "stage": "С"
+   }
+  ],
+  "edges": [
+   {
+    "u": "SRC",
+    "v": ".github/workflows/build-attest.yml:build",
+    "c": 1,
+    "k": 0,
+    "class": 3
+   },
+   {
+    "u": "INP",
+    "v": ".github/workflows/build-attest.yml:build",
+    "c": 1,
+    "k": 1,
+    "class": 2
+   }
+  ]
+ },
+ "errors": [],
+ "profile": {
+  "all": {
+   "w": {
+    "e12": 0.8,
+    "e23": 1.0,
+    "e34": 1.0,
+    "e45": 1.0
+   },
+   "evidence": [
+    "s22",
+    "s24",
+    "s32",
+    "s43"
+   ],
+   "r_v4": 0.0504,
+   "R_plus": 0.0302,
+   "R_plus_min": 0.0288,
+   "R_plus_max": 0.1442,
+   "gate": null,
+   "decision_stand": "запрос свидетельств",
+   "labels": {
+    "v1": 0.8,
+    "v2": 0.4,
+    "v3": 0.5,
+    "v4": 0.3,
+    "v5": 0.6
+   },
+   "R_plus_demo_w": 0.1682
+  },
+  "t7": {
+   "w": {
+    "e12": 0.8,
+    "e23": 1.0,
+    "e34": 1.0,
+    "e45": 1.0
+   },
+   "evidence": [
+    "s22",
+    "s24",
+    "s32",
+    "s43"
+   ],
+   "r_v4": 0.0504,
+   "R_plus": 0.0302,
+   "R_plus_min": 0.0288,
+   "R_plus_max": 0.1442,
+   "gate": null,
+   "decision_stand": "запрос свидетельств",
+   "labels": {
+    "v1": 0.8,
+    "v2": 0.4,
+    "v3": 0.5,
+    "v4": 0.3,
+    "v5": 0.6
+   },
+   "R_plus_demo_w": 0.1682
+  }
+ },
+ "seconds": 0.0106,
+ "workflow_files": 2,
+ "steps": 18
+}

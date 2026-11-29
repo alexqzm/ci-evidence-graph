@@ -1,0 +1,3657 @@
+[
+ {
+  "name": "wled/WLED",
+  "workflows": 7,
+  "jobs": 19,
+  "category": "publish",
+  "target_jobs": [
+   ".github/workflows/nightly.yml:nightly",
+   ".github/workflows/release.yml:release"
+  ],
+  "lineage": [
+   ".github/workflows/nightly.yml:nightly",
+   ".github/workflows/nightly.yml:wled_build",
+   ".github/workflows/nightly.yml:wled_build/build",
+   ".github/workflows/nightly.yml:wled_build/get_default_envs",
+   ".github/workflows/nightly.yml:wled_build/testCdata",
+   ".github/workflows/release.yml:release",
+   ".github/workflows/release.yml:wled_build",
+   ".github/workflows/release.yml:wled_build/build",
+   ".github/workflows/release.yml:wled_build/get_default_envs",
+   ".github/workflows/release.yml:wled_build/testCdata"
+  ],
+  "build_jobs": [
+   ".github/workflows/nightly.yml:wled_build/build",
+   ".github/workflows/release.yml:wled_build/build"
+  ],
+  "evidence": {
+   "s43": {
+    "jobs": [
+     ".github/workflows/nightly.yml:wled_build/testCdata",
+     ".github/workflows/release.yml:wled_build/testCdata"
+    ],
+    "dependent": []
+   }
+  },
+  "edges": {
+   "e12": {
+    "c": 1,
+    "k": 0,
+    "why": "исходный код не проверяется",
+    "class": 3,
+    "w": 1.0
+   },
+   "e23": {
+    "c": 1,
+    "k": 0,
+    "why": "хранилище не проверяет результат сборки",
+    "class": 3,
+    "w": 1.0
+   },
+   "e34": {
+    "c": 1,
+    "k": 0,
+    "why": "получатель не проверяет результат из хранилища",
+    "class": 3,
+    "w": 1.0
+   },
+   "e45": {
+    "c": 1,
+    "k": 0,
+    "why": "подписи для загрузчика нет",
+    "class": 3,
+    "w": 1.0
+   }
+  },
+  "edges_t7": {
+   "e12": {
+    "c": 1,
+    "k": 0,
+    "why": "исходный код не проверяется",
+    "class": 3,
+    "w": 1.0
+   },
+   "e23": {
+    "c": 1,
+    "k": 0,
+    "why": "хранилище не проверяет результат сборки",
+    "class": 3,
+    "w": 1.0
+   },
+   "e34": {
+    "c": 1,
+    "k": 0,
+    "why": "получатель не проверяет результат из хранилища",
+    "class": 3,
+    "w": 1.0
+   },
+   "e45": {
+    "c": 1,
+    "k": 0,
+    "why": "подписи для загрузчика нет",
+    "class": 3,
+    "w": 1.0
+   }
+  },
+  "inputs": {
+   "third_party_refs": 26,
+   "third_party_unpinned": 25,
+   "third_party_unpinned_nonplatform": 5,
+   "containers": 0,
+   "containers_unpinned": 0,
+   "downloads": 0,
+   "downloads_unverified": 0,
+   "pipe_shell": 0,
+   "clones": 0,
+   "clones_unpinned": 0,
+   "pkg_unpinned": 0,
+   "jobs_with_unpinned_code": 2,
+   "scope_jobs": 10
+  },
+  "hygiene": {
+   "all_third_party_refs": 43,
+   "all_third_party_unpinned": 42,
+   "pwn_request_jobs": [],
+   "workflow_run_artifacts": [],
+   "cache_poisoning_path": false,
+   "lineage_cache_jobs": [
+    ".github/workflows/nightly.yml:wled_build/build",
+    ".github/workflows/nightly.yml:wled_build/get_default_envs",
+    ".github/workflows/nightly.yml:wled_build/testCdata",
+    ".github/workflows/release.yml:wled_build/build",
+    ".github/workflows/release.yml:wled_build/get_default_envs",
+    ".github/workflows/release.yml:wled_build/testCdata"
+   ],
+   "injection_points": 0,
+   "jobs_explicit_permissions": 0,
+   "jobs_total": 19,
+   "write_all": [],
+   "idtoken_unpinned": [],
+   "self_hosted_pr": [],
+   "self_hosted": 0
+  },
+  "detailed": {
+   "nodes": [
+    {
+     "id": "SRC",
+     "label": "исходный код (ревизия запуска)",
+     "stage": "ИК"
+    },
+    {
+     "id": ".github/workflows/nightly.yml:nightly",
+     "label": "nightly",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": "A:.github/workflows/nightly.yml:${{ steps.artifact_name.outputs.name }}",
+     "label": "артефакт ${{ steps.artifact_name.outputs.name }}",
+     "stage": "Р3"
+    },
+    {
+     "id": ".github/workflows/nightly.yml:wled_build",
+     "label": "wled_build",
+     "stage": "Р4/контроль",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/nightly.yml:wled_build/build",
+     "label": "build",
+     "stage": "С",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/nightly.yml:wled_build/get_default_envs",
+     "label": "get_default_envs",
+     "stage": "Р4/контроль",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/nightly.yml:wled_build/testCdata",
+     "label": "testCdata",
+     "stage": "Р4/контроль",
+     "evidence": [
+      "s43"
+     ]
+    },
+    {
+     "id": ".github/workflows/release.yml:release",
+     "label": "release",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": "A:.github/workflows/release.yml:${{ steps.artifact_name.outputs.name }}",
+     "label": "артефакт ${{ steps.artifact_name.outputs.name }}",
+     "stage": "Р3"
+    },
+    {
+     "id": ".github/workflows/release.yml:wled_build",
+     "label": "wled_build",
+     "stage": "Р4/контроль",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/release.yml:wled_build/build",
+     "label": "build",
+     "stage": "С",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/release.yml:wled_build/get_default_envs",
+     "label": "get_default_envs",
+     "stage": "Р4/контроль",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/release.yml:wled_build/testCdata",
+     "label": "testCdata",
+     "stage": "Р4/контроль",
+     "evidence": [
+      "s43"
+     ]
+    },
+    {
+     "id": "INP",
+     "label": "закреплённые внешние входы",
+     "stage": "С"
+    },
+    {
+     "id": "INU",
+     "label": "незакреплённые внешние входы",
+     "stage": "С"
+    },
+    {
+     "id": "REL",
+     "label": "хранилище выпусков",
+     "stage": "Р4"
+    },
+    {
+     "id": "DEV",
+     "label": "устройство",
+     "stage": "О"
+    }
+   ],
+   "edges": [
+    {
+     "u": "INP",
+     "v": ".github/workflows/nightly.yml:nightly",
+     "c": 1,
+     "k": 1,
+     "class": 2
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/nightly.yml:nightly",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/nightly.yml:wled_build",
+     "v": ".github/workflows/nightly.yml:nightly",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/nightly.yml:wled_build/build",
+     "v": "A:.github/workflows/nightly.yml:${{ steps.artifact_name.outputs.name }}",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "A:.github/workflows/nightly.yml:${{ steps.artifact_name.outputs.name }}",
+     "v": ".github/workflows/nightly.yml:nightly",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/nightly.yml:nightly",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/nightly.yml:wled_build/get_default_envs",
+     "v": ".github/workflows/nightly.yml:wled_build",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/nightly.yml:wled_build/build",
+     "v": ".github/workflows/nightly.yml:wled_build",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/nightly.yml:wled_build/testCdata",
+     "v": ".github/workflows/nightly.yml:wled_build",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/nightly.yml:wled_build/build",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/nightly.yml:wled_build/get_default_envs",
+     "v": ".github/workflows/nightly.yml:wled_build/build",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/nightly.yml:wled_build/get_default_envs",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/nightly.yml:wled_build/testCdata",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/release.yml:release",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/release.yml:wled_build",
+     "v": ".github/workflows/release.yml:release",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/release.yml:wled_build/build",
+     "v": "A:.github/workflows/release.yml:${{ steps.artifact_name.outputs.name }}",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "A:.github/workflows/release.yml:${{ steps.artifact_name.outputs.name }}",
+     "v": ".github/workflows/release.yml:release",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/release.yml:release",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/release.yml:wled_build/get_default_envs",
+     "v": ".github/workflows/release.yml:wled_build",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/release.yml:wled_build/build",
+     "v": ".github/workflows/release.yml:wled_build",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/release.yml:wled_build/testCdata",
+     "v": ".github/workflows/release.yml:wled_build",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/release.yml:wled_build/build",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/release.yml:wled_build/get_default_envs",
+     "v": ".github/workflows/release.yml:wled_build/build",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/release.yml:wled_build/get_default_envs",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/release.yml:wled_build/testCdata",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "REL",
+     "v": "DEV",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    }
+   ]
+  },
+  "errors": [],
+  "profile": {
+   "all": {
+    "w": {
+     "e12": 1.0,
+     "e23": 1.0,
+     "e34": 1.0,
+     "e45": 1.0
+    },
+    "evidence": [
+     "s43"
+    ],
+    "r_v4": 0.0,
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.12,
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "labels": {
+     "v1": 0.8,
+     "v2": 0,
+     "v3": 0,
+     "v4": 0.3,
+     "v5": 0.6
+    },
+    "R_plus_demo_w": 0.1488
+   },
+   "t7": {
+    "w": {
+     "e12": 1.0,
+     "e23": 1.0,
+     "e34": 1.0,
+     "e45": 1.0
+    },
+    "evidence": [
+     "s43"
+    ],
+    "r_v4": 0.0,
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.12,
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "labels": {
+     "v1": 0.8,
+     "v2": 0,
+     "v3": 0,
+     "v4": 0.3,
+     "v5": 0.6
+    },
+    "R_plus_demo_w": 0.1488
+   }
+  },
+  "seconds": 0.0382,
+  "workflow_files": 8,
+  "steps": 81,
+  "group": "iot",
+  "sha": "5e852a84e612b9a230c6d081b77f66d990783afc",
+  "date": "2026-11-26T19:27:28+01:00"
+ },
+ {
+  "name": "rusefi/rusefi",
+  "workflows": 31,
+  "jobs": 41,
+  "category": "publish",
+  "target_jobs": [
+   ".github/workflows/build-android.yaml:build",
+   ".github/workflows/build-firmware.yaml:build-firmware",
+   ".github/workflows/build-firmware.yaml:build-universal-bundle",
+   ".github/workflows/build-firmware.yaml:release",
+   ".github/workflows/build-tsplugin-body.yaml:build"
+  ],
+  "lineage": [
+   ".github/workflows/build-android.yaml:build",
+   ".github/workflows/build-firmware.yaml:build-firmware",
+   ".github/workflows/build-firmware.yaml:build-universal-bundle",
+   ".github/workflows/build-firmware.yaml:generate-matrix",
+   ".github/workflows/build-firmware.yaml:release",
+   ".github/workflows/build-tsplugin-body.yaml:build"
+  ],
+  "build_jobs": [
+   ".github/workflows/build-android.yaml:build",
+   ".github/workflows/build-firmware.yaml:build-firmware",
+   ".github/workflows/build-firmware.yaml:build-universal-bundle",
+   ".github/workflows/build-tsplugin-body.yaml:build"
+  ],
+  "evidence": {
+   "s43": {
+    "jobs": [
+     ".github/workflows/build-rusEFI-console.yaml:build"
+    ],
+    "dependent": [],
+    "outside_lineage": true
+   }
+  },
+  "edges": {
+   "e12": {
+    "c": 1,
+    "k": 0,
+    "why": "исходный код не проверяется",
+    "class": 3,
+    "w": 1.0
+   },
+   "e23": {
+    "c": 1,
+    "k": 0,
+    "why": "хранилище не проверяет результат сборки",
+    "class": 3,
+    "w": 1.0
+   },
+   "e34": {
+    "c": 1,
+    "k": 0,
+    "why": "получатель не проверяет результат из хранилища",
+    "class": 3,
+    "w": 1.0
+   },
+   "e45": {
+    "c": 1,
+    "k": 0,
+    "why": "подписи для загрузчика нет",
+    "class": 3,
+    "w": 1.0
+   }
+  },
+  "edges_t7": {
+   "e12": {
+    "c": 1,
+    "k": 0,
+    "why": "исходный код не проверяется",
+    "class": 3,
+    "w": 1.0
+   },
+   "e23": {
+    "c": 1,
+    "k": 0,
+    "why": "хранилище не проверяет результат сборки",
+    "class": 3,
+    "w": 1.0
+   },
+   "e34": {
+    "c": 1,
+    "k": 0,
+    "why": "получатель не проверяет результат из хранилища",
+    "class": 3,
+    "w": 1.0
+   },
+   "e45": {
+    "c": 1,
+    "k": 0,
+    "why": "подписи для загрузчика нет",
+    "class": 3,
+    "w": 1.0
+   }
+  },
+  "inputs": {
+   "third_party_refs": 36,
+   "third_party_unpinned": 36,
+   "third_party_unpinned_nonplatform": 9,
+   "containers": 0,
+   "containers_unpinned": 0,
+   "downloads": 0,
+   "downloads_unverified": 0,
+   "pipe_shell": 0,
+   "clones": 0,
+   "clones_unpinned": 0,
+   "pkg_unpinned": 0,
+   "jobs_with_unpinned_code": 5,
+   "scope_jobs": 6
+  },
+  "hygiene": {
+   "all_third_party_refs": 132,
+   "all_third_party_unpinned": 132,
+   "pwn_request_jobs": [],
+   "workflow_run_artifacts": [],
+   "cache_poisoning_path": false,
+   "lineage_cache_jobs": [
+    ".github/workflows/build-firmware.yaml:build-firmware",
+    ".github/workflows/build-firmware.yaml:build-universal-bundle"
+   ],
+   "injection_points": 0,
+   "jobs_explicit_permissions": 6,
+   "jobs_total": 41,
+   "write_all": [],
+   "idtoken_unpinned": [],
+   "self_hosted_pr": [],
+   "self_hosted": 0
+  },
+  "detailed": {
+   "nodes": [
+    {
+     "id": "SRC",
+     "label": "исходный код (ревизия запуска)",
+     "stage": "ИК"
+    },
+    {
+     "id": ".github/workflows/build-android.yaml:build",
+     "label": "build",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/build-firmware.yaml:build-firmware",
+     "label": "build-firmware",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/build-firmware.yaml:build-universal-bundle",
+     "label": "build-universal-bundle",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/build-firmware.yaml:generate-matrix",
+     "label": "generate-matrix",
+     "stage": "Р4/контроль",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/build-firmware.yaml:release",
+     "label": "release",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/build-tsplugin-body.yaml:build",
+     "label": "build",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": "INU",
+     "label": "незакреплённые внешние входы",
+     "stage": "С"
+    },
+    {
+     "id": "REL",
+     "label": "хранилище выпусков",
+     "stage": "Р4"
+    },
+    {
+     "id": "DEV",
+     "label": "устройство",
+     "stage": "О"
+    }
+   ],
+   "edges": [
+    {
+     "u": "SRC",
+     "v": ".github/workflows/build-android.yaml:build",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/build-android.yaml:build",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/build-android.yaml:build",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/build-firmware.yaml:build-firmware",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/build-firmware.yaml:build-firmware",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/build-firmware.yaml:release",
+     "v": ".github/workflows/build-firmware.yaml:build-firmware",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/build-firmware.yaml:generate-matrix",
+     "v": ".github/workflows/build-firmware.yaml:build-firmware",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/build-firmware.yaml:build-firmware",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/build-firmware.yaml:build-universal-bundle",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/build-firmware.yaml:build-universal-bundle",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/build-firmware.yaml:build-universal-bundle",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/build-firmware.yaml:generate-matrix",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/build-firmware.yaml:release",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/build-firmware.yaml:release",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/build-firmware.yaml:release",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/build-tsplugin-body.yaml:build",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/build-tsplugin-body.yaml:build",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/build-tsplugin-body.yaml:build",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "REL",
+     "v": "DEV",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    }
+   ]
+  },
+  "errors": [],
+  "profile": {
+   "all": {
+    "w": {
+     "e12": 1.0,
+     "e23": 1.0,
+     "e34": 1.0,
+     "e45": 1.0
+    },
+    "evidence": [
+     "s43"
+    ],
+    "r_v4": 0.0,
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.12,
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "labels": {
+     "v1": 0.8,
+     "v2": 0,
+     "v3": 0,
+     "v4": 0.3,
+     "v5": 0.6
+    },
+    "R_plus_demo_w": 0.1488
+   },
+   "t7": {
+    "w": {
+     "e12": 1.0,
+     "e23": 1.0,
+     "e34": 1.0,
+     "e45": 1.0
+    },
+    "evidence": [
+     "s43"
+    ],
+    "r_v4": 0.0,
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.12,
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "labels": {
+     "v1": 0.8,
+     "v2": 0,
+     "v3": 0,
+     "v4": 0.3,
+     "v5": 0.6
+    },
+    "R_plus_demo_w": 0.1488
+   }
+  },
+  "seconds": 0.1931,
+  "workflow_files": 35,
+  "steps": 362,
+  "group": "auto",
+  "sha": "ad29537d9babf3c20c5c25051e1a43f02f93487c",
+  "date": "2026-11-28T23:07:34-05:00"
+ },
+ {
+  "name": "openmv/openmv",
+  "workflows": 7,
+  "jobs": 10,
+  "category": "publish",
+  "target_jobs": [
+   ".github/workflows/firmware.yml:development-release",
+   ".github/workflows/firmware.yml:stable-release"
+  ],
+  "lineage": [
+   ".github/workflows/firmware.yml:build-firmware",
+   ".github/workflows/firmware.yml:code-size-report",
+   ".github/workflows/firmware.yml:development-release",
+   ".github/workflows/firmware.yml:stable-release"
+  ],
+  "build_jobs": [
+   ".github/workflows/firmware.yml:build-firmware"
+  ],
+  "evidence": {},
+  "edges": {
+   "e12": {
+    "c": 1,
+    "k": 0,
+    "why": "исходный код не проверяется",
+    "class": 3,
+    "w": 1.0
+   },
+   "e23": {
+    "c": 1,
+    "k": 0,
+    "why": "хранилище не проверяет результат сборки",
+    "class": 3,
+    "w": 1.0
+   },
+   "e34": {
+    "c": 1,
+    "k": 0,
+    "why": "получатель не проверяет результат из хранилища",
+    "class": 3,
+    "w": 1.0
+   },
+   "e45": {
+    "c": 1,
+    "k": 0,
+    "why": "подписи для загрузчика нет",
+    "class": 3,
+    "w": 1.0
+   }
+  },
+  "edges_t7": {
+   "e12": {
+    "c": 1,
+    "k": 0,
+    "why": "исходный код не проверяется",
+    "class": 3,
+    "w": 1.0
+   },
+   "e23": {
+    "c": 1,
+    "k": 0,
+    "why": "хранилище не проверяет результат сборки",
+    "class": 3,
+    "w": 1.0
+   },
+   "e34": {
+    "c": 1,
+    "k": 0,
+    "why": "получатель не проверяет результат из хранилища",
+    "class": 3,
+    "w": 1.0
+   },
+   "e45": {
+    "c": 1,
+    "k": 0,
+    "why": "подписи для загрузчика нет",
+    "class": 3,
+    "w": 1.0
+   }
+  },
+  "inputs": {
+   "third_party_refs": 20,
+   "third_party_unpinned": 18,
+   "third_party_unpinned_nonplatform": 6,
+   "containers": 0,
+   "containers_unpinned": 0,
+   "downloads": 0,
+   "downloads_unverified": 0,
+   "pipe_shell": 0,
+   "clones": 0,
+   "clones_unpinned": 0,
+   "pkg_unpinned": 0,
+   "jobs_with_unpinned_code": 3,
+   "scope_jobs": 4
+  },
+  "hygiene": {
+   "all_third_party_refs": 30,
+   "all_third_party_unpinned": 28,
+   "pwn_request_jobs": [],
+   "workflow_run_artifacts": [
+    ".github/workflows/code-size-report.yml:post-code-report"
+   ],
+   "cache_poisoning_path": false,
+   "lineage_cache_jobs": [
+    ".github/workflows/firmware.yml:build-firmware",
+    ".github/workflows/firmware.yml:code-size-report"
+   ],
+   "injection_points": 0,
+   "jobs_explicit_permissions": 2,
+   "jobs_total": 10,
+   "write_all": [],
+   "idtoken_unpinned": [],
+   "self_hosted_pr": [],
+   "self_hosted": 0
+  },
+  "detailed": {
+   "nodes": [
+    {
+     "id": "SRC",
+     "label": "исходный код (ревизия запуска)",
+     "stage": "ИК"
+    },
+    {
+     "id": ".github/workflows/firmware.yml:build-firmware",
+     "label": "build-firmware",
+     "stage": "С",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/firmware.yml:code-size-report",
+     "label": "code-size-report",
+     "stage": "Р4/контроль",
+     "evidence": []
+    },
+    {
+     "id": "A:.github/workflows/firmware.yml:${{ matrix.target }}",
+     "label": "артефакт ${{ matrix.target }}",
+     "stage": "Р3"
+    },
+    {
+     "id": "A:.github/workflows/firmware.yml:code-size-report",
+     "label": "артефакт code-size-report",
+     "stage": "Р3"
+    },
+    {
+     "id": ".github/workflows/firmware.yml:development-release",
+     "label": "development-release",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/firmware.yml:stable-release",
+     "label": "stable-release",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": "INP",
+     "label": "закреплённые внешние входы",
+     "stage": "С"
+    },
+    {
+     "id": "INU",
+     "label": "незакреплённые внешние входы",
+     "stage": "С"
+    },
+    {
+     "id": "REL",
+     "label": "хранилище выпусков",
+     "stage": "Р4"
+    },
+    {
+     "id": "DEV",
+     "label": "устройство",
+     "stage": "О"
+    }
+   ],
+   "edges": [
+    {
+     "u": "SRC",
+     "v": ".github/workflows/firmware.yml:build-firmware",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/firmware.yml:code-size-report",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/firmware.yml:code-size-report",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/firmware.yml:build-firmware",
+     "v": "A:.github/workflows/firmware.yml:${{ matrix.target }}",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "A:.github/workflows/firmware.yml:${{ matrix.target }}",
+     "v": ".github/workflows/firmware.yml:code-size-report",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/firmware.yml:code-size-report",
+     "v": "A:.github/workflows/firmware.yml:code-size-report",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "A:.github/workflows/firmware.yml:code-size-report",
+     "v": ".github/workflows/firmware.yml:code-size-report",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/firmware.yml:development-release",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "INP",
+     "v": ".github/workflows/firmware.yml:development-release",
+     "c": 1,
+     "k": 1,
+     "class": 2
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/firmware.yml:development-release",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "A:.github/workflows/firmware.yml:${{ matrix.target }}",
+     "v": ".github/workflows/firmware.yml:development-release",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "A:.github/workflows/firmware.yml:code-size-report",
+     "v": ".github/workflows/firmware.yml:development-release",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/firmware.yml:development-release",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/firmware.yml:stable-release",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "INP",
+     "v": ".github/workflows/firmware.yml:stable-release",
+     "c": 1,
+     "k": 1,
+     "class": 2
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/firmware.yml:stable-release",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "A:.github/workflows/firmware.yml:${{ matrix.target }}",
+     "v": ".github/workflows/firmware.yml:stable-release",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "A:.github/workflows/firmware.yml:code-size-report",
+     "v": ".github/workflows/firmware.yml:stable-release",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/firmware.yml:stable-release",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "REL",
+     "v": "DEV",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    }
+   ]
+  },
+  "errors": [],
+  "profile": {
+   "all": {
+    "w": {
+     "e12": 1.0,
+     "e23": 1.0,
+     "e34": 1.0,
+     "e45": 1.0
+    },
+    "evidence": [],
+    "r_v4": 0.0,
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.12,
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "labels": {
+     "v1": 0.8,
+     "v2": 0,
+     "v3": 0,
+     "v4": 0,
+     "v5": 0.6
+    },
+    "R_plus_demo_w": 0.12
+   },
+   "t7": {
+    "w": {
+     "e12": 1.0,
+     "e23": 1.0,
+     "e34": 1.0,
+     "e45": 1.0
+    },
+    "evidence": [],
+    "r_v4": 0.0,
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.12,
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "labels": {
+     "v1": 0.8,
+     "v2": 0,
+     "v3": 0,
+     "v4": 0,
+     "v5": 0.6
+    },
+    "R_plus_demo_w": 0.12
+   }
+  },
+  "seconds": 0.0238,
+  "workflow_files": 7,
+  "steps": 47,
+  "group": "iot",
+  "sha": "37ef391a2d2d00c1415f6eb1352291e087ac8a4e",
+  "date": "2026-11-29T10:50:45+02:00"
+ },
+ {
+  "name": "bitcraze/crazyflie-firmware",
+  "workflows": 2,
+  "jobs": 9,
+  "category": "publish",
+  "target_jobs": [
+   ".github/workflows/release.yml:release",
+   ".github/workflows/release.yml:upload"
+  ],
+  "lineage": [
+   ".github/workflows/release.yml:read_targets_from_file",
+   ".github/workflows/release.yml:release",
+   ".github/workflows/release.yml:upload"
+  ],
+  "build_jobs": [],
+  "evidence": {
+   "s32": {
+    "jobs": [
+     ".github/workflows/release.yml:read_targets_from_file"
+    ],
+    "dependent": []
+   }
+  },
+  "edges": {
+   "e12": {
+    "c": 1,
+    "k": 0,
+    "why": "исходный код не проверяется",
+    "class": 3,
+    "w": 1.0
+   },
+   "e23": {
+    "c": 1,
+    "k": 0,
+    "why": "хранилище не проверяет результат сборки",
+    "class": 3,
+    "w": 1.0
+   },
+   "e34": {
+    "c": 1,
+    "k": 0,
+    "why": "получатель не проверяет результат из хранилища",
+    "class": 3,
+    "w": 1.0
+   },
+   "e45": {
+    "c": 1,
+    "k": 0,
+    "why": "подписи для загрузчика нет",
+    "class": 3,
+    "w": 1.0
+   }
+  },
+  "edges_t7": {
+   "e12": {
+    "c": 1,
+    "k": 0,
+    "why": "исходный код не проверяется",
+    "class": 3,
+    "w": 1.0
+   },
+   "e23": {
+    "c": 1,
+    "k": 0,
+    "why": "хранилище не проверяет результат сборки",
+    "class": 3,
+    "w": 1.0
+   },
+   "e34": {
+    "c": 1,
+    "k": 0,
+    "why": "получатель не проверяет результат из хранилища",
+    "class": 3,
+    "w": 1.0
+   },
+   "e45": {
+    "c": 1,
+    "k": 0,
+    "why": "подписи для загрузчика нет",
+    "class": 3,
+    "w": 1.0
+   }
+  },
+  "inputs": {
+   "third_party_refs": 4,
+   "third_party_unpinned": 1,
+   "third_party_unpinned_nonplatform": 0,
+   "containers": 0,
+   "containers_unpinned": 0,
+   "downloads": 0,
+   "downloads_unverified": 0,
+   "pipe_shell": 0,
+   "clones": 0,
+   "clones_unpinned": 0,
+   "pkg_unpinned": 0,
+   "jobs_with_unpinned_code": 0,
+   "scope_jobs": 3
+  },
+  "hygiene": {
+   "all_third_party_refs": 11,
+   "all_third_party_unpinned": 7,
+   "pwn_request_jobs": [],
+   "workflow_run_artifacts": [],
+   "cache_poisoning_path": false,
+   "lineage_cache_jobs": [],
+   "injection_points": 0,
+   "jobs_explicit_permissions": 9,
+   "jobs_total": 9,
+   "write_all": [],
+   "idtoken_unpinned": [],
+   "self_hosted_pr": [],
+   "self_hosted": 0
+  },
+  "detailed": {
+   "nodes": [
+    {
+     "id": "SRC",
+     "label": "исходный код (ревизия запуска)",
+     "stage": "ИК"
+    },
+    {
+     "id": ".github/workflows/release.yml:read_targets_from_file",
+     "label": "read_targets_from_file",
+     "stage": "Р4/контроль",
+     "evidence": [
+      "s32"
+     ]
+    },
+    {
+     "id": ".github/workflows/release.yml:release",
+     "label": "release",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/release.yml:upload",
+     "label": "upload",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": "INP",
+     "label": "закреплённые внешние входы",
+     "stage": "С"
+    },
+    {
+     "id": "REL",
+     "label": "хранилище выпусков",
+     "stage": "Р4"
+    },
+    {
+     "id": "DEV",
+     "label": "устройство",
+     "stage": "О"
+    }
+   ],
+   "edges": [
+    {
+     "u": "INP",
+     "v": ".github/workflows/release.yml:read_targets_from_file",
+     "c": 1,
+     "k": 1,
+     "class": 2
+    },
+    {
+     "u": "INP",
+     "v": ".github/workflows/release.yml:release",
+     "c": 1,
+     "k": 1,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/release.yml:release",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/release.yml:upload",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "INP",
+     "v": ".github/workflows/release.yml:upload",
+     "c": 1,
+     "k": 1,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/release.yml:release",
+     "v": ".github/workflows/release.yml:upload",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/release.yml:read_targets_from_file",
+     "v": ".github/workflows/release.yml:upload",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/release.yml:upload",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "REL",
+     "v": "DEV",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    }
+   ]
+  },
+  "errors": [],
+  "profile": {
+   "all": {
+    "w": {
+     "e12": 1.0,
+     "e23": 1.0,
+     "e34": 1.0,
+     "e45": 1.0
+    },
+    "evidence": [
+     "s32"
+    ],
+    "r_v4": 0.0,
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.12,
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "labels": {
+     "v1": 0.8,
+     "v2": 0,
+     "v3": 0.5,
+     "v4": 0,
+     "v5": 0.6
+    },
+    "R_plus_demo_w": 0.12
+   },
+   "t7": {
+    "w": {
+     "e12": 1.0,
+     "e23": 1.0,
+     "e34": 1.0,
+     "e45": 1.0
+    },
+    "evidence": [
+     "s32"
+    ],
+    "r_v4": 0.0,
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.12,
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "labels": {
+     "v1": 0.8,
+     "v2": 0,
+     "v3": 0.5,
+     "v4": 0,
+     "v5": 0.6
+    },
+    "R_plus_demo_w": 0.12
+   }
+  },
+  "seconds": 0.0108,
+  "workflow_files": 2,
+  "steps": 17,
+  "group": "autopilot",
+  "sha": "d794c5ca081d19aa1e1bbcb6fd4a3711784fb8b1",
+  "date": "2026-11-16T11:34:59+01:00"
+ },
+ {
+  "name": "mavlink/MAVSDK",
+  "workflows": 8,
+  "jobs": 37,
+  "category": "publish",
+  "target_jobs": [
+   ".github/workflows/linux.yml:alpine-linux",
+   ".github/workflows/linux.yml:deb-package",
+   ".github/workflows/linux.yml:dockcross-android",
+   ".github/workflows/linux.yml:dockcross-linux",
+   ".github/workflows/linux.yml:dockcross-linux-musl",
+   ".github/workflows/linux.yml:dockcross-manylinux",
+   ".github/workflows/macos.yml:iOS-XCFramework",
+   ".github/workflows/macos.yml:macOS",
+   ".github/workflows/pypi.yml:publish",
+   ".github/workflows/windows.yml:Windows-mavsdk-library-builds",
+   ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
+   ".github/workflows/windows.yml:Windows-mavsdk_server"
+  ],
+  "lineage": [
+   ".github/workflows/linux.yml:alpine-linux",
+   ".github/workflows/linux.yml:check-docker-changes",
+   ".github/workflows/linux.yml:deb-package",
+   ".github/workflows/linux.yml:dockcross-android",
+   ".github/workflows/linux.yml:dockcross-linux",
+   ".github/workflows/linux.yml:dockcross-linux-musl",
+   ".github/workflows/linux.yml:dockcross-manylinux",
+   ".github/workflows/linux.yml:ubuntu-superbuild",
+   ".github/workflows/linux.yml:update-docker-images",
+   ".github/workflows/linux.yml:update-docker-images/build-docker-images",
+   ".github/workflows/linux.yml:update-docker-images/determine-docker-tag",
+   ".github/workflows/macos.yml:iOS",
+   ".github/workflows/macos.yml:iOS-XCFramework",
+   ".github/workflows/macos.yml:macOS",
+   ".github/workflows/pypi.yml:check",
+   ".github/workflows/pypi.yml:publish",
+   ".github/workflows/windows.yml:Windows-mavsdk-library-builds",
+   ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
+   ".github/workflows/windows.yml:Windows-mavsdk_server"
+  ],
+  "build_jobs": [
+   ".github/workflows/linux.yml:alpine-linux",
+   ".github/workflows/linux.yml:deb-package",
+   ".github/workflows/linux.yml:dockcross-android",
+   ".github/workflows/linux.yml:dockcross-linux",
+   ".github/workflows/linux.yml:dockcross-linux-musl",
+   ".github/workflows/linux.yml:dockcross-manylinux",
+   ".github/workflows/linux.yml:ubuntu-superbuild",
+   ".github/workflows/linux.yml:update-docker-images/build-docker-images",
+   ".github/workflows/macos.yml:iOS",
+   ".github/workflows/macos.yml:macOS",
+   ".github/workflows/windows.yml:Windows-mavsdk-library-builds",
+   ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
+   ".github/workflows/windows.yml:Windows-mavsdk_server"
+  ],
+  "evidence": {
+   "s43": {
+    "jobs": [
+     ".github/workflows/linux.yml:alpine-linux",
+     ".github/workflows/linux.yml:deb-package",
+     ".github/workflows/linux.yml:ubuntu-superbuild",
+     ".github/workflows/macos.yml:macOS"
+    ],
+    "dependent": []
+   }
+  },
+  "edges": {
+   "e12": {
+    "c": 1,
+    "k": 0,
+    "why": "исходный код не проверяется",
+    "class": 3,
+    "w": 1.0
+   },
+   "e23": {
+    "c": 1,
+    "k": 0,
+    "why": "хранилище не проверяет результат сборки",
+    "class": 3,
+    "w": 1.0
+   },
+   "e34": {
+    "c": 1,
+    "k": 0,
+    "why": "получатель не проверяет результат из хранилища",
+    "class": 3,
+    "w": 1.0
+   },
+   "e45": {
+    "c": 1,
+    "k": 0,
+    "why": "подписи для загрузчика нет",
+    "class": 3,
+    "w": 1.0
+   }
+  },
+  "edges_t7": {
+   "e12": {
+    "c": 1,
+    "k": 0,
+    "why": "исходный код не проверяется",
+    "class": 3,
+    "w": 1.0
+   },
+   "e23": {
+    "c": 1,
+    "k": 0,
+    "why": "хранилище не проверяет результат сборки",
+    "class": 3,
+    "w": 1.0
+   },
+   "e34": {
+    "c": 1,
+    "k": 0,
+    "why": "получатель не проверяет результат из хранилища",
+    "class": 3,
+    "w": 1.0
+   },
+   "e45": {
+    "c": 1,
+    "k": 0,
+    "why": "подписи для загрузчика нет",
+    "class": 3,
+    "w": 1.0
+   }
+  },
+  "inputs": {
+   "third_party_refs": 103,
+   "third_party_unpinned": 102,
+   "third_party_unpinned_nonplatform": 23,
+   "containers": 3,
+   "containers_unpinned": 1,
+   "downloads": 0,
+   "downloads_unverified": 0,
+   "pipe_shell": 0,
+   "clones": 0,
+   "clones_unpinned": 0,
+   "pkg_unpinned": 3,
+   "jobs_with_unpinned_code": 14,
+   "scope_jobs": 19
+  },
+  "hygiene": {
+   "all_third_party_refs": 166,
+   "all_third_party_unpinned": 165,
+   "pwn_request_jobs": [],
+   "workflow_run_artifacts": [],
+   "cache_poisoning_path": false,
+   "lineage_cache_jobs": [
+    ".github/workflows/linux.yml:alpine-linux",
+    ".github/workflows/linux.yml:deb-package",
+    ".github/workflows/linux.yml:dockcross-android",
+    ".github/workflows/linux.yml:dockcross-linux",
+    ".github/workflows/linux.yml:dockcross-linux-musl",
+    ".github/workflows/linux.yml:dockcross-manylinux",
+    ".github/workflows/linux.yml:ubuntu-superbuild",
+    ".github/workflows/macos.yml:iOS",
+    ".github/workflows/macos.yml:macOS",
+    ".github/workflows/windows.yml:Windows-mavsdk-library-builds",
+    ".github/workflows/windows.yml:Windows-mavsdk_server"
+   ],
+   "injection_points": 0,
+   "jobs_explicit_permissions": 2,
+   "jobs_total": 37,
+   "write_all": [],
+   "idtoken_unpinned": [
+    ".github/workflows/pypi.yml:publish"
+   ],
+   "self_hosted_pr": [],
+   "self_hosted": 0
+  },
+  "detailed": {
+   "nodes": [
+    {
+     "id": "SRC",
+     "label": "исходный код (ревизия запуска)",
+     "stage": "ИК"
+    },
+    {
+     "id": ".github/workflows/linux.yml:alpine-linux",
+     "label": "alpine-linux",
+     "stage": "Р4",
+     "evidence": [
+      "s43"
+     ]
+    },
+    {
+     "id": ".github/workflows/linux.yml:check-docker-changes",
+     "label": "check-docker-changes",
+     "stage": "Р4/контроль",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/linux.yml:deb-package",
+     "label": "deb-package",
+     "stage": "Р4",
+     "evidence": [
+      "s43"
+     ]
+    },
+    {
+     "id": ".github/workflows/linux.yml:dockcross-android",
+     "label": "dockcross-android",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/linux.yml:dockcross-linux",
+     "label": "dockcross-linux",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/linux.yml:dockcross-linux-musl",
+     "label": "dockcross-linux-musl",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/linux.yml:dockcross-manylinux",
+     "label": "dockcross-manylinux",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/linux.yml:ubuntu-superbuild",
+     "label": "ubuntu-superbuild",
+     "stage": "С",
+     "evidence": [
+      "s43"
+     ]
+    },
+    {
+     "id": ".github/workflows/linux.yml:update-docker-images",
+     "label": "update-docker-images",
+     "stage": "Р4/контроль",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/linux.yml:update-docker-images/build-docker-images",
+     "label": "build-docker-images",
+     "stage": "С",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/linux.yml:update-docker-images/determine-docker-tag",
+     "label": "determine-docker-tag",
+     "stage": "Р4/контроль",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/macos.yml:iOS",
+     "label": "iOS",
+     "stage": "С",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/macos.yml:iOS-XCFramework",
+     "label": "iOS-XCFramework",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/macos.yml:macOS",
+     "label": "macOS",
+     "stage": "Р4",
+     "evidence": [
+      "s43"
+     ]
+    },
+    {
+     "id": ".github/workflows/pypi.yml:check",
+     "label": "check",
+     "stage": "Р4/контроль",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/pypi.yml:publish",
+     "label": "publish",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": "A:.github/workflows/pypi.yml:pypi-dist",
+     "label": "артефакт pypi-dist",
+     "stage": "Р3"
+    },
+    {
+     "id": ".github/workflows/windows.yml:Windows-mavsdk-library-builds",
+     "label": "Windows-mavsdk-library-builds",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
+     "label": "Windows-mavsdk-library-combine",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": "A:.github/workflows/windows.yml:mavsdk_wheel_windows_${{ matrix.arch }}",
+     "label": "артефакт mavsdk_wheel_windows_${{ matrix.arch }}",
+     "stage": "Р3"
+    },
+    {
+     "id": "A:.github/workflows/windows.yml:mavsdk_debug_symbols_windows_${{ matrix.arch }}",
+     "label": "артефакт mavsdk_debug_symbols_windows_${{ matrix.arch }}",
+     "stage": "Р3"
+    },
+    {
+     "id": "A:.github/workflows/windows.yml:mavsdk_server-windows-${{ matrix.arch }}-release",
+     "label": "артефакт mavsdk_server-windows-${{ matrix.arch }}-release",
+     "stage": "Р3"
+    },
+    {
+     "id": "A:.github/workflows/windows.yml:mavsdk-windows-${{ matrix.arch }}-${{ matrix.config }}",
+     "label": "артефакт mavsdk-windows-${{ matrix.arch }}-${{ matrix.config }}",
+     "stage": "Р3"
+    },
+    {
+     "id": "A:.github/workflows/windows.yml:mavsdk-windows-${{ matrix.arch }}",
+     "label": "артефакт mavsdk-windows-${{ matrix.arch }}",
+     "stage": "Р3"
+    },
+    {
+     "id": ".github/workflows/windows.yml:Windows-mavsdk_server",
+     "label": "Windows-mavsdk_server",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": "INP",
+     "label": "закреплённые внешние входы",
+     "stage": "С"
+    },
+    {
+     "id": "INU",
+     "label": "незакреплённые внешние входы",
+     "stage": "С"
+    },
+    {
+     "id": "REL",
+     "label": "хранилище выпусков",
+     "stage": "Р4"
+    },
+    {
+     "id": "DEV",
+     "label": "устройство",
+     "stage": "О"
+    }
+   ],
+   "edges": [
+    {
+     "u": "SRC",
+     "v": ".github/workflows/linux.yml:alpine-linux",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/linux.yml:alpine-linux",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/linux.yml:alpine-linux",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/linux.yml:check-docker-changes",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "INP",
+     "v": ".github/workflows/linux.yml:check-docker-changes",
+     "c": 1,
+     "k": 1,
+     "class": 2
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/linux.yml:deb-package",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INP",
+     "v": ".github/workflows/linux.yml:deb-package",
+     "c": 1,
+     "k": 1,
+     "class": 2
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/linux.yml:deb-package",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/linux.yml:check-docker-changes",
+     "v": ".github/workflows/linux.yml:deb-package",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/linux.yml:update-docker-images",
+     "v": ".github/workflows/linux.yml:deb-package",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/linux.yml:deb-package",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/linux.yml:dockcross-android",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/linux.yml:dockcross-android",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/linux.yml:dockcross-android",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/linux.yml:dockcross-linux",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/linux.yml:dockcross-linux",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/linux.yml:check-docker-changes",
+     "v": ".github/workflows/linux.yml:dockcross-linux",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/linux.yml:update-docker-images",
+     "v": ".github/workflows/linux.yml:dockcross-linux",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/linux.yml:dockcross-linux",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/linux.yml:dockcross-linux-musl",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/linux.yml:dockcross-linux-musl",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/linux.yml:dockcross-linux-musl",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/linux.yml:dockcross-manylinux",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/linux.yml:dockcross-manylinux",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/linux.yml:dockcross-manylinux",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/linux.yml:ubuntu-superbuild",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INP",
+     "v": ".github/workflows/linux.yml:ubuntu-superbuild",
+     "c": 1,
+     "k": 1,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/linux.yml:check-docker-changes",
+     "v": ".github/workflows/linux.yml:ubuntu-superbuild",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/linux.yml:update-docker-images",
+     "v": ".github/workflows/linux.yml:ubuntu-superbuild",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/linux.yml:check-docker-changes",
+     "v": ".github/workflows/linux.yml:update-docker-images",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/linux.yml:update-docker-images/determine-docker-tag",
+     "v": ".github/workflows/linux.yml:update-docker-images",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/linux.yml:update-docker-images/build-docker-images",
+     "v": ".github/workflows/linux.yml:update-docker-images",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/linux.yml:update-docker-images/build-docker-images",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/linux.yml:update-docker-images/build-docker-images",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/linux.yml:update-docker-images/determine-docker-tag",
+     "v": ".github/workflows/linux.yml:update-docker-images/build-docker-images",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/linux.yml:check-docker-changes",
+     "v": ".github/workflows/linux.yml:update-docker-images/determine-docker-tag",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/macos.yml:iOS",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/macos.yml:iOS",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/macos.yml:iOS-XCFramework",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/macos.yml:iOS-XCFramework",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/macos.yml:iOS-XCFramework",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/macos.yml:macOS",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/macos.yml:macOS",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/macos.yml:macOS",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/pypi.yml:publish",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/pypi.yml:check",
+     "v": "A:.github/workflows/pypi.yml:pypi-dist",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "A:.github/workflows/pypi.yml:pypi-dist",
+     "v": ".github/workflows/pypi.yml:publish",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/pypi.yml:publish",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/windows.yml:Windows-mavsdk-library-builds",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/windows.yml:Windows-mavsdk-library-builds",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/windows.yml:Windows-mavsdk-library-builds",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/windows.yml:Windows-mavsdk_server",
+     "v": "A:.github/workflows/windows.yml:mavsdk_wheel_windows_${{ matrix.arch }}",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "A:.github/workflows/windows.yml:mavsdk_wheel_windows_${{ matrix.arch }}",
+     "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/windows.yml:Windows-mavsdk_server",
+     "v": "A:.github/workflows/windows.yml:mavsdk_debug_symbols_windows_${{ matrix.arch }}",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "A:.github/workflows/windows.yml:mavsdk_debug_symbols_windows_${{ matrix.arch }}",
+     "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/windows.yml:Windows-mavsdk_server",
+     "v": "A:.github/workflows/windows.yml:mavsdk_server-windows-${{ matrix.arch }}-release",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "A:.github/workflows/windows.yml:mavsdk_server-windows-${{ matrix.arch }}-release",
+     "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/windows.yml:Windows-mavsdk-library-builds",
+     "v": "A:.github/workflows/windows.yml:mavsdk-windows-${{ matrix.arch }}-${{ matrix.config }}",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "A:.github/workflows/windows.yml:mavsdk-windows-${{ matrix.arch }}-${{ matrix.config }}",
+     "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
+     "v": "A:.github/workflows/windows.yml:mavsdk-windows-${{ matrix.arch }}",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "A:.github/workflows/windows.yml:mavsdk-windows-${{ matrix.arch }}",
+     "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "A:.github/workflows/windows.yml:mavsdk_wheel_windows_${{ matrix.arch }}",
+     "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "A:.github/workflows/windows.yml:mavsdk_debug_symbols_windows_${{ matrix.arch }}",
+     "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "A:.github/workflows/windows.yml:mavsdk_server-windows-${{ matrix.arch }}-release",
+     "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "A:.github/workflows/windows.yml:mavsdk-windows-${{ matrix.arch }}-${{ matrix.config }}",
+     "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "A:.github/workflows/windows.yml:mavsdk-windows-${{ matrix.arch }}",
+     "v": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/windows.yml:Windows-mavsdk-library-combine",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/windows.yml:Windows-mavsdk_server",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/windows.yml:Windows-mavsdk_server",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/windows.yml:Windows-mavsdk_server",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "REL",
+     "v": "DEV",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    }
+   ]
+  },
+  "errors": [],
+  "profile": {
+   "all": {
+    "w": {
+     "e12": 1.0,
+     "e23": 1.0,
+     "e34": 1.0,
+     "e45": 1.0
+    },
+    "evidence": [
+     "s43"
+    ],
+    "r_v4": 0.0,
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.12,
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "labels": {
+     "v1": 0.8,
+     "v2": 0,
+     "v3": 0,
+     "v4": 0.3,
+     "v5": 0.6
+    },
+    "R_plus_demo_w": 0.1488
+   },
+   "t7": {
+    "w": {
+     "e12": 1.0,
+     "e23": 1.0,
+     "e34": 1.0,
+     "e45": 1.0
+    },
+    "evidence": [
+     "s43"
+    ],
+    "r_v4": 0.0,
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.12,
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "labels": {
+     "v1": 0.8,
+     "v2": 0,
+     "v3": 0,
+     "v4": 0.3,
+     "v5": 0.6
+    },
+    "R_plus_demo_w": 0.1488
+   }
+  },
+  "seconds": 0.1497,
+  "workflow_files": 9,
+  "steps": 359,
+  "group": "gcs",
+  "sha": "76eda3559e20e879ff47d1123bfc716803b1a5dd",
+  "date": "2026-11-27T14:45:20+13:00"
+ },
+ {
+  "name": "openshwprojects/OpenBK7231T_App",
+  "workflows": 1,
+  "jobs": 8,
+  "category": "artifacts",
+  "target_jobs": [
+   ".github/workflows/workflow.yaml:build",
+   ".github/workflows/workflow.yaml:build2",
+   ".github/workflows/workflow.yaml:build_idf"
+  ],
+  "lineage": [
+   ".github/workflows/workflow.yaml:build",
+   ".github/workflows/workflow.yaml:build2",
+   ".github/workflows/workflow.yaml:build_idf",
+   ".github/workflows/workflow.yaml:refs"
+  ],
+  "build_jobs": [
+   ".github/workflows/workflow.yaml:build",
+   ".github/workflows/workflow.yaml:build2",
+   ".github/workflows/workflow.yaml:build_idf"
+  ],
+  "evidence": {},
+  "edges": {
+   "e12": {
+    "c": 1,
+    "k": 0,
+    "why": "исходный код не проверяется",
+    "class": 3,
+    "w": 1.0
+   },
+   "e23": {
+    "c": 1,
+    "k": 0,
+    "why": "хранилище не проверяет результат сборки",
+    "class": 3,
+    "w": 1.0
+   },
+   "e34": {
+    "c": 1,
+    "k": 0,
+    "why": "получатель не проверяет результат из хранилища",
+    "class": 3,
+    "w": 1.0
+   },
+   "e45": {
+    "c": 1,
+    "k": 0,
+    "why": "подписи для загрузчика нет",
+    "class": 3,
+    "w": 1.0
+   }
+  },
+  "edges_t7": {
+   "e12": {
+    "c": 1,
+    "k": 0,
+    "why": "исходный код не проверяется",
+    "class": 3,
+    "w": 1.0
+   },
+   "e23": {
+    "c": 1,
+    "k": 0,
+    "why": "хранилище не проверяет результат сборки",
+    "class": 3,
+    "w": 1.0
+   },
+   "e34": {
+    "c": 1,
+    "k": 0,
+    "why": "получатель не проверяет результат из хранилища",
+    "class": 3,
+    "w": 1.0
+   },
+   "e45": {
+    "c": 1,
+    "k": 0,
+    "why": "подписи для загрузчика нет",
+    "class": 3,
+    "w": 1.0
+   }
+  },
+  "inputs": {
+   "third_party_refs": 18,
+   "third_party_unpinned": 18,
+   "third_party_unpinned_nonplatform": 5,
+   "containers": 0,
+   "containers_unpinned": 0,
+   "downloads": 1,
+   "downloads_unverified": 1,
+   "pipe_shell": 1,
+   "clones": 3,
+   "clones_unpinned": 3,
+   "pkg_unpinned": 0,
+   "jobs_with_unpinned_code": 4,
+   "scope_jobs": 4
+  },
+  "hygiene": {
+   "all_third_party_refs": 24,
+   "all_third_party_unpinned": 24,
+   "pwn_request_jobs": [],
+   "workflow_run_artifacts": [],
+   "cache_poisoning_path": false,
+   "lineage_cache_jobs": [
+    ".github/workflows/workflow.yaml:build",
+    ".github/workflows/workflow.yaml:build_idf"
+   ],
+   "injection_points": 0,
+   "jobs_explicit_permissions": 0,
+   "jobs_total": 8,
+   "write_all": [],
+   "idtoken_unpinned": [],
+   "self_hosted_pr": [],
+   "self_hosted": 0
+  },
+  "detailed": {
+   "nodes": [
+    {
+     "id": "SRC",
+     "label": "исходный код (ревизия запуска)",
+     "stage": "ИК"
+    },
+    {
+     "id": ".github/workflows/workflow.yaml:build",
+     "label": "build",
+     "stage": "С",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/workflow.yaml:build2",
+     "label": "build2",
+     "stage": "С",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/workflow.yaml:build_idf",
+     "label": "build_idf",
+     "stage": "С",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/workflow.yaml:refs",
+     "label": "refs",
+     "stage": "Р4/контроль",
+     "evidence": []
+    },
+    {
+     "id": "INU",
+     "label": "незакреплённые внешние входы",
+     "stage": "С"
+    }
+   ],
+   "edges": [
+    {
+     "u": "SRC",
+     "v": ".github/workflows/workflow.yaml:build",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/workflow.yaml:build",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/workflow.yaml:refs",
+     "v": ".github/workflows/workflow.yaml:build",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/workflow.yaml:build2",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/workflow.yaml:build2",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/workflow.yaml:refs",
+     "v": ".github/workflows/workflow.yaml:build2",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/workflow.yaml:build_idf",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/workflow.yaml:build_idf",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/workflow.yaml:refs",
+     "v": ".github/workflows/workflow.yaml:build_idf",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/workflow.yaml:refs",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/workflow.yaml:refs",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    }
+   ]
+  },
+  "errors": [],
+  "profile": {
+   "all": {
+    "w": {
+     "e12": 1.0,
+     "e23": 1.0,
+     "e34": 1.0,
+     "e45": 1.0
+    },
+    "evidence": [],
+    "r_v4": 0.0,
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.12,
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "labels": {
+     "v1": 0.8,
+     "v2": 0,
+     "v3": 0,
+     "v4": 0,
+     "v5": 0.6
+    },
+    "R_plus_demo_w": 0.12
+   },
+   "t7": {
+    "w": {
+     "e12": 1.0,
+     "e23": 1.0,
+     "e34": 1.0,
+     "e45": 1.0
+    },
+    "evidence": [],
+    "r_v4": 0.0,
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.12,
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "labels": {
+     "v1": 0.8,
+     "v2": 0,
+     "v3": 0,
+     "v4": 0,
+     "v5": 0.6
+    },
+    "R_plus_demo_w": 0.12
+   }
+  },
+  "seconds": 0.0284,
+  "workflow_files": 1,
+  "steps": 44,
+  "group": "iot",
+  "sha": "75133f95859027295a8245d99871cb5a6a759975",
+  "date": "2026-11-25T21:36:14+01:00"
+ },
+ {
+  "name": "blackmagic-debug/blackmagic",
+  "group": "fab",
+  "sha": "ac8d0ba3f22047e5e961856e4e4ff7c9d78b9c67",
+  "date": "2026-03-06T16:42:08-08:00",
+  "excluded": "нет описаний конвейера"
+ },
+ {
+  "name": "Hypfer/Valetudo",
+  "workflows": 10,
+  "jobs": 12,
+  "category": "publish",
+  "target_jobs": [
+   ".github/workflows/release.yml:publish-release"
+  ],
+  "lineage": [
+   ".github/workflows/release.yml:publish-release"
+  ],
+  "build_jobs": [
+   ".github/workflows/release.yml:publish-release"
+  ],
+  "evidence": {
+   "s13": {
+    "jobs": [
+     ".github/workflows/codeql-analysis.yml:analyze"
+    ],
+    "dependent": [],
+    "outside_lineage": true
+   },
+   "s43": {
+    "jobs": [
+     ".github/workflows/nodejs.yml:build"
+    ],
+    "dependent": [],
+    "outside_lineage": true
+   }
+  },
+  "edges": {
+   "e12": {
+    "c": 1,
+    "k": 0,
+    "why": "исходный код не проверяется",
+    "class": 3,
+    "w": 1.0
+   },
+   "e23": {
+    "c": 1,
+    "k": 0,
+    "why": "хранилище не проверяет результат сборки",
+    "class": 3,
+    "w": 1.0
+   },
+   "e34": {
+    "c": 1,
+    "k": 0,
+    "why": "получатель не проверяет результат из хранилища",
+    "class": 3,
+    "w": 1.0
+   },
+   "e45": {
+    "c": 1,
+    "k": 0,
+    "why": "подписи для загрузчика нет",
+    "class": 3,
+    "w": 1.0
+   }
+  },
+  "edges_t7": {
+   "e12": {
+    "c": 1,
+    "k": 0,
+    "why": "исходный код не проверяется",
+    "class": 3,
+    "w": 1.0
+   },
+   "e23": {
+    "c": 1,
+    "k": 0,
+    "why": "хранилище не проверяет результат сборки",
+    "class": 3,
+    "w": 1.0
+   },
+   "e34": {
+    "c": 1,
+    "k": 0,
+    "why": "получатель не проверяет результат из хранилища",
+    "class": 3,
+    "w": 1.0
+   },
+   "e45": {
+    "c": 1,
+    "k": 0,
+    "why": "подписи для загрузчика нет",
+    "class": 3,
+    "w": 1.0
+   }
+  },
+  "inputs": {
+   "third_party_refs": 10,
+   "third_party_unpinned": 10,
+   "third_party_unpinned_nonplatform": 8,
+   "containers": 0,
+   "containers_unpinned": 0,
+   "downloads": 0,
+   "downloads_unverified": 0,
+   "pipe_shell": 0,
+   "clones": 0,
+   "clones_unpinned": 0,
+   "pkg_unpinned": 0,
+   "jobs_with_unpinned_code": 1,
+   "scope_jobs": 1
+  },
+  "hygiene": {
+   "all_third_party_refs": 39,
+   "all_third_party_unpinned": 39,
+   "pwn_request_jobs": [],
+   "workflow_run_artifacts": [],
+   "cache_poisoning_path": false,
+   "lineage_cache_jobs": [],
+   "injection_points": 0,
+   "jobs_explicit_permissions": 5,
+   "jobs_total": 12,
+   "write_all": [],
+   "idtoken_unpinned": [],
+   "self_hosted_pr": [],
+   "self_hosted": 0
+  },
+  "detailed": {
+   "nodes": [
+    {
+     "id": "SRC",
+     "label": "исходный код (ревизия запуска)",
+     "stage": "ИК"
+    },
+    {
+     "id": ".github/workflows/release.yml:publish-release",
+     "label": "publish-release",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": "INU",
+     "label": "незакреплённые внешние входы",
+     "stage": "С"
+    },
+    {
+     "id": "REL",
+     "label": "хранилище выпусков",
+     "stage": "Р4"
+    },
+    {
+     "id": "DEV",
+     "label": "устройство",
+     "stage": "О"
+    }
+   ],
+   "edges": [
+    {
+     "u": "SRC",
+     "v": ".github/workflows/release.yml:publish-release",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/release.yml:publish-release",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/release.yml:publish-release",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "REL",
+     "v": "DEV",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    }
+   ]
+  },
+  "errors": [],
+  "profile": {
+   "all": {
+    "w": {
+     "e12": 1.0,
+     "e23": 1.0,
+     "e34": 1.0,
+     "e45": 1.0
+    },
+    "evidence": [
+     "s13",
+     "s43"
+    ],
+    "r_v4": 0.0,
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.12,
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "labels": {
+     "v1": 1.0,
+     "v2": 0,
+     "v3": 0,
+     "v4": 0.3,
+     "v5": 0.6
+    },
+    "R_plus_demo_w": 0.1488
+   },
+   "t7": {
+    "w": {
+     "e12": 1.0,
+     "e23": 1.0,
+     "e34": 1.0,
+     "e45": 1.0
+    },
+    "evidence": [
+     "s13",
+     "s43"
+    ],
+    "r_v4": 0.0,
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.12,
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "labels": {
+     "v1": 1.0,
+     "v2": 0,
+     "v3": 0,
+     "v4": 0.3,
+     "v5": 0.6
+    },
+    "R_plus_demo_w": 0.1488
+   }
+  },
+  "seconds": 0.0338,
+  "workflow_files": 10,
+  "steps": 75,
+  "group": "iot",
+  "sha": "08162e53081682d56c9e1b053a2df6e579851f9e",
+  "date": "2026-11-21T17:36:32+01:00"
+ },
+ {
+  "name": "OpenHD/OpenHD",
+  "workflows": 17,
+  "jobs": 24,
+  "category": "publish",
+  "target_jobs": [
+   ".github/workflows/build_components.yml:component",
+   ".github/workflows/build_luckfox_sysroot.yml:build-sysroot",
+   ".github/workflows/build_video_crypto_plugin.yml:build-and-publish",
+   ".github/workflows/final_ci.yml:architecture-packages",
+   ".github/workflows/final_ci.yml:x20",
+   ".github/workflows/prepare_cross_sysroots.yml:sysroot",
+   ".github/workflows/publish_luckfox_inputs.yml:publish",
+   ".github/workflows/publish_x21_inputs.yml:publish"
+  ],
+  "lineage": [
+   ".github/workflows/build_components.yml:component",
+   ".github/workflows/build_luckfox_sysroot.yml:build-sysroot",
+   ".github/workflows/build_video_crypto_plugin.yml:build-and-publish",
+   ".github/workflows/final_ci.yml:architecture-packages",
+   ".github/workflows/final_ci.yml:x20",
+   ".github/workflows/prepare_cross_sysroots.yml:sysroot",
+   ".github/workflows/publish_luckfox_inputs.yml:publish",
+   ".github/workflows/publish_x21_inputs.yml:publish"
+  ],
+  "build_jobs": [
+   ".github/workflows/build_components.yml:component",
+   ".github/workflows/build_luckfox_sysroot.yml:build-sysroot",
+   ".github/workflows/build_video_crypto_plugin.yml:build-and-publish",
+   ".github/workflows/final_ci.yml:architecture-packages",
+   ".github/workflows/final_ci.yml:x20"
+  ],
+  "evidence": {
+   "s43": {
+    "jobs": [
+     ".github/workflows/gui.yml:windows"
+    ],
+    "dependent": [],
+    "outside_lineage": true
+   },
+   "s13": {
+    "jobs": [
+     ".github/workflows/sonar.yml:sonarcloud"
+    ],
+    "dependent": [],
+    "outside_lineage": true
+   },
+   "s31": {
+    "jobs": [
+     ".github/workflows/publish_luckfox_inputs.yml:publish",
+     ".github/workflows/publish_x21_inputs.yml:publish"
+    ],
+    "dependent": []
+   },
+   "s32": {
+    "jobs": [
+     ".github/workflows/build_components.yml:component"
+    ],
+    "dependent": []
+   }
+  },
+  "edges": {
+   "e12": {
+    "c": 1,
+    "k": 0,
+    "why": "исходный код не проверяется",
+    "class": 3,
+    "w": 1.0
+   },
+   "e23": {
+    "c": 1,
+    "k": 0,
+    "why": "хранилище не проверяет результат сборки",
+    "class": 3,
+    "w": 1.0
+   },
+   "e34": {
+    "c": 1,
+    "k": 1,
+    "why": "сверка с дайджестом или аттестацией",
+    "class": 2,
+    "w": 0.8
+   },
+   "e45": {
+    "c": 1,
+    "k": 0,
+    "why": "подписи для загрузчика нет",
+    "class": 3,
+    "w": 1.0
+   }
+  },
+  "edges_t7": {
+   "e12": {
+    "c": 1,
+    "k": 0,
+    "why": "исходный код не проверяется",
+    "class": 3,
+    "w": 1.0
+   },
+   "e23": {
+    "c": 1,
+    "k": 0,
+    "why": "хранилище не проверяет результат сборки",
+    "class": 3,
+    "w": 1.0
+   },
+   "e34": {
+    "c": 1,
+    "k": 1,
+    "why": "сверка с дайджестом или аттестацией",
+    "class": 2,
+    "w": 0.8
+   },
+   "e45": {
+    "c": 1,
+    "k": 0,
+    "why": "подписи для загрузчика нет",
+    "class": 3,
+    "w": 1.0
+   }
+  },
+  "inputs": {
+   "third_party_refs": 21,
+   "third_party_unpinned": 21,
+   "third_party_unpinned_nonplatform": 5,
+   "containers": 0,
+   "containers_unpinned": 0,
+   "downloads": 2,
+   "downloads_unverified": 1,
+   "pipe_shell": 0,
+   "clones": 4,
+   "clones_unpinned": 4,
+   "pkg_unpinned": 0,
+   "jobs_with_unpinned_code": 5,
+   "scope_jobs": 8
+  },
+  "hygiene": {
+   "all_third_party_refs": 65,
+   "all_third_party_unpinned": 65,
+   "pwn_request_jobs": [],
+   "workflow_run_artifacts": [],
+   "cache_poisoning_path": false,
+   "lineage_cache_jobs": [],
+   "injection_points": 0,
+   "jobs_explicit_permissions": 18,
+   "jobs_total": 24,
+   "write_all": [],
+   "idtoken_unpinned": [],
+   "self_hosted_pr": [],
+   "self_hosted": 0
+  },
+  "detailed": {
+   "nodes": [
+    {
+     "id": "SRC",
+     "label": "исходный код (ревизия запуска)",
+     "stage": "ИК"
+    },
+    {
+     "id": ".github/workflows/build_components.yml:component",
+     "label": "component",
+     "stage": "Р4",
+     "evidence": [
+      "s32"
+     ]
+    },
+    {
+     "id": ".github/workflows/build_luckfox_sysroot.yml:build-sysroot",
+     "label": "build-sysroot",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/build_video_crypto_plugin.yml:build-and-publish",
+     "label": "build-and-publish",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/final_ci.yml:architecture-packages",
+     "label": "architecture-packages",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/final_ci.yml:x20",
+     "label": "x20",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/prepare_cross_sysroots.yml:sysroot",
+     "label": "sysroot",
+     "stage": "Р4",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/publish_luckfox_inputs.yml:publish",
+     "label": "publish",
+     "stage": "Р4",
+     "evidence": [
+      "s31"
+     ]
+    },
+    {
+     "id": ".github/workflows/publish_x21_inputs.yml:publish",
+     "label": "publish",
+     "stage": "Р4",
+     "evidence": [
+      "s31"
+     ]
+    },
+    {
+     "id": "INP",
+     "label": "закреплённые внешние входы",
+     "stage": "С"
+    },
+    {
+     "id": "INU",
+     "label": "незакреплённые внешние входы",
+     "stage": "С"
+    },
+    {
+     "id": "REL",
+     "label": "хранилище выпусков",
+     "stage": "Р4"
+    },
+    {
+     "id": "DEV",
+     "label": "устройство",
+     "stage": "О"
+    }
+   ],
+   "edges": [
+    {
+     "u": "SRC",
+     "v": ".github/workflows/build_components.yml:component",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/build_components.yml:component",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/build_luckfox_sysroot.yml:build-sysroot",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/build_luckfox_sysroot.yml:build-sysroot",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/build_luckfox_sysroot.yml:build-sysroot",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/build_video_crypto_plugin.yml:build-and-publish",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/build_video_crypto_plugin.yml:build-and-publish",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/build_video_crypto_plugin.yml:build-and-publish",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/final_ci.yml:architecture-packages",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INP",
+     "v": ".github/workflows/final_ci.yml:architecture-packages",
+     "c": 1,
+     "k": 1,
+     "class": 2
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/final_ci.yml:architecture-packages",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/final_ci.yml:architecture-packages",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/final_ci.yml:x20",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/final_ci.yml:x20",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/final_ci.yml:architecture-packages",
+     "v": ".github/workflows/final_ci.yml:x20",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": ".github/workflows/final_ci.yml:x20",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/prepare_cross_sysroots.yml:sysroot",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/prepare_cross_sysroots.yml:sysroot",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/prepare_cross_sysroots.yml:sysroot",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/publish_luckfox_inputs.yml:publish",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/publish_x21_inputs.yml:publish",
+     "v": "REL",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "REL",
+     "v": "DEV",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    }
+   ]
+  },
+  "errors": [],
+  "profile": {
+   "all": {
+    "w": {
+     "e12": 1.0,
+     "e23": 1.0,
+     "e34": 0.8,
+     "e45": 1.0
+    },
+    "evidence": [
+     "s13",
+     "s31",
+     "s32",
+     "s43"
+    ],
+    "r_v4": 0.06,
+    "R_plus": 0.036,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.1488,
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "labels": {
+     "v1": 1.0,
+     "v2": 0,
+     "v3": 1.0,
+     "v4": 0.3,
+     "v5": 0.6
+    },
+    "R_plus_demo_w": 0.1488
+   },
+   "t7": {
+    "w": {
+     "e12": 1.0,
+     "e23": 1.0,
+     "e34": 0.8,
+     "e45": 1.0
+    },
+    "evidence": [
+     "s13",
+     "s31",
+     "s32",
+     "s43"
+    ],
+    "r_v4": 0.06,
+    "R_plus": 0.036,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.1488,
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "labels": {
+     "v1": 1.0,
+     "v2": 0,
+     "v3": 1.0,
+     "v4": 0.3,
+     "v5": 0.6
+    },
+    "R_plus_demo_w": 0.1488
+   }
+  },
+  "seconds": 0.149,
+  "workflow_files": 17,
+  "steps": 199,
+  "group": "autopilot",
+  "sha": "205749fcbedd4422c8c6097a1f7b16cbf30d5544",
+  "date": "2026-11-29T12:40:08+01:00"
+ },
+ {
+  "name": "zmkfirmware/zmk",
+  "workflows": 8,
+  "jobs": 19,
+  "category": "artifacts",
+  "target_jobs": [
+   ".github/workflows/ble-test.yml:run-tests"
+  ],
+  "lineage": [
+   ".github/workflows/ble-test.yml:collect-tests",
+   ".github/workflows/ble-test.yml:run-tests"
+  ],
+  "build_jobs": [
+   ".github/workflows/ble-test.yml:run-tests"
+  ],
+  "evidence": {},
+  "edges": {
+   "e12": {
+    "c": 1,
+    "k": 0,
+    "why": "исходный код не проверяется",
+    "class": 3,
+    "w": 1.0
+   },
+   "e23": {
+    "c": 1,
+    "k": 0,
+    "why": "хранилище не проверяет результат сборки",
+    "class": 3,
+    "w": 1.0
+   },
+   "e34": {
+    "c": 1,
+    "k": 0,
+    "why": "получатель не проверяет результат из хранилища",
+    "class": 3,
+    "w": 1.0
+   },
+   "e45": {
+    "c": 1,
+    "k": 0,
+    "why": "подписи для загрузчика нет",
+    "class": 3,
+    "w": 1.0
+   }
+  },
+  "edges_t7": {
+   "e12": {
+    "c": 1,
+    "k": 0,
+    "why": "исходный код не проверяется",
+    "class": 3,
+    "w": 1.0
+   },
+   "e23": {
+    "c": 1,
+    "k": 0,
+    "why": "хранилище не проверяет результат сборки",
+    "class": 3,
+    "w": 1.0
+   },
+   "e34": {
+    "c": 1,
+    "k": 0,
+    "why": "получатель не проверяет результат из хранилища",
+    "class": 3,
+    "w": 1.0
+   },
+   "e45": {
+    "c": 1,
+    "k": 0,
+    "why": "подписи для загрузчика нет",
+    "class": 3,
+    "w": 1.0
+   }
+  },
+  "inputs": {
+   "third_party_refs": 4,
+   "third_party_unpinned": 4,
+   "third_party_unpinned_nonplatform": 0,
+   "containers": 1,
+   "containers_unpinned": 1,
+   "downloads": 0,
+   "downloads_unverified": 0,
+   "pipe_shell": 0,
+   "clones": 0,
+   "clones_unpinned": 0,
+   "pkg_unpinned": 0,
+   "jobs_with_unpinned_code": 1,
+   "scope_jobs": 2
+  },
+  "hygiene": {
+   "all_third_party_refs": 40,
+   "all_third_party_unpinned": 39,
+   "pwn_request_jobs": [],
+   "workflow_run_artifacts": [],
+   "cache_poisoning_path": false,
+   "lineage_cache_jobs": [
+    ".github/workflows/ble-test.yml:run-tests"
+   ],
+   "injection_points": 0,
+   "jobs_explicit_permissions": 10,
+   "jobs_total": 19,
+   "write_all": [],
+   "idtoken_unpinned": [],
+   "self_hosted_pr": [],
+   "self_hosted": 0
+  },
+  "detailed": {
+   "nodes": [
+    {
+     "id": "SRC",
+     "label": "исходный код (ревизия запуска)",
+     "stage": "ИК"
+    },
+    {
+     "id": ".github/workflows/ble-test.yml:collect-tests",
+     "label": "collect-tests",
+     "stage": "Р4/контроль",
+     "evidence": []
+    },
+    {
+     "id": ".github/workflows/ble-test.yml:run-tests",
+     "label": "run-tests",
+     "stage": "С",
+     "evidence": []
+    },
+    {
+     "id": "INU",
+     "label": "незакреплённые внешние входы",
+     "stage": "С"
+    }
+   ],
+   "edges": [
+    {
+     "u": "SRC",
+     "v": ".github/workflows/ble-test.yml:collect-tests",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    },
+    {
+     "u": "SRC",
+     "v": ".github/workflows/ble-test.yml:run-tests",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": "INU",
+     "v": ".github/workflows/ble-test.yml:run-tests",
+     "c": 1,
+     "k": 0,
+     "class": 3
+    },
+    {
+     "u": ".github/workflows/ble-test.yml:collect-tests",
+     "v": ".github/workflows/ble-test.yml:run-tests",
+     "c": 0,
+     "k": 0,
+     "class": 2
+    }
+   ]
+  },
+  "errors": [],
+  "profile": {
+   "all": {
+    "w": {
+     "e12": 1.0,
+     "e23": 1.0,
+     "e34": 1.0,
+     "e45": 1.0
+    },
+    "evidence": [],
+    "r_v4": 0.0,
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.12,
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "labels": {
+     "v1": 0.8,
+     "v2": 0,
+     "v3": 0,
+     "v4": 0,
+     "v5": 0.6
+    },
+    "R_plus_demo_w": 0.12
+   },
+   "t7": {
+    "w": {
+     "e12": 1.0,
+     "e23": 1.0,
+     "e34": 1.0,
+     "e45": 1.0
+    },
+    "evidence": [],
+    "r_v4": 0.0,
+    "R_plus": 0.0,
+    "R_plus_min": 0.0,
+    "R_plus_max": 0.12,
+    "gate": null,
+    "decision_stand": "запрос свидетельств",
+    "labels": {
+     "v1": 0.8,
+     "v2": 0,
+     "v3": 0,
+     "v4": 0,
+     "v5": 0.6
+    },
+    "R_plus_demo_w": 0.12
+   }
+  },
+  "seconds": 0.0485,
+  "workflow_files": 9,
+  "steps": 70,
+  "group": "iot",
+  "sha": "08a86e6690e06399334f8f52eca558ff12a09fbd",
+  "date": "2026-11-28T23:07:28+00:00"
+ }
+]

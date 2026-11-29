@@ -1,0 +1,37 @@
+{
+  "title": "ci-evidence-graph: построение графа доказательств целостности по описанию конвейера сборки GitHub Actions",
+  "upload_type": "software",
+  "version": "0.1.0",
+  "language": "rus",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Kuzmin, Alexander",
+      "orcid": "0000-0002-0393-412X"
+    }
+  ],
+  "description": "<p>Анализатор строит по описанию конвейера сборки GitHub Actions профиль политики графа доказательств целостности: линию происхождения выпуска, детальный граф задач, хранилищ и внешних входов, классы связей по видимым в описании проверкам и перечень свидетельств, которые конвейер способен порождать, с отметкой свидетельств, зависящих от незакреплённого стороннего кода. По профилю вычисляется верхняя оценка индекса SCII для любого выпуска конвейера и наименьшие дополнения конвейера, при которых допуск возможен.</p><p>Состав: анализатор и модульные тесты, снимок корпуса из 37 открытых проектов программного обеспечения киберфизических систем и контрольной выборки из 10 проектов (заданы хешами коммитов), результаты анализа, ручная проверка срабатываний правил, рисунки и сценарии, которые пересчитывают все числа статьи.</p>",
+  "keywords": [
+    "software supply chain",
+    "build pipeline",
+    "continuous integration",
+    "GitHub Actions",
+    "evidence graph",
+    "build provenance",
+    "SLSA",
+    "cyber-physical systems",
+    "static analysis"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/alexqzm/ci-evidence-graph",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.23833592",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ]
+}

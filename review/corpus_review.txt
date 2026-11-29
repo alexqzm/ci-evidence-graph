@@ -1,0 +1,331 @@
+
+##### PX4/PX4-Autopilot  линия=4 сборок=2
+  s43 build_all_targets.yml:group_targets
+      ← cmd python3 -m unittest -v test_generate_board_targets_json test_build_all_runner test_package_build_artifacts
+    KW build_all_targets.yml:group_targets | python3 -m unittest -v test_generate_board_targets_json test_build_all_runner test_package_build_artifacts
+
+##### betaflight/betaflight  линия=8 сборок=4
+  s43 build-release.yml:ci/test
+      ← cmd make EXTRA_FLAGS=-Werror test-all
+      ← cmd make -C src/test test-ch32
+    KW build-release.yml:ci/test | make EXTRA_FLAGS=-Werror test-all
+    KW build-release.yml:ci/test | make -C src/test test-ch32
+
+##### iNavFlight/inav  линия=21 сборок=13
+    KW pr-test-builds.yml:publish | --repo iNavFlight/pr-test-builds --cleanup-tag --yes 2>/dev/null || true
+    KW pr-test-builds.yml:publish | "Test build for [PR #${PR_NUMBER}](${PR_URL}) — commit \`${SHORT_SHA}\`" \
+
+##### EdgeTX/edgetx  линия=3 сборок=1
+
+##### ExpressLRS/ExpressLRS  линия=5 сборок=2
+  s43 build.yml:test
+      ← cmd PLATFORMIO_BUILD_FLAGS="-DRegulatory_Domain_ISM_2400" pio test -e native
+    KW build.yml:test | PLATFORMIO_BUILD_FLAGS="-DRegulatory_Domain_ISM_2400" pio test -e native
+
+##### mavlink/qgroundcontrol  линия=22 сборок=9
+  s13 [вне линии] codeql.yml:analyze
+      ← uses github/codeql-action/analyze@v4
+  s22 android.yml:build
+      ← uses actions/attest@v4
+      ← uses actions/attest@v4
+      ← uses actions/attest@v4
+  s22 linux.yml:build
+      ← uses actions/attest@v4
+      ← uses actions/attest@v4
+      ← uses actions/attest@v4
+  s22 macos.yml:build
+      ← uses actions/attest@v4
+      ← uses actions/attest@v4
+      ← uses actions/attest@v4
+  s22 windows.yml:build
+      ← uses actions/attest@v4
+      ← uses actions/attest@v4
+      ← uses actions/attest@v4
+  s32 android.yml:build
+  s41 android.yml:build
+      ← uses anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610
+      ← uses actions/attest@v4
+      ← uses actions/attest@v4
+  s41 linux.yml:build
+      ← uses anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610
+      ← uses actions/attest@v4
+      ← uses actions/attest@v4
+  s41 macos.yml:build
+      ← uses anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610
+      ← uses actions/attest@v4
+      ← uses actions/attest@v4
+  s41 windows.yml:build
+      ← uses anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610
+      ← uses actions/attest@v4
+      ← uses actions/attest@v4
+  s42 macos.yml:build
+      ← uses apple-actions/import-codesign-certs@288b8ec97b82c66b6f2a6baaf7acc8dfbcbe331c
+      ← secret MACOS_CERT_P12_BASE64
+      ← secret MACOS_CERT_P12_PASSWORD
+  s43 android.yml:build
+      ← cmd ./gradlew testDebugUnitTest --no-daemon
+    KW android.yml:build | ./gradlew testDebugUnitTest --no-daemon
+    KW android.yml:build | ./.github/actions/android-emulator-test
+    KW android.yml:build | ./.github/actions/attest-and-upload
+    KW android.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/publish/attest_helper.py" prepare \
+    KW android.yml:build | anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610
+    KW android.yml:build | actions/attest@v4
+    KW android.yml:build | actions/attest@v4
+    KW android.yml:build | actions/attest@v4
+    KW android.yml:build | ./.github/actions/attest-and-upload
+    KW android.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/publish/attest_helper.py" prepare \
+    KW android.yml:build | anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610
+    KW android.yml:build | actions/attest@v4
+    KW android.yml:build | actions/attest@v4
+    KW android.yml:build | actions/attest@v4
+    KW linux.yml:build | ./.github/actions/verify-executable
+    KW linux.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/verify_executable.py"
+    KW linux.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/artifact_link.py" --label "Boot test diagnostics"
+    KW linux.yml:build | ./.github/actions/verify-executable
+    KW linux.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/verify_executable.py"
+    KW linux.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/artifact_link.py" --label "Boot test diagnostics"
+    KW linux.yml:build | ./.github/actions/attest-and-upload
+    KW linux.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/publish/attest_helper.py" prepare \
+    KW linux.yml:build | anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610
+    KW linux.yml:build | actions/attest@v4
+    KW linux.yml:build | actions/attest@v4
+    KW linux.yml:build | actions/attest@v4
+    KW linux.yml:custom-plugin | ./.github/actions/run-unit-tests
+    KW linux.yml:custom-plugin | python3 "${GITHUB_WORKSPACE}/tools/ci/compile/cmake_helper.py" ctest
+    KW linux.yml:custom-plugin | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/artifact_link.py" --label "Test results"
+    KW linux.yml:custom-plugin | ./.github/actions/verify-executable
+    KW linux.yml:custom-plugin | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/verify_executable.py"
+    KW linux.yml:custom-plugin | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/artifact_link.py" --label "Boot test diagnostics"
+    KW linux.yml:custom-plugin | ./.github/actions/verify-executable
+    KW linux.yml:custom-plugin | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/verify_executable.py"
+    KW linux.yml:custom-plugin | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/artifact_link.py" --label "Boot test diagnostics"
+    KW linux.yml:debug-validation | ./.github/actions/test-phase
+    KW linux.yml:debug-validation | ./.github/actions/run-unit-tests
+    KW linux.yml:debug-validation | python3 "${GITHUB_WORKSPACE}/tools/ci/compile/cmake_helper.py" ctest
+    KW linux.yml:debug-validation | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/artifact_link.py" --label "Test results"
+    KW linux.yml:debug-validation | ./.github/actions/run-unit-tests
+    KW linux.yml:debug-validation | python3 "${GITHUB_WORKSPACE}/tools/ci/compile/cmake_helper.py" ctest
+    KW linux.yml:debug-validation | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/artifact_link.py" --label "Test results"
+    KW linux.yml:debug-validation | python3 "${GITHUB_WORKSPACE}/tools/ci/reporting/verify_coverage_thresholds.py" --build-dir .
+    KW linux.yml:debug-validation | ./.github/actions/run-unit-tests
+    KW linux.yml:debug-validation | python3 "${GITHUB_WORKSPACE}/tools/ci/compile/cmake_helper.py" ctest
+    KW linux.yml:debug-validation | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/artifact_link.py" --label "Test results"
+    KW macos.yml:build | ./.github/actions/run-unit-tests
+    KW macos.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/compile/cmake_helper.py" ctest
+    KW macos.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/artifact_link.py" --label "Test results"
+    KW macos.yml:build | ./.github/actions/test-phase
+    KW macos.yml:build | ./.github/actions/run-unit-tests
+    KW macos.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/compile/cmake_helper.py" ctest
+    KW macos.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/artifact_link.py" --label "Test results"
+    KW macos.yml:build | ./.github/actions/run-unit-tests
+    KW macos.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/compile/cmake_helper.py" ctest
+    KW macos.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/artifact_link.py" --label "Test results"
+    KW macos.yml:build | ./.github/actions/verify-executable
+    KW macos.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/verify_executable.py"
+    KW macos.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/artifact_link.py" --label "Boot test diagnostics"
+    KW macos.yml:build | apple-actions/import-codesign-certs@288b8ec97b82c66b6f2a6baaf7acc8dfbcbe331c
+    KW macos.yml:build | ./.github/actions/verify-executable
+    KW macos.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/verify_executable.py"
+    KW macos.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/artifact_link.py" --label "Boot test diagnostics"
+    KW macos.yml:build | ./.github/actions/attest-and-upload
+    KW macos.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/publish/attest_helper.py" prepare \
+    KW macos.yml:build | anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610
+    KW macos.yml:build | actions/attest@v4
+    KW macos.yml:build | actions/attest@v4
+    KW macos.yml:build | actions/attest@v4
+    KW publish.yml:s3-latest | python3 tools/ci/publish/publish_decide.py confirm --target latest
+    KW publish.yml:s3-latest | python3 tools/ci/publish/aws_upload.py invalidate --latest --distribution-id "${DISTRIBUTION_ID}"
+    KW windows.yml:build | ./.github/actions/run-unit-tests
+    KW windows.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/compile/cmake_helper.py" ctest
+    KW windows.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/artifact_link.py" --label "Test results"
+    KW windows.yml:build | ./.github/actions/verify-executable
+    KW windows.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/verify_executable.py"
+    KW windows.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/artifact_link.py" --label "Boot test diagnostics"
+    KW windows.yml:build | ./deploy/windows/verify-installer.ps1 -Phase Install
+    KW windows.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/pe_dependency_audit.py" --install-dir "${QGC_INSTALL_TEST_DIR}"
+    KW windows.yml:build | ./.github/actions/verify-executable
+    KW windows.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/verify_executable.py"
+    KW windows.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/artifact_link.py" --label "Boot test diagnostics"
+    KW windows.yml:build | ./deploy/windows/verify-installer.ps1 -Phase Uninstall
+    KW windows.yml:build | ./.github/actions/attest-and-upload
+    KW windows.yml:build | python3 "${GITHUB_WORKSPACE}/tools/ci/publish/attest_helper.py" prepare \
+    KW windows.yml:build | anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610
+    KW windows.yml:build | actions/attest@v4
+    KW windows.yml:build | actions/attest@v4
+    KW windows.yml:build | actions/attest@v4
+    KW windows.yml:gstreamer-tests | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/verify_executable.py" --build-dir "${RUNNER_TEMP}/build" --export-gstrea
+    KW windows.yml:gstreamer-tests | ./.github/actions/run-unit-tests
+    KW windows.yml:gstreamer-tests | python3 "${GITHUB_WORKSPACE}/tools/ci/compile/cmake_helper.py" ctest
+    KW windows.yml:gstreamer-tests | python3 "${GITHUB_WORKSPACE}/tools/ci/packaging/artifact_link.py" --label "Test results"
+
+##### ArduPilot/MissionPlanner  линия=5 сборок=4
+  s42 android.yml:buildAPK
+      ← uses r0adkll/sign-android-release@v1
+      ← secret SIGNING_KEY
+      Т7: .github/workflows/android.yml:buildAPK: действие r0adkll/sign-android-release@v1; действие marvinpinto/action-automatic-releases@v1.2.1
+  s43 linux.yml:build
+      ← cmd ./Linux/test-package.sh 2>&1 | tee linux-runtime-test.log
+  s43 main.yml:build
+      ← cmd dotnet test MissionPlannerTests/MissionPlannerTests.csproj --configuration Release --filter "FullyQualifiedNam
+      ← cmd dotnet test MissionPlannerTests/MissionPlannerTests.csproj --configuration Release --filter "FullyQualifiedNam
+    KW android.yml:buildAPK | cd latest
+    KW android.yml:buildAPK | $msbuildPath = Split-Path (& "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires 
+    KW android.yml:buildAPK | r0adkll/sign-android-release@v1
+    KW linux.yml:build | ./Linux/test-package.sh 2>&1 | tee linux-runtime-test.log
+    KW linux.yml:publish | if gh release view linux-latest >/dev/null 2>&1; then
+    KW main.yml:build | $msbuildPath = Split-Path (& "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires 
+    KW main.yml:build | dotnet test MissionPlannerTests/MissionPlannerTests.csproj --configuration Release --filter "FullyQualifiedName~Sysid32T
+    KW main.yml:build | $env:MP_GL_SCREENSHOT = "$PWD\test-results\opengl-hud-windows.png"
+    KW main.yml:build | gci plugins | ForEach-Object {                 if (Test-Path $_.Name -PathType Leaf)                {                   
+
+##### ArduPilot/MAVProxy  линия=2 сборок=2
+    KW windows_build.yml:build | $wc.DownloadFile('https://autotest.ardupilot.org/Parameters/Rover/apm.pdef.xml', 'Parameters\Rover.xml')
+
+##### zephyrproject-rtos/zephyr  линия=1 сборок=0
+  s13 [вне линии] codeql.yml:analyze
+      ← uses github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066
+  s32 release.yml:release
+  s41 release.yml:release
+  s43 [вне линии] devicetree_checks.yml:devicetree-checks
+      ← cmd tox
+    KW release.yml:release | "zephyr-${{ steps.get_version.outputs.VERSION }}.spdx" \
+
+##### adafruit/circuitpython  линия=6 сборок=5
+  s43 build.yml:tests/run
+      ← cmd ./run-tests.py -j$(nproc) ${{ env[format('TEST_{0}', matrix.test)] }}
+      ← cmd ./run-tests.py -j$(nproc) --print-failures
+    KW build.yml:tests/run | ./run-tests.py -j$(nproc) ${{ env[format('TEST_{0}', matrix.test)] }}
+    KW build.yml:tests/run | ./run-tests.py -j$(nproc) --print-failures
+    KW build.yml:tests/run | ./run-natmodtests.py extmod/{heapq*,random*,re*}.py
+
+##### openthread/openthread  линия=1 сборок=0
+  s13 [вне линии] codeql.yml:analyze
+      ← uses github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066
+  s32 monthly-release.yml:create-release
+  s43 [вне линии] build.yml:cmake-presets
+      ← cmd ctest --preset simulation
+
+##### arendst/Tasmota  линия=6 сборок=5
+
+##### esphome/esphome  линия=1 сборок=1
+  s13 [вне линии] ci.yml:clang-tidy-single
+      ← cmd script/clang-tidy --all-headers --fix $changed --environment "$env" ${{ matrix.options }} ${{ matrix.ignore_er
+      ← cmd script/clang-tidy --all-headers --fix $changed ${{ matrix.options }} ${{ matrix.ignore_errors && '|| true' || 
+  s32 release.yml:deploy-pypi
+  s43 [вне линии] ci-github-scripts.yml:test-auto-label-pr
+      ← cmd npm test
+
+##### openwrt/openwrt  линия=1 сборок=0
+  s32 github-release.yml:release
+
+##### home-assistant/operating-system  линия=4 сборок=3
+  s42 build.yaml:sign
+      ← run …cosign sign-blob --yes SHA256SUMS --bundle SHA256SUMS.si
+      Т7: .github/workflows/build.yaml:sign: действие sigstore/cosign-installer@v4.1.3; действие shogo82148/actions-upload-release-asset@v1.10.7; пакеты без хешей
+  s51 build.yaml:build
+      ← secret RAUC_CERTIFICATE
+      ← secret RAUC_PRIVATE_KEY
+  s51 build.yaml:prepare
+      ← secret RAUC_CERTIFICATE
+      ← secret RAUC_PRIVATE_KEY
+      ← secret RAUC_CERTIFICATE
+      Т7: .github/workflows/build.yaml:build: действие shogo82148/actions-upload-release-asset@v1.10.7; загрузка https://api.github.com/repos/home-assistant/landingpage/r
+      Т7: .github/workflows/build.yaml:prepare: действие docker/setup-buildx-action@v4.4.1; действие docker/login-action@v4.8.0; действие docker/build-push-action@v7.4.0
+    KW build.yaml:build | sudo rm -rf /opt/hostedtoolcache/CodeQL
+    KW build.yaml:build | sha256sum haos_* > SHA256SUMS.${{ matrix.board.id }}
+    KW build.yaml:build | landingpage_version=$(curl -fsSL https://api.github.com/repos/home-assistant/landingpage/releases/latest | jq -r '.tag_n
+    KW build.yaml:prepare | buildroot-external/scripts/generate-signing-key.sh cert.pem key.pem
+    KW build.yaml:prepare | scripts/check-signing-validity.sh signing-cert.pem buildroot-external/ota/rel-ca.pem 760
+    KW build.yaml:sign | cat SHA256SUMS.* | sort -k 2 > SHA256SUMS
+    KW build.yaml:sign | sigstore/cosign-installer@v4.1.3
+    KW build.yaml:sign | cosign sign-blob --yes SHA256SUMS --bundle SHA256SUMS.sigstore.json
+    KW build.yaml:sign | --include "SHA256SUMS" \
+
+##### meshtastic/firmware  линия=25 сборок=10
+  s32 main_matrix.yml:MacOS/build-MacOS
+  s42 main_matrix.yml:build-debian-src/build-debian-src
+      ← secret PPA_GPG_PRIVATE_KEY
+  s42 main_matrix.yml:release-artifacts
+      ← uses signpath/github-action-submit-signing-request@c92b958760219087e01f8d67a1669ed57afe2627
+      ← secret SIGNPATH_API_TOKEN
+      Т7: .github/workflows/main_matrix.yml:build-debian-src/build-debian-src: действие crazy-max/ghaction-import-gpg@v7; загрузка https://download.opensuse.org/repositor
+      Т7: .github/workflows/main_matrix.yml:release-artifacts: действие softprops/action-gh-release@v3
+  s43 main_matrix.yml:test-native/attribution-canary
+      ← cmd ./bin/test-attribution-canary.sh -e coverage
+  s43 main_matrix.yml:test-native/discover
+      ← cmd matrix=$(./bin/test-shards.py --max-suites "$MAX_SUITES" --seed "$seed" --summary)
+  s43 main_matrix.yml:test-native/generate-reports
+      ← uses dorny/test-reporter@v3
+  s43 main_matrix.yml:test-native/platformio-tests
+      ← cmd platformio test -e "$PIO_ENV" -v "${filters[@]}"    --junit-output-path "testreport-$SHARD.xml" > shard.log 2>
+  s43 main_matrix.yml:test-native/simulator-tests
+      ← cmd ./bin/test-config-check.sh .pio/build/coverage/meshtasticd
+      ← cmd ./bin/test-state-check.sh
+    KW main_matrix.yml:Windows/build-Windows | test -f "$bin"
+    KW main_matrix.yml:build-debian-src/build-debian-src | | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/network_Meshtastic_build-tools.gpg >/dev/null
+    KW main_matrix.yml:build-debian-src/build-debian-src | crazy-max/ghaction-import-gpg@v7
+    KW main_matrix.yml:build-wasm/build-wasm | sudo apt-get install -y cppcheck libbluetooth-dev libsdbus-c++-dev libgpiod-dev libyaml-cpp-dev libjsoncpp-dev lsb-relea
+    KW main_matrix.yml:release-artifacts | signpath/github-action-submit-signing-request@c92b958760219087e01f8d67a1669ed57afe2627
+    KW main_matrix.yml:release-artifacts | if [ "${SIGNPATH_ENABLED}" = "true" ]; then
+    KW main_matrix.yml:test-native/attribution-canary | ./.github/actions/setup-native-test
+    KW main_matrix.yml:test-native/attribution-canary | ./bin/test-attribution-canary.sh -e coverage
+    KW main_matrix.yml:test-native/discover | matrix=$(./bin/test-shards.py --max-suites "$MAX_SUITES" --seed "$seed" --summary)
+    KW main_matrix.yml:test-native/generate-reports | out = ET.Element('testsuites')
+    KW main_matrix.yml:test-native/generate-reports | ./bin/check-test-attribution.py --label "all shards" --expect "$SUITES" testreport.xml
+    KW main_matrix.yml:test-native/generate-reports | sed -i -E 's#<testsuite [^>]*tests="0"[^>]*/>##g' testreport.xml
+    KW main_matrix.yml:test-native/generate-reports | dorny/test-reporter@v3
+    KW main_matrix.yml:test-native/generate-reports | for suite in ET.parse('testreport.xml').getroot().iter('testsuite'):
+    KW main_matrix.yml:test-native/platformio-tests | ./.github/actions/setup-native-test
+    KW main_matrix.yml:test-native/platformio-tests | platformio test -e "$PIO_ENV" -v "${filters[@]}" \
+    KW main_matrix.yml:test-native/platformio-tests | ./bin/check-test-attribution.py --label "shard $SHARD" --expect "$SUITES" "testreport-$SHARD.xml"
+    KW main_matrix.yml:test-native/platformio-tests | --test-name "$SHARD" --output-file "coverage_tests_$SHARD.info"
+    KW main_matrix.yml:test-native/simulator-tests | sudo apt-get install -y cppcheck libbluetooth-dev libsdbus-c++-dev libgpiod-dev libyaml-cpp-dev libjsoncpp-dev lsb-relea
+    KW main_matrix.yml:test-native/simulator-tests | ./bin/test-config-check.sh .pio/build/coverage/meshtasticd
+    KW main_matrix.yml:test-native/simulator-tests | ./bin/test-state-check.sh
+    KW main_matrix.yml:test-native/simulator-tests | python3 -c 'from meshtastic.test import testSimulator; testSimulator()'
+    KW main_matrix.yml:test-native/simulator-tests | lcov ${{ env.LCOV_CAPTURE_FLAGS }} --directory .pio/build/coverage/src --test-name integration --output-file coverage_in
+
+##### flipperdevices/flipperzero-firmware  линия=1 сборок=1
+  s13 [вне линии] pvs_studio.yml:analyse_c_cpp
+      ← cmd pvs-studio-analyzer credentials ${{ secrets.PVS_STUDIO_CREDENTIALS }}
+    KW build.yml:main | N_API_HEADER_SIGNATURES=`ls -1 targets/f*/api_symbols.csv | xargs -I {} sh -c "head -n2 {} | md5sum" | sort -u | wc -l`
+    KW build.yml:main | -C build/latest resources
+
+##### OpenIPC/firmware  линия=11 сборок=5
+    KW build-one.yml:buildroot | sh .ci/.github/scripts/build_request.sh verify /tmp/request.symbols output/.config > /tmp/request.kept
+    KW build.yml:publish | ensure_release latest
+    KW build.yml:select | python3 .github/scripts/ci-matrix.py --self-test
+    KW image.yml:toolchain | --jq "[.[] | select(.tagName | test(\"$re\"))] | sort_by(.createdAt) | last | .tagName // empty")
+    KW toolchain-asan.yml:toolchain-asan | test "${NAME}" = "toolchain.${{inputs.family}}" || {
+    KW toolchain-asan.yml:toolchain-asan | bash general/scripts/verify-asan-toolchain.sh "${GCC}" output
+    KW uboot.yml:toolchain | gh release view latest >/dev/null 2>&1 || \
+
+##### project-chip/connectedhomeip  линия=2 сборок=2
+  s13 [вне линии] build.yaml:build_linux_gcc_debug
+      ← uses github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea
+  s43 [вне линии] build.yaml:build_linux_python_lib
+      ← cmd python3 -m unittest -v
+    KW release_artifacts.yaml:efr32 | FILES_HASH="${{ hashFiles('scripts/setup/*', 'scripts/tests/requirements.txt', 'scripts/py_matter_idl/*', 'third_party/p
+    KW release_artifacts.yaml:efr32 | EXTRA_TEXT=" *Failed Tests:* ${CONTENT}"
+    KW release_artifacts.yaml:esp32 | FILES_HASH="${{ hashFiles('scripts/setup/*', 'scripts/tests/requirements.txt', 'scripts/py_matter_idl/*', 'third_party/p
+    KW release_artifacts.yaml:esp32 | EXTRA_TEXT=" *Failed Tests:* ${CONTENT}"
+
+##### LinuxCNC/linuxcnc  линия=6 сборок=5
+  s13 [вне линии] ci.yml:cppcheck
+      ← cmd scripts/cppcheck.sh
+  s32 ci.yml:htmldocs
+    KW ci.yml:htmldocs | .github/scripts/verify-clean-repo.sh ':(exclude)docs/po/*.po' ':(exclude)docs/po/documentation.pot'
+    KW ci.yml:package-arch | .github/scripts/verify-clean-repo.sh ':(exclude)VERSION' ':(exclude)debian/changelog'
+    KW ci.yml:package-arch | adduser --disabled-password --gecos "" testrunner
+    KW ci.yml:package-arch | .github/scripts/verify-clean-repo.sh ':(exclude)VERSION' ':(exclude)debian/changelog'
+    KW ci.yml:package-arch | (cd "$OUTDIR" && sha256sum * > SHA256SUMS.txt)
+    KW ci.yml:package-indep | .github/scripts/verify-clean-repo.sh ':(exclude)VERSION' ':(exclude)debian/changelog' ':(exclude)docs/po/*.po' ':(exclud
+    KW ci.yml:package-indep | (cd "$OUTDIR" && sha256sum * > SHA256SUMS.txt)
+    KW ci.yml:rip-and-test | .github/scripts/verify-clean-repo.sh
+    KW ci.yml:rip-and-test | scripts/rip-environment runtests -j $RUNTEST_JOBS -p -d
+    KW ci.yml:rip-and-test | .github/scripts/verify-clean-repo.sh
+    KW ci.yml:rip-and-test-clang | .github/scripts/verify-clean-repo.sh
+    KW ci.yml:rip-and-test-clang | scripts/rip-environment runtests -j $RUNTEST_JOBS -p -d
+    KW ci.yml:rip-and-test-clang | .github/scripts/verify-clean-repo.sh
+
+срабатываний: 46

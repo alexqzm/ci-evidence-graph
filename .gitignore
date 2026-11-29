@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+# восстановленные описания конвейеров и клоны репозиториев (снимок задан хешами коммитов)
+corpus/data/repos/
+corpus/holdout_data/repos/
+validation/scii-gate/
+validation/rbpo-pipeline/

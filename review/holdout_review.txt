@@ -1,0 +1,89 @@
+
+##### wled/WLED  линия=10 сборок=2
+  s43 nightly.yml:wled_build/testCdata
+      ← cmd npm test
+  s43 release.yml:wled_build/testCdata
+      ← cmd npm test
+    KW nightly.yml:wled_build/testCdata | npm test
+    KW release.yml:wled_build/testCdata | npm test
+
+##### rusefi/rusefi  линия=6 сборок=4
+  s43 [вне линии] build-rusEFI-console.yaml:build
+      ← cmd ./gradlew test
+      ← uses mikepenz/action-junit-report@v6
+    KW build-android.yaml:build | sudo bash misc/actions/add-ubuntu-latest-apt-mirrors.sh
+    KW build-android.yaml:build | bash ./gradlew bundleDebug test
+    KW build-tsplugin-body.yaml:build | sudo bash misc/actions/add-ubuntu-latest-apt-mirrors.sh
+
+##### openmv/openmv  линия=4 сборок=1
+    KW firmware.yml:build-firmware | source tools/ci.sh && ci_run_qemu_tests ${{ matrix.target }}
+    KW firmware.yml:build-firmware | source tools/ci.sh && ci_run_fvp_tests ${{ matrix.target }}
+
+##### bitcraze/crazyflie-firmware  линия=3 сборок=0
+  s32 release.yml:read_targets_from_file
+    KW release.yml:upload | docker run --rm -v ${PWD}:/module bitcraze/builder bash -c "make ${{ matrix.platform }}_defconfig && ./tools/build/build
+
+##### mavlink/MAVSDK  линия=19 сборок=13
+  s43 linux.yml:alpine-linux
+      ← cmd ./build/release/src/unit_tests/unit_tests_runner
+  s43 linux.yml:deb-package
+      ← cmd ./build/release/src/unit_tests/unit_tests_runner
+  s43 linux.yml:ubuntu-superbuild
+      ← cmd ./build/release/src/unit_tests/unit_tests_runner
+  s43 macos.yml:macOS
+      ← cmd ./build/macos/src/unit_tests/unit_tests_runner
+    KW linux.yml:alpine-linux | ./build/release/src/unit_tests/unit_tests_runner
+    KW linux.yml:alpine-linux | ./build/release/src/system_tests/system_tests_runner
+    KW linux.yml:alpine-linux | ./build/release/src/mavsdk_server/test/unit_tests_mavsdk_server
+    KW linux.yml:deb-package | ./build/release/src/unit_tests/unit_tests_runner
+    KW linux.yml:deb-package | ./build/release/src/system_tests/system_tests_runner
+    KW linux.yml:dockcross-android | test -s ./dockcross-${{ matrix.name }}
+    KW linux.yml:dockcross-linux | test -s ./dockcross-linux-${{ matrix.docker_name }}-custom
+    KW linux.yml:dockcross-linux-musl | test -s ./dockcross-${{ matrix.arch_name }}
+    KW linux.yml:dockcross-manylinux | docker run --rm dockcross/${{ matrix.arch_name }}:latest > ./dockcross-${{ matrix.arch_name }} && break
+    KW linux.yml:dockcross-manylinux | ./dockcross-${{ matrix.arch_name }} /bin/bash -c "sudo yum install -y perl-core && cmake $superbuild $cmake_prefix_path 
+    KW linux.yml:ubuntu-superbuild | ./build/release/src/unit_tests/unit_tests_runner
+    KW linux.yml:ubuntu-superbuild | ./build/release/src/system_tests/system_tests_runner
+    KW linux.yml:ubuntu-superbuild | ./build/release/src/mavsdk_server/test/unit_tests_mavsdk_server
+    KW linux.yml:ubuntu-superbuild | LD_LIBRARY_PATH=$GITHUB_WORKSPACE/cpp/install/lib $GITHUB_WORKSPACE/venv/bin/pytest -v
+    KW macos.yml:iOS-XCFramework | python3 src/mavsdk_server/tools/test_package_mavsdk_server_framework.py -v
+    KW macos.yml:macOS | ./build/macos/src/unit_tests/unit_tests_runner
+    KW macos.yml:macOS | ./build/macos/src/system_tests/system_tests_runner
+    KW macos.yml:macOS | ./build/macos/src/mavsdk_server/test/unit_tests_mavsdk_server
+    KW windows.yml:Windows-mavsdk-library-builds | .\build\src\unit_tests\${{ matrix.config }}\unit_tests_runner.exe
+    KW windows.yml:Windows-mavsdk-library-builds | .\build\src\system_tests\${{ matrix.config }}\system_tests_runner.exe
+    KW windows.yml:Windows-mavsdk_server | if (-not (Test-Path $pluginTargets)) { New-Item $pluginTargets -Force | Out-Null }
+
+##### Hypfer/Valetudo  линия=1 сборок=1
+  s13 [вне линии] codeql-analysis.yml:analyze
+      ← uses github/codeql-action/analyze@v3
+  s43 [вне линии] nodejs.yml:build
+      ← cmd npm test --workspace=backend
+
+##### OpenHD/OpenHD  линия=8 сборок=5
+  s13 [вне линии] sonar.yml:sonarcloud
+      ← uses SonarSource/sonarqube-scan-action@v6
+  s31 publish_luckfox_inputs.yml:publish
+  s31 publish_x21_inputs.yml:publish
+  s32 build_components.yml:component
+  s43 [вне линии] gui.yml:windows
+      ← cmd ctest --test-dir out/gui-windows -R '^(ground_(udp|pipeline|help)|wifi_test_(contract|gui))$' --output-on-fail
+    KW build_components.yml:component | test -n "${OPENHD_SUBMODULE_TOKEN}" || {
+    KW build_components.yml:component | test -f "${devourer_dir}/CMakeLists.txt"
+    KW build_components.yml:component | sha256sum -c "${sdk}.tar.gz.sha256"
+    KW build_components.yml:component | "${INPUT_BASE_URL}/openhd-x21b-latest.tar.gz.manifest.json" -o /tmp/openhd.json || \
+    KW build_video_crypto_plugin.yml:build-and-publish | test "${#checksum}" -eq 64
+    KW final_ci.yml:architecture-packages | test -f "${devourer_dir}/CMakeLists.txt"
+    KW final_ci.yml:architecture-packages | /usr/bin/python3 -m unittest discover -s OpenHD/tests -p test_wb_ota.py -v
+    KW final_ci.yml:architecture-packages | test "${#checksum}" -eq 64
+    KW final_ci.yml:architecture-packages | bash scripts/tests/test_cross_startup.sh \
+    KW final_ci.yml:architecture-packages | printf '%s  %s\n' 345148b74b8a5e5dd329d58163113756581102685fe9d3d657621960d04172f4 "${mpp_archive}" | sha256sum -c -
+    KW final_ci.yml:architecture-packages | test -n "${package}"
+    KW final_ci.yml:x20 | test -n "${package}"
+    KW prepare_cross_sysroots.yml:sysroot | sha256sum "openhd-sysroot-bullseye-${{ matrix.architecture }}.tar.zst" \
+    KW publish_luckfox_inputs.yml:publish | test -n "${CLOUDSMITH_API_KEY}" || {
+    KW publish_luckfox_inputs.yml:publish | sha256sum -c openhd-luckfox-pico-sdk.tar.gz.sha256
+    KW publish_x21_inputs.yml:publish | test -n "${OPENHD_SUBMODULE_TOKEN}" || {
+    KW publish_x21_inputs.yml:publish | sha256sum -c openhd-x21b-sdk.tar.gz.sha256
+
+срабатываний: 15

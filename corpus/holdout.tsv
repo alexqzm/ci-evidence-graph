@@ -1,0 +1,11 @@
+# Контрольная выборка: проекты, не использовавшиеся при настройке правил
+wled/WLED	iot
+rusefi/rusefi	auto
+openmv/openmv	iot
+bitcraze/crazyflie-firmware	autopilot
+mavlink/MAVSDK	gcs
+openshwprojects/OpenBK7231T_App	iot
+blackmagic-debug/blackmagic	fab
+Hypfer/Valetudo	iot
+OpenHD/OpenHD	autopilot
+zmkfirmware/zmk	iot

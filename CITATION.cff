@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Если вы используете этот код или данные корпуса, сошлитесь на него так."
+title: "ci-evidence-graph: построение графа доказательств целостности по описанию конвейера сборки GitHub Actions"
+type: software
+version: 0.1.0
+date-released: 2026-11-29
+license: Apache-2.0
+repository-code: "https://github.com/alexqzm/ci-evidence-graph"
+authors:
+  - family-names: Kuzmin
+    given-names: Alexander
+    orcid: "https://orcid.org/0000-0002-0393-412X"
+keywords:
+  - software supply chain
+  - build pipeline
+  - GitHub Actions
+  - evidence graph
+  - build provenance
+  - cyber-physical systems
+  - static analysis

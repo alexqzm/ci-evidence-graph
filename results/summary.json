@@ -1,0 +1,1362 @@
+{
+ "projects_total": 37,
+ "excluded": [
+  "thiagoralves/OpenPLC_v3"
+ ],
+ "analyzed": 36,
+ "groups": {
+  "autopilot": 7,
+  "gcs": 3,
+  "rtos": 12,
+  "iot": 8,
+  "fab": 4,
+  "auto": 2
+ },
+ "workflow_files": 581,
+ "jobs": 1202,
+ "steps": 10576,
+ "seconds_total": 7.74,
+ "seconds_max": [
+  2.0304,
+  "project-chip/connectedhomeip"
+ ],
+ "seconds_median": 0.058,
+ "categories": {
+  "artifacts": 9,
+  "publish": 20,
+  "checks": 7
+ },
+ "publish_binary": [
+  "PX4/PX4-Autopilot",
+  "betaflight/betaflight",
+  "iNavFlight/inav",
+  "EdgeTX/edgetx",
+  "ExpressLRS/ExpressLRS",
+  "mavlink/qgroundcontrol",
+  "ArduPilot/MissionPlanner",
+  "ArduPilot/MAVProxy",
+  "adafruit/circuitpython",
+  "arendst/Tasmota",
+  "esphome/esphome",
+  "home-assistant/operating-system",
+  "meshtastic/firmware",
+  "flipperdevices/flipperzero-firmware",
+  "OpenIPC/firmware",
+  "project-chip/connectedhomeip",
+  "LinuxCNC/linuxcnc"
+ ],
+ "publish_source_only": [
+  "zephyrproject-rtos/zephyr",
+  "openthread/openthread",
+  "openwrt/openwrt"
+ ],
+ "snapshot_dates": [
+  "2026-09-04T17:35:16-05:00",
+  "2026-11-29T20:00:27+11:00"
+ ],
+ "evidence_counts": {
+  "s13": {
+   "produced": 7,
+   "dependent": 0,
+   "projects": [
+    "mavlink/qgroundcontrol",
+    "zephyrproject-rtos/zephyr",
+    "openthread/openthread",
+    "esphome/esphome",
+    "flipperdevices/flipperzero-firmware",
+    "project-chip/connectedhomeip",
+    "LinuxCNC/linuxcnc"
+   ]
+  },
+  "s21": {
+   "produced": 0,
+   "dependent": 0,
+   "projects": []
+  },
+  "s22": {
+   "produced": 1,
+   "dependent": 0,
+   "projects": [
+    "mavlink/qgroundcontrol"
+   ]
+  },
+  "s23": {
+   "produced": 0,
+   "dependent": 0,
+   "projects": []
+  },
+  "s24": {
+   "produced": 0,
+   "dependent": 0,
+   "projects": []
+  },
+  "s31": {
+   "produced": 0,
+   "dependent": 0,
+   "projects": []
+  },
+  "s32": {
+   "produced": 7,
+   "dependent": 0,
+   "projects": [
+    "mavlink/qgroundcontrol",
+    "zephyrproject-rtos/zephyr",
+    "openthread/openthread",
+    "esphome/esphome",
+    "openwrt/openwrt",
+    "meshtastic/firmware",
+    "LinuxCNC/linuxcnc"
+   ]
+  },
+  "s41": {
+   "produced": 2,
+   "dependent": 0,
+   "projects": [
+    "mavlink/qgroundcontrol",
+    "zephyrproject-rtos/zephyr"
+   ]
+  },
+  "s42": {
+   "produced": 4,
+   "dependent": 3,
+   "projects": [
+    "mavlink/qgroundcontrol",
+    "ArduPilot/MissionPlanner",
+    "home-assistant/operating-system",
+    "meshtastic/firmware"
+   ]
+  },
+  "s43": {
+   "produced": 11,
+   "dependent": 0,
+   "projects": [
+    "PX4/PX4-Autopilot",
+    "betaflight/betaflight",
+    "ExpressLRS/ExpressLRS",
+    "mavlink/qgroundcontrol",
+    "ArduPilot/MissionPlanner",
+    "zephyrproject-rtos/zephyr",
+    "adafruit/circuitpython",
+    "openthread/openthread",
+    "esphome/esphome",
+    "meshtastic/firmware",
+    "project-chip/connectedhomeip"
+   ]
+  },
+  "s51": {
+   "produced": 1,
+   "dependent": 1,
+   "projects": [
+    "home-assistant/operating-system"
+   ]
+  }
+ },
+ "build_stage_none": [
+  "PX4/PX4-Autopilot",
+  "betaflight/betaflight",
+  "iNavFlight/inav",
+  "EdgeTX/edgetx",
+  "ExpressLRS/ExpressLRS",
+  "ArduPilot/MissionPlanner",
+  "ArduPilot/MAVProxy",
+  "zephyrproject-rtos/zephyr",
+  "adafruit/circuitpython",
+  "openthread/openthread",
+  "arendst/Tasmota",
+  "esphome/esphome",
+  "openwrt/openwrt",
+  "home-assistant/operating-system",
+  "meshtastic/firmware",
+  "flipperdevices/flipperzero-firmware",
+  "OpenIPC/firmware",
+  "project-chip/connectedhomeip",
+  "LinuxCNC/linuxcnc"
+ ],
+ "mandatory_both": [
+  "mavlink/qgroundcontrol"
+ ],
+ "mandatory_both_t7": [
+  "mavlink/qgroundcontrol"
+ ],
+ "edge_classes": {
+  "e12": {
+   "3": 20
+  },
+  "e23": {
+   "3": 20
+  },
+  "e34": {
+   "3": 20
+  },
+  "e45": {
+   "3": 19,
+   "2": 1
+  }
+ },
+ "R_plus": {
+  "PX4/PX4-Autopilot": [
+   0.0,
+   0.0
+  ],
+  "betaflight/betaflight": [
+   0.0,
+   0.0
+  ],
+  "iNavFlight/inav": [
+   0.0,
+   0.0
+  ],
+  "EdgeTX/edgetx": [
+   0.0,
+   0.0
+  ],
+  "ExpressLRS/ExpressLRS": [
+   0.0,
+   0.0
+  ],
+  "mavlink/qgroundcontrol": [
+   0.09,
+   0.09
+  ],
+  "ArduPilot/MissionPlanner": [
+   0.0,
+   0.0
+  ],
+  "ArduPilot/MAVProxy": [
+   0.0,
+   0.0
+  ],
+  "zephyrproject-rtos/zephyr": [
+   0.0,
+   0.0
+  ],
+  "adafruit/circuitpython": [
+   0.0,
+   0.0
+  ],
+  "openthread/openthread": [
+   0.0,
+   0.0
+  ],
+  "arendst/Tasmota": [
+   0.0,
+   0.0
+  ],
+  "esphome/esphome": [
+   0.0,
+   0.0
+  ],
+  "openwrt/openwrt": [
+   0.0,
+   0.0
+  ],
+  "home-assistant/operating-system": [
+   0.2,
+   0.0
+  ],
+  "meshtastic/firmware": [
+   0.0,
+   0.0
+  ],
+  "flipperdevices/flipperzero-firmware": [
+   0.0,
+   0.0
+  ],
+  "OpenIPC/firmware": [
+   0.0,
+   0.0
+  ],
+  "project-chip/connectedhomeip": [
+   0.0,
+   0.0
+  ],
+  "LinuxCNC/linuxcnc": [
+   0.0,
+   0.0
+  ]
+ },
+ "R_plus_positive": [
+  "mavlink/qgroundcontrol",
+  "home-assistant/operating-system"
+ ],
+ "decisions_stand": {
+  "запрос свидетельств": 19,
+  "отказ": 1
+ },
+ "matrix": [
+  {
+   "name": "PX4/PX4-Autopilot",
+   "group": "autopilot",
+   "ev": {
+    "s13": "–",
+    "s21": "–",
+    "s22": "–",
+    "s23": "–",
+    "s24": "–",
+    "s31": "–",
+    "s32": "–",
+    "s41": "–",
+    "s42": "–",
+    "s43": "+",
+    "s51": "–"
+   },
+   "out": {
+    "s13": false,
+    "s43": false
+   },
+   "k": [
+    3,
+    3,
+    3
+   ],
+   "R": 0.0,
+   "R7": 0.0,
+   "lineage": 4,
+   "builds": 2
+  },
+  {
+   "name": "betaflight/betaflight",
+   "group": "autopilot",
+   "ev": {
+    "s13": "–",
+    "s21": "–",
+    "s22": "–",
+    "s23": "–",
+    "s24": "–",
+    "s31": "–",
+    "s32": "–",
+    "s41": "–",
+    "s42": "–",
+    "s43": "+",
+    "s51": "–"
+   },
+   "out": {
+    "s13": false,
+    "s43": false
+   },
+   "k": [
+    3,
+    3,
+    3
+   ],
+   "R": 0.0,
+   "R7": 0.0,
+   "lineage": 8,
+   "builds": 4
+  },
+  {
+   "name": "iNavFlight/inav",
+   "group": "autopilot",
+   "ev": {
+    "s13": "–",
+    "s21": "–",
+    "s22": "–",
+    "s23": "–",
+    "s24": "–",
+    "s31": "–",
+    "s32": "–",
+    "s41": "–",
+    "s42": "–",
+    "s43": "–",
+    "s51": "–"
+   },
+   "out": {
+    "s13": false,
+    "s43": false
+   },
+   "k": [
+    3,
+    3,
+    3
+   ],
+   "R": 0.0,
+   "R7": 0.0,
+   "lineage": 21,
+   "builds": 13
+  },
+  {
+   "name": "EdgeTX/edgetx",
+   "group": "autopilot",
+   "ev": {
+    "s13": "–",
+    "s21": "–",
+    "s22": "–",
+    "s23": "–",
+    "s24": "–",
+    "s31": "–",
+    "s32": "–",
+    "s41": "–",
+    "s42": "–",
+    "s43": "–",
+    "s51": "–"
+   },
+   "out": {
+    "s13": false,
+    "s43": false
+   },
+   "k": [
+    3,
+    3,
+    3
+   ],
+   "R": 0.0,
+   "R7": 0.0,
+   "lineage": 3,
+   "builds": 1
+  },
+  {
+   "name": "ExpressLRS/ExpressLRS",
+   "group": "autopilot",
+   "ev": {
+    "s13": "–",
+    "s21": "–",
+    "s22": "–",
+    "s23": "–",
+    "s24": "–",
+    "s31": "–",
+    "s32": "–",
+    "s41": "–",
+    "s42": "–",
+    "s43": "+",
+    "s51": "–"
+   },
+   "out": {
+    "s13": false,
+    "s43": false
+   },
+   "k": [
+    3,
+    3,
+    3
+   ],
+   "R": 0.0,
+   "R7": 0.0,
+   "lineage": 5,
+   "builds": 2
+  },
+  {
+   "name": "mavlink/qgroundcontrol",
+   "group": "gcs",
+   "ev": {
+    "s13": "+",
+    "s21": "–",
+    "s22": "+",
+    "s23": "–",
+    "s24": "–",
+    "s31": "–",
+    "s32": "+",
+    "s41": "+",
+    "s42": "+",
+    "s43": "+",
+    "s51": "–"
+   },
+   "out": {
+    "s13": true,
+    "s43": false
+   },
+   "k": [
+    3,
+    3,
+    3
+   ],
+   "R": 0.09,
+   "R7": 0.09,
+   "lineage": 22,
+   "builds": 9
+  },
+  {
+   "name": "ArduPilot/MissionPlanner",
+   "group": "gcs",
+   "ev": {
+    "s13": "–",
+    "s21": "–",
+    "s22": "–",
+    "s23": "–",
+    "s24": "–",
+    "s31": "–",
+    "s32": "–",
+    "s41": "–",
+    "s42": "з",
+    "s43": "+",
+    "s51": "–"
+   },
+   "out": {
+    "s13": false,
+    "s43": false
+   },
+   "k": [
+    3,
+    3,
+    3
+   ],
+   "R": 0.0,
+   "R7": 0.0,
+   "lineage": 5,
+   "builds": 4
+  },
+  {
+   "name": "ArduPilot/MAVProxy",
+   "group": "gcs",
+   "ev": {
+    "s13": "–",
+    "s21": "–",
+    "s22": "–",
+    "s23": "–",
+    "s24": "–",
+    "s31": "–",
+    "s32": "–",
+    "s41": "–",
+    "s42": "–",
+    "s43": "–",
+    "s51": "–"
+   },
+   "out": {
+    "s13": false,
+    "s43": false
+   },
+   "k": [
+    3,
+    3,
+    3
+   ],
+   "R": 0.0,
+   "R7": 0.0,
+   "lineage": 2,
+   "builds": 2
+  },
+  {
+   "name": "zephyrproject-rtos/zephyr",
+   "group": "rtos",
+   "ev": {
+    "s13": "+",
+    "s21": "–",
+    "s22": "–",
+    "s23": "–",
+    "s24": "–",
+    "s31": "–",
+    "s32": "+",
+    "s41": "+",
+    "s42": "–",
+    "s43": "+",
+    "s51": "–"
+   },
+   "out": {
+    "s13": true,
+    "s43": true
+   },
+   "k": [
+    3,
+    3,
+    3
+   ],
+   "R": 0.0,
+   "R7": 0.0,
+   "lineage": 1,
+   "builds": 0
+  },
+  {
+   "name": "adafruit/circuitpython",
+   "group": "rtos",
+   "ev": {
+    "s13": "–",
+    "s21": "–",
+    "s22": "–",
+    "s23": "–",
+    "s24": "–",
+    "s31": "–",
+    "s32": "–",
+    "s41": "–",
+    "s42": "–",
+    "s43": "+",
+    "s51": "–"
+   },
+   "out": {
+    "s13": false,
+    "s43": false
+   },
+   "k": [
+    3,
+    3,
+    3
+   ],
+   "R": 0.0,
+   "R7": 0.0,
+   "lineage": 6,
+   "builds": 5
+  },
+  {
+   "name": "openthread/openthread",
+   "group": "rtos",
+   "ev": {
+    "s13": "+",
+    "s21": "–",
+    "s22": "–",
+    "s23": "–",
+    "s24": "–",
+    "s31": "–",
+    "s32": "+",
+    "s41": "–",
+    "s42": "–",
+    "s43": "+",
+    "s51": "–"
+   },
+   "out": {
+    "s13": true,
+    "s43": true
+   },
+   "k": [
+    3,
+    3,
+    3
+   ],
+   "R": 0.0,
+   "R7": 0.0,
+   "lineage": 1,
+   "builds": 0
+  },
+  {
+   "name": "arendst/Tasmota",
+   "group": "iot",
+   "ev": {
+    "s13": "–",
+    "s21": "–",
+    "s22": "–",
+    "s23": "–",
+    "s24": "–",
+    "s31": "–",
+    "s32": "–",
+    "s41": "–",
+    "s42": "–",
+    "s43": "–",
+    "s51": "–"
+   },
+   "out": {
+    "s13": false,
+    "s43": false
+   },
+   "k": [
+    3,
+    3,
+    3
+   ],
+   "R": 0.0,
+   "R7": 0.0,
+   "lineage": 6,
+   "builds": 5
+  },
+  {
+   "name": "esphome/esphome",
+   "group": "iot",
+   "ev": {
+    "s13": "+",
+    "s21": "–",
+    "s22": "–",
+    "s23": "–",
+    "s24": "–",
+    "s31": "–",
+    "s32": "+",
+    "s41": "–",
+    "s42": "–",
+    "s43": "+",
+    "s51": "–"
+   },
+   "out": {
+    "s13": true,
+    "s43": true
+   },
+   "k": [
+    3,
+    3,
+    3
+   ],
+   "R": 0.0,
+   "R7": 0.0,
+   "lineage": 1,
+   "builds": 1
+  },
+  {
+   "name": "openwrt/openwrt",
+   "group": "iot",
+   "ev": {
+    "s13": "–",
+    "s21": "–",
+    "s22": "–",
+    "s23": "–",
+    "s24": "–",
+    "s31": "–",
+    "s32": "+",
+    "s41": "–",
+    "s42": "–",
+    "s43": "–",
+    "s51": "–"
+   },
+   "out": {
+    "s13": false,
+    "s43": false
+   },
+   "k": [
+    3,
+    3,
+    3
+   ],
+   "R": 0.0,
+   "R7": 0.0,
+   "lineage": 1,
+   "builds": 0
+  },
+  {
+   "name": "home-assistant/operating-system",
+   "group": "iot",
+   "ev": {
+    "s13": "–",
+    "s21": "–",
+    "s22": "–",
+    "s23": "–",
+    "s24": "–",
+    "s31": "–",
+    "s32": "–",
+    "s41": "–",
+    "s42": "з",
+    "s43": "–",
+    "s51": "з"
+   },
+   "out": {
+    "s13": false,
+    "s43": false
+   },
+   "k": [
+    3,
+    3,
+    2
+   ],
+   "R": 0.2,
+   "R7": 0.0,
+   "lineage": 4,
+   "builds": 3
+  },
+  {
+   "name": "meshtastic/firmware",
+   "group": "iot",
+   "ev": {
+    "s13": "–",
+    "s21": "–",
+    "s22": "–",
+    "s23": "–",
+    "s24": "–",
+    "s31": "–",
+    "s32": "+",
+    "s41": "–",
+    "s42": "з",
+    "s43": "+",
+    "s51": "–"
+   },
+   "out": {
+    "s13": false,
+    "s43": false
+   },
+   "k": [
+    3,
+    3,
+    3
+   ],
+   "R": 0.0,
+   "R7": 0.0,
+   "lineage": 25,
+   "builds": 10
+  },
+  {
+   "name": "flipperdevices/flipperzero-firmware",
+   "group": "iot",
+   "ev": {
+    "s13": "+",
+    "s21": "–",
+    "s22": "–",
+    "s23": "–",
+    "s24": "–",
+    "s31": "–",
+    "s32": "–",
+    "s41": "–",
+    "s42": "–",
+    "s43": "–",
+    "s51": "–"
+   },
+   "out": {
+    "s13": true,
+    "s43": false
+   },
+   "k": [
+    3,
+    3,
+    3
+   ],
+   "R": 0.0,
+   "R7": 0.0,
+   "lineage": 1,
+   "builds": 1
+  },
+  {
+   "name": "OpenIPC/firmware",
+   "group": "iot",
+   "ev": {
+    "s13": "–",
+    "s21": "–",
+    "s22": "–",
+    "s23": "–",
+    "s24": "–",
+    "s31": "–",
+    "s32": "–",
+    "s41": "–",
+    "s42": "–",
+    "s43": "–",
+    "s51": "–"
+   },
+   "out": {
+    "s13": false,
+    "s43": false
+   },
+   "k": [
+    3,
+    3,
+    3
+   ],
+   "R": 0.0,
+   "R7": 0.0,
+   "lineage": 11,
+   "builds": 5
+  },
+  {
+   "name": "project-chip/connectedhomeip",
+   "group": "iot",
+   "ev": {
+    "s13": "+",
+    "s21": "–",
+    "s22": "–",
+    "s23": "–",
+    "s24": "–",
+    "s31": "–",
+    "s32": "–",
+    "s41": "–",
+    "s42": "–",
+    "s43": "+",
+    "s51": "–"
+   },
+   "out": {
+    "s13": true,
+    "s43": true
+   },
+   "k": [
+    3,
+    3,
+    3
+   ],
+   "R": 0.0,
+   "R7": 0.0,
+   "lineage": 2,
+   "builds": 2
+  },
+  {
+   "name": "LinuxCNC/linuxcnc",
+   "group": "fab",
+   "ev": {
+    "s13": "+",
+    "s21": "–",
+    "s22": "–",
+    "s23": "–",
+    "s24": "–",
+    "s31": "–",
+    "s32": "+",
+    "s41": "–",
+    "s42": "–",
+    "s43": "–",
+    "s51": "–"
+   },
+   "out": {
+    "s13": true,
+    "s43": false
+   },
+   "k": [
+    3,
+    3,
+    3
+   ],
+   "R": 0.0,
+   "R7": 0.0,
+   "lineage": 6,
+   "builds": 5
+  }
+ ],
+ "hygiene": {
+  "tp_refs": 4120,
+  "tp_unpinned": 2982,
+  "jobs_total": 1202,
+  "jobs_explicit": 731,
+  "injection_points": 0,
+  "projects_injection": 0,
+  "projects_pwn": 4,
+  "projects_wfrun_art": 6,
+  "projects_cache_poison": 0,
+  "projects_self_hosted_pr": 5,
+  "projects_write_all": 0,
+  "lin_third_party_refs": 907,
+  "lin_third_party_unpinned": 754,
+  "lin_third_party_unpinned_nonplatform": 53,
+  "lin_containers": 7,
+  "lin_containers_unpinned": 3,
+  "lin_downloads": 6,
+  "lin_downloads_unverified": 6,
+  "lin_pipe_shell": 0,
+  "lin_clones": 4,
+  "lin_clones_unpinned": 4,
+  "lin_pkg_unpinned": 43,
+  "lin_jobs_with_unpinned_code": 55,
+  "lin_scope_jobs": 135,
+  "lin_projects_unpinned_code": 16,
+  "lin_projects_idtoken_unpinned": 2,
+  "lin_projects_cache": 12
+ },
+ "projects_all_pinned": [
+  "zephyrproject-rtos/zephyr",
+  "openthread/openthread"
+ ],
+ "dependent_examples": {
+  "ArduPilot/MissionPlanner": {
+   "s42": [
+    ".github/workflows/android.yml:buildAPK: действие r0adkll/sign-android-release@v1; действие marvinpinto/action-automatic-releases@v1.2.1"
+   ]
+  },
+  "home-assistant/operating-system": {
+   "s51": [
+    ".github/workflows/build.yaml:build: действие shogo82148/actions-upload-release-asset@v1.10.7; загрузка https://api.github.com/repos/home-assistant/landingpage/releases/latest; пакеты без хешей",
+    ".github/workflows/build.yaml:prepare: действие docker/setup-buildx-action@v4.4.1; действие docker/login-action@v4.8.0; действие docker/build-push-action@v7.4.0"
+   ],
+   "s42": [
+    ".github/workflows/build.yaml:sign: действие sigstore/cosign-installer@v4.1.3; действие shogo82148/actions-upload-release-asset@v1.10.7; пакеты без хешей"
+   ]
+  },
+  "meshtastic/firmware": {
+   "s42": [
+    ".github/workflows/main_matrix.yml:build-debian-src/build-debian-src: действие crazy-max/ghaction-import-gpg@v7; загрузка https://download.opensuse.org/repositories/network:Meshtastic:build-tools/xUbuntu_26.04/Release.key",
+    ".github/workflows/main_matrix.yml:release-artifacts: действие softprops/action-gh-release@v3"
+   ]
+  }
+ },
+ "min_admission_size": 7,
+ "min_admission_sets": [
+  [
+   "s22",
+   "s23",
+   "s31",
+   "s32",
+   "s41",
+   "s42",
+   "s51"
+  ],
+  [
+   "s22",
+   "s23",
+   "s31",
+   "s32",
+   "s42",
+   "s43",
+   "s51"
+  ],
+  [
+   "s22",
+   "s23",
+   "s31",
+   "s41",
+   "s42",
+   "s43",
+   "s51"
+  ],
+  [
+   "s22",
+   "s23",
+   "s32",
+   "s41",
+   "s42",
+   "s43",
+   "s51"
+  ]
+ ],
+ "min_admission_core": [
+  "s22",
+  "s23",
+  "s42",
+  "s51"
+ ],
+ "min_admission_size_demo_w": 8,
+ "min_admission_sets_demo_w": [
+  [
+   "s21",
+   "s22",
+   "s23",
+   "s31",
+   "s32",
+   "s41",
+   "s42",
+   "s51"
+  ],
+  [
+   "s21",
+   "s22",
+   "s23",
+   "s31",
+   "s32",
+   "s42",
+   "s43",
+   "s51"
+  ],
+  [
+   "s21",
+   "s22",
+   "s23",
+   "s31",
+   "s41",
+   "s42",
+   "s43",
+   "s51"
+  ],
+  [
+   "s21",
+   "s22",
+   "s23",
+   "s32",
+   "s41",
+   "s42",
+   "s43",
+   "s51"
+  ],
+  [
+   "s21",
+   "s22",
+   "s31",
+   "s32",
+   "s41",
+   "s42",
+   "s43",
+   "s51"
+  ],
+  [
+   "s22",
+   "s23",
+   "s31",
+   "s32",
+   "s41",
+   "s42",
+   "s43",
+   "s51"
+  ]
+ ],
+ "all_pipeline_evidence": {
+  "w": {
+   "e12": 0.8,
+   "e23": 1.0,
+   "e34": 0.5,
+   "e45": 0.8
+  },
+  "R": 1.0,
+  "bounds": [
+   1.0,
+   1.0
+  ]
+ },
+ "validation": {
+  "scii-gate": {
+   "evidence": {
+    "s22": [
+     [
+      ".github/workflows/build-attest.yml:build"
+     ],
+     [],
+     false
+    ],
+    "s43": [
+     [
+      ".github/workflows/tests.yml:pytest"
+     ],
+     [],
+     true
+    ],
+    "s24": [
+     [
+      ".github/workflows/build-attest.yml:build"
+     ],
+     [],
+     false
+    ],
+    "s32": [
+     [
+      ".github/workflows/build-attest.yml:build"
+     ],
+     [],
+     false
+    ]
+   },
+   "edges": {
+    "e12": 2,
+    "e23": 3,
+    "e34": 3,
+    "e45": 3
+   },
+   "edges_t7": {
+    "e12": 2,
+    "e23": 3,
+    "e34": 3,
+    "e45": 3
+   },
+   "R_all": 0.0302,
+   "R_t7": 0.0302,
+   "inputs": {
+    "third_party_refs": 4,
+    "third_party_unpinned": 0,
+    "third_party_unpinned_nonplatform": 0,
+    "containers": 0,
+    "containers_unpinned": 0,
+    "downloads": 0,
+    "downloads_unverified": 0,
+    "pipe_shell": 0,
+    "clones": 1,
+    "clones_unpinned": 0,
+    "pkg_unpinned": 0,
+    "jobs_with_unpinned_code": 0,
+    "scope_jobs": 1
+   },
+   "jobs": 2,
+   "lineage": [
+    ".github/workflows/build-attest.yml:build"
+   ],
+   "seconds": 0.0106
+  },
+  "rbpo-pipeline": {
+   "evidence": {
+    "s41": [
+     [
+      ".github/workflows/selftest.yml:demo-app/analyze"
+     ],
+     [],
+     false
+    ],
+    "s13": [
+     [
+      ".github/workflows/selftest.yml:demo-app/analyze"
+     ],
+     [],
+     false
+    ],
+    "s22": [
+     [
+      ".github/workflows/selftest.yml:demo-app/build",
+      ".github/workflows/selftest.yml:demo-app/report"
+     ],
+     [
+      ".github/workflows/selftest.yml:demo-app/build: пакеты без хешей",
+      ".github/workflows/selftest.yml:demo-app/report: пакеты без хешей"
+     ],
+     false
+    ],
+    "s43": [
+     [
+      ".github/workflows/ci.yml:test"
+     ],
+     [],
+     true
+    ],
+    "s23": [
+     [
+      ".github/workflows/selftest.yml:demo-app/verify"
+     ],
+     [],
+     false
+    ],
+    "s31": [
+     [
+      ".github/workflows/selftest.yml:demo-app/verify"
+     ],
+     [],
+     false
+    ],
+    "s32": [
+     [
+      ".github/workflows/selftest.yml:demo-app/analyze"
+     ],
+     [],
+     false
+    ]
+   },
+   "edges": {
+    "e12": 3,
+    "e23": 3,
+    "e34": 1,
+    "e45": 3
+   },
+   "edges_t7": {
+    "e12": 3,
+    "e23": 3,
+    "e34": 1,
+    "e45": 3
+   },
+   "R_all": 0.288,
+   "R_t7": 0.234,
+   "inputs": {
+    "third_party_refs": 22,
+    "third_party_unpinned": 0,
+    "third_party_unpinned_nonplatform": 0,
+    "containers": 0,
+    "containers_unpinned": 0,
+    "downloads": 0,
+    "downloads_unverified": 0,
+    "pipe_shell": 0,
+    "clones": 0,
+    "clones_unpinned": 0,
+    "pkg_unpinned": 6,
+    "jobs_with_unpinned_code": 5,
+    "scope_jobs": 5
+   },
+   "jobs": 8,
+   "lineage": [
+    ".github/workflows/selftest.yml:demo-app/analyze",
+    ".github/workflows/selftest.yml:demo-app/build",
+    ".github/workflows/selftest.yml:demo-app/rebuild",
+    ".github/workflows/selftest.yml:demo-app/report",
+    ".github/workflows/selftest.yml:demo-app/verify"
+   ],
+   "seconds": 0.0531
+  },
+  "rbpo-pipeline_generic": {
+   "evidence": [
+    "s13",
+    "s22",
+    "s32",
+    "s41",
+    "s43"
+   ],
+   "edges": {
+    "e12": 3,
+    "e23": 3,
+    "e34": 3,
+    "e45": 3
+   },
+   "R_all": 0.054,
+   "R_t7": 0.0
+  }
+ },
+ "holdout": {
+  "projects_total": 10,
+  "excluded": [
+   "blackmagic-debug/blackmagic"
+  ],
+  "analyzed": 9,
+  "workflow_files": 98,
+  "jobs": 179,
+  "steps": 1254,
+  "categories": {
+   "publish": 7,
+   "artifacts": 2
+  },
+  "evidence_counts": {
+   "s13": 2,
+   "s21": 0,
+   "s22": 0,
+   "s23": 0,
+   "s24": 0,
+   "s31": 1,
+   "s32": 2,
+   "s41": 0,
+   "s42": 0,
+   "s43": 5,
+   "s51": 0
+  },
+  "mandatory_both": [],
+  "R_plus": {
+   "wled/WLED": [
+    0.0,
+    0.0
+   ],
+   "rusefi/rusefi": [
+    0.0,
+    0.0
+   ],
+   "openmv/openmv": [
+    0.0,
+    0.0
+   ],
+   "bitcraze/crazyflie-firmware": [
+    0.0,
+    0.0
+   ],
+   "mavlink/MAVSDK": [
+    0.0,
+    0.0
+   ],
+   "Hypfer/Valetudo": [
+    0.0,
+    0.0
+   ],
+   "OpenHD/OpenHD": [
+    0.036,
+    0.036
+   ]
+  },
+  "decisions_stand": {
+   "запрос свидетельств": 7
+  },
+  "edge_classes": {
+   "e12": {
+    "3": 7
+   },
+   "e23": {
+    "3": 7
+   },
+   "e34": {
+    "3": 6,
+    "2": 1
+   },
+   "e45": {
+    "3": 7
+   }
+  },
+  "tp_unpinned": [
+   541,
+   550
+  ]
+ },
+ "manual_review": {
+  "corpus": {
+   "detections": 33,
+   "tp": 31,
+   "fp": 2,
+   "misses": 1,
+   "precision": 0.939,
+   "fp_list": [
+    [
+     "s43",
+     "PX4/PX4-Autopilot"
+    ],
+    [
+     "s43",
+     "esphome/esphome"
+    ]
+   ]
+  },
+  "holdout": {
+   "detections": 10,
+   "tp": 8,
+   "fp": 2,
+   "misses": 1,
+   "precision": 0.8,
+   "fp_list": [
+    [
+     "s31",
+     "OpenHD/OpenHD"
+    ],
+    [
+     "s43",
+     "wled/WLED"
+    ]
+   ]
+  }
+ },
+ "ci_path_record_R": 0.1,
+ "theta_stand": 0.496
+}

@@ -29,7 +29,7 @@ def f(x):
 
 order = [n for t in ("device", "host", "source") for c in ("official", "dev", "unused")
          for n in R if RELEASE_TYPE[n] == t and CHANNEL[n] == c]
-out = ["| Проект | Тип, канал | Свидетельства конвейера | $\\ell(v_1)$; $\\ell(v_2)$; $\\ell(v_4)$ | $\\Delta_{\\min}$ |",
+out = ["| Проект | Тип, канал | Свидетельства конвейера | $\\ell(v_1)$; $\\ell(v_2)$; $\\ell(v_4)$ | $\\mathrm{\\Delta}_{\\min}$ |",
        "|:------------------|:----------|:-----------------------------|:--------------|:----------|"]
 for n in order:
     d = R[n]

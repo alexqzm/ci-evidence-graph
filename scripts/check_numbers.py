@@ -230,6 +230,21 @@ search = tsv("experiments/strict/external/search/counts.tsv")
 hits = len(tsv("experiments/strict/external/search/hits.tsv"))
 repos = len(tsv("experiments/strict/external/search/repos.tsv"))
 sample = tsv("experiments/strict/external/sample.tsv")
+# внешняя выборка после раскрытия ответов детектора: разметка версии 2, ответы закрыты хешем в репозитории запусков
+import hashlib  # noqa: E402
+import importlib.util  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("external", ROOT / "experiments/strict/external/external.py")
+EXT = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(EXT)
+ext_rows = tsv("experiments/strict/external/external_results.tsv")
+ext_lab = Counter(r["разметка"] for r in ext_rows)
+ext_cred = [r for r in ext_rows if r["детектор"].startswith("засчитан")]
+ext_by = {lab: [r["репозиторий"] for r in ext_cred if r["разметка"] == lab] for lab in ("да", "нет")}
+ext_miss = [r for r in ext_rows if r["сравнение"] == "пропуск блокирующей"]
+ext_hash = hashlib.sha256((ROOT / "experiments/strict/external/analysis.json").read_bytes()).hexdigest()
+ext_ci = lambda k, n: "--".join(EXT.pct(x) for x in EXT.cp(k, n))  # noqa: E731
+ext_changed = [r for r in tsv("experiments/strict/external/labels_changes_v1_v2.tsv") if r["ответ изменён"] == "да"]
 
 
 def dmin(ev):
@@ -309,6 +324,27 @@ checks += [
     ("поиск: совпадения, репозитории", [hits, repos, [int(r["total_count"]) for r in search]],
      [3584, 2544, [15104, 381, 3760, 56448, 203]], "всего получено 3584 совпадения в 2544 репозиториях"),
     ("внешняя выборка: единиц", len(sample), 30, "отобраны 30 единиц анализа"),
+    ("внешняя выборка: SHA-256 ответов детектора", ext_hash,
+     "ff410d2c92c2a6465c0ec5fb4f7db692608da0b71ddc8c6e943c21b5b2bd5c27", "ответы детектора совпали с записанным хешем"),
+    ("внешняя выборка: сверка разметки [изменено, из них «да» → «нет»]",
+     [len(ext_changed), sum(r["ответ, версия 1"] == "да" and r["ответ, версия 2"] == "нет" for r in ext_changed)], [11, 3],
+     "ответ изменён в 11 единицах, из них в трёх --- с «да» на «нет»"),
+    ("внешняя выборка: разметка [нет, да, нет пути, неясно]",
+     [ext_lab["нет"], ext_lab["да"], ext_lab["нет пути"], ext_lab["неясно"]], [18, 2, 9, 1],
+     "в 18 единицах проверка подмену не останавливает, в двух останавливает, а в девяти публикации не берут файлов из хранилища"),
+    ("внешняя выборка: засчитано [всего, среди «нет», среди «да»]", [len(ext_cred), len(ext_by["нет"]), len(ext_by["да"])],
+     [1, 1, 0], "ложно засчитана 1 из 18 неблокирующих проверок"),
+    ("внешняя выборка: засчитанная неблокирующая", ext_by["нет"], ["ublue-os/bazzite"], "Задача публикации Bazzite"),
+    ("внешняя выборка: интервал для 1 из 18, %", ext_ci(1, 18), "0,1--27,3", "Клоппера --- Пирсона 0,1--27,3 %"),
+    ("внешняя выборка: интервал для 0 из 2, %", ext_ci(0, 2), "0--84,2", "(0 из 2, интервал 0--84,2 %)"),
+    ("внешняя выборка: пропуски блокирующих и причина",
+     [sorted(r["репозиторий"] for r in ext_miss), all("(R4)" in x for r in ext_miss for x in r["почему не засчитан"].split("; "))],
+     [["aoci-spec/aoci-code", "jeremylongshore/tons-of-skills-marketplace"], True], "контроля в них не засчитал (R4)"),
+    ("внешняя выборка: «нет пути» и «неясно» не засчитаны",
+     sum(r["разметка"] in ("нет пути", "неясно") and r["детектор"].startswith("засчитан") for r in ext_rows), 0,
+     "В девяти единицах без пути через хранилище и в Homebox контроль не засчитан"),
+    ("внешняя выборка в аннотации", [len(ext_by["нет"]), ext_lab["нет"]], [1, 18],
+     "В конвейерах других проектов он засчитал одну из 18 неблокирующих проверок"),
 ]
 
 text = open(sys.argv[1], encoding="utf-8").read() if len(sys.argv) > 1 else None

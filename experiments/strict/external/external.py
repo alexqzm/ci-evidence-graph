@@ -368,11 +368,17 @@ def cp(k: int, n: int, alpha: float = 0.05) -> tuple:
     return lo, hi
 
 
+def pct(x: float) -> str:
+    """Доля в процентах с одним знаком после запятой; 0 и 100 --- без дробной части."""
+    v = round(100 * x, 1)
+    return f"{v:.0f}" if v in (0, 100) else f"{v:.1f}".replace(".", ",")
+
+
 def share(k: int, n: int) -> str:
     if n == 0:
         return "—"
     lo, hi = cp(k, n)
-    return f"{k} из {n} (95%-й интервал {100 * lo:.0f}–{100 * hi:.0f} %)"
+    return f"{k} из {n} (95%-й интервал {pct(lo)}–{pct(hi)} %)"
 
 
 def cmd_score(a) -> int:
@@ -409,6 +415,7 @@ def cmd_score(a) -> int:
              f"неясно: {sum(1 for r in counted if r[3] == 'неясно')}, нет пути или нет публикации: "
              f"{sum(1 for r in counted if r[3] in ('нет пути', 'нет публикации'))}.",
              f"Доля неблокирующих среди засчитанных с ответом «да» или «нет»: {share(fp, tp + fp)}.",
+             f"Неблокирующих по разметке: {by['нет']}; засчитано {share(fp, by['нет'])}.",
              f"Блокирующих по разметке: {by['да']}; засчитано {share(tp, tp + fn)}; пропущено {fn}."]
     reasons = Counter(x.split(": ", 1)[-1] for r in rows if r[6] == "пропуск блокирующей" for x in r[7].split("; "))
     if reasons:

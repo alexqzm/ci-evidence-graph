@@ -18,5 +18,3 @@ experiments/closure/cases/
 experiments/strict/corpus_cases/
 # снимки каталога .github репозиториев внешней выборки (восстанавливаются по sample.tsv)
 experiments/strict/external/data/
-# ответы детектора по внешней выборке: до окончания разметки закрыты хешем в репозитории запусков
-experiments/strict/external/analysis.json

@@ -14,3 +14,7 @@ corpus/scripts_cache/
 
 # изменённые описания проверки замыкания строятся из снимка корпуса
 experiments/closure/cases/
+# описания проектов с изменениями шага 2 строятся из снимка корпуса
+experiments/strict/corpus_cases/
+# снимки каталога .github репозиториев внешней выборки (восстанавливаются по sample.tsv)
+experiments/strict/external/data/

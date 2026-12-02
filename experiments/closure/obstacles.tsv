@@ -1,0 +1,21 @@
+конвейер	публикаций	без загрузки артефакта запуска (R4)	публикация раньше загрузки (R5)	незакреплённых входов сборок (R11)	Δmin U=N	Δmin U=N без контроля	Δmin U=B	Δmin U=B без контроля
+PX4/PX4-Autopilot	1	—	—	1	6	7	4	5
+betaflight/betaflight	1	—	—	0	6	7	4	5
+iNavFlight/inav	1	—	—	1	7	8	5	6
+EdgeTX/edgetx	2	release-drafter.yml:release	—	1	7	8	5	6
+ExpressLRS/ExpressLRS	1	—	—	1	6	7	4	5
+mavlink/qgroundcontrol	6	publish.yml:decide, publish.yml:verify	publish.yml:daily-release, publish.yml:github-release, publish.yml:s3-builds, publish.yml:s3-latest	0	3	3	2	2
+ArduPilot/MissionPlanner	4	android.yml:buildAPK, mac.yml:buildOSX, main.yml:build	—	2	5	6	3	4
+ArduPilot/MAVProxy	2	python-publish.yml:deploy, windows_build.yml:build	—	3	7	8	5	6
+zephyrproject-rtos/zephyr	1	release.yml:release	—	0	5	5	4	4
+adafruit/circuitpython	3	build.yml:mpy-cross-mac, build	—	3	6	7	4	5
+openthread/openthread	1	monthly-release.yml:create-release	—	0	6	6	4	5
+arendst/Tasmota	1	—	—	1	7	8	5	6
+esphome/esphome	1	release.yml:deploy-pypi	—	1	5	5	3	4
+openwrt/openwrt	1	github-release.yml:release	—	0	7	8	5	6
+home-assistant/operating-system	3	artifacts-index.yaml:build-index	—	6	6	7	4	5
+meshtastic/firmware	4	—	main_matrix.yml:release-artifacts	5	5	6	3	4
+flipperdevices/flipperzero-firmware	1	build.yml:main	—	2	7	7	5	6
+OpenIPC/firmware	6	build-one.yml:buildroot, image.yml:toolchain, toolchain-asan.yml:toolchain-asan, toolchain.yml:toolchain, uboot.yml:toolchain	—	2	7	8	5	6
+project-chip/connectedhomeip	2	release_artifacts.yaml:efr32, release_artifacts.yaml:esp32	—	2	6	6	4	5
+LinuxCNC/linuxcnc	1	—	—	0	7	7	5	6

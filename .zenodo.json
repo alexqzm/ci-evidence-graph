@@ -1,7 +1,7 @@
 {
   "title": "ci-evidence-graph: извлечение параметров профиля графа доказательств целостности из описания конвейера сборки GitHub Actions",
   "upload_type": "software",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "language": "rus",
   "license": "Apache-2.0",
   "creators": [

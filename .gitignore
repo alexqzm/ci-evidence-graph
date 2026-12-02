@@ -11,3 +11,6 @@ validation/scii-gate/
 validation/rbpo-pipeline/
 corpus/holdout2_data/repos/
 corpus/scripts_cache/
+
+# изменённые описания проверки замыкания строятся из снимка корпуса
+experiments/closure/cases/

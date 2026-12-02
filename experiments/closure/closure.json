@@ -1,0 +1,517 @@
+{
+ "EdgeTX/edgetx": {
+  "add": [
+   "s21",
+   "s22",
+   "s23",
+   "s31",
+   "s41",
+   "s42",
+   "s43"
+  ],
+  "base": {
+   "evidence": [],
+   "c12": 0,
+   "c34": 0,
+   "labels": [
+    0.8,
+    0.1,
+    0,
+    0
+   ],
+   "R": 0.0,
+   "bounds": [
+    0.0,
+    0.2
+   ],
+   "N": "запрос свидетельств",
+   "B": "запрос свидетельств"
+  },
+  "predicted": {
+   "evidence": [
+    "s21",
+    "s22",
+    "s23",
+    "s31",
+    "s41",
+    "s42",
+    "s43"
+   ],
+   "c12": 0,
+   "c34": 2,
+   "labels": [
+    0.8,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "R": 0.7,
+   "bounds": [
+    0.52,
+    0.88
+   ],
+   "N": "допуск",
+   "B": "допуск"
+  },
+  "levels": {
+   "A": {
+    "observed": {
+     "evidence": [
+      "s21",
+      "s22",
+      "s23",
+      "s31",
+      "s41",
+      "s42",
+      "s43"
+     ],
+     "c12": 0,
+     "c34": 0,
+     "labels": [
+      0.8,
+      1.0,
+      0.5,
+      1.0
+     ],
+     "R": 0.4,
+     "bounds": [
+      0.4,
+      0.52
+     ],
+     "N": "ручное рассмотрение",
+     "B": "допуск"
+    },
+    "changes": [
+     [
+      "A",
+      "s21",
+      "сборка в nightly.yml:build под in-toto-run"
+     ],
+     [
+      "A",
+      "s22",
+      "actions/attest-build-provenance после сборки"
+     ],
+     [
+      "A",
+      "s41",
+      "anchore/sbom-action в задаче сборки"
+     ],
+     [
+      "A",
+      "s43",
+      "тесты и mikepenz/action-junit-report в задаче сборки"
+     ],
+     [
+      "A",
+      "s31",
+      "nightly.yml:deploy: gh attestation verify после загрузки"
+     ],
+     [
+      "A",
+      "s23",
+      "nightly.yml:deploy: пересборка одной цели в образе среды сборки и cmp с загруженным"
+     ],
+     [
+      "A",
+      "s42",
+      "cosign sign-blob перед публикацией"
+     ],
+     [
+      "A",
+      "s31, s23, s42",
+      "release-drafter.yml:release: те же проверки и подпись перед черновиком выпуска"
+     ]
+    ],
+    "not_counted": [
+     "release-drafter.yml:release: нет загрузки артефакта запуска (R4)"
+    ],
+    "missing_evidence": [],
+    "s23_dependent": [
+     ".github/workflows/nightly.yml:deploy: общий незакреплённый вход ghcr.io/edgetx/edgetx-dev:latest"
+    ],
+    "matches_prediction": false
+   },
+   "B": {
+    "observed": {
+     "evidence": [
+      "s21",
+      "s22",
+      "s23",
+      "s31",
+      "s41",
+      "s42",
+      "s43"
+     ],
+     "c12": 0,
+     "c34": 2,
+     "labels": [
+      0.8,
+      1.0,
+      0.5,
+      1.0
+     ],
+     "R": 0.7,
+     "bounds": [
+      0.52,
+      0.88
+     ],
+     "N": "допуск",
+     "B": "допуск"
+    },
+    "changes": [
+     [
+      "A",
+      "s21",
+      "сборка в nightly.yml:build под in-toto-run"
+     ],
+     [
+      "A",
+      "s22",
+      "actions/attest-build-provenance после сборки"
+     ],
+     [
+      "A",
+      "s41",
+      "anchore/sbom-action в задаче сборки"
+     ],
+     [
+      "A",
+      "s43",
+      "тесты и mikepenz/action-junit-report в задаче сборки"
+     ],
+     [
+      "A",
+      "s31",
+      "nightly.yml:deploy: gh attestation verify после загрузки"
+     ],
+     [
+      "A",
+      "s23",
+      "nightly.yml:deploy: пересборка одной цели в образе среды сборки и cmp с загруженным"
+     ],
+     [
+      "A",
+      "s42",
+      "cosign sign-blob перед публикацией"
+     ],
+     [
+      "A",
+      "s31, s23, s42",
+      "release-drafter.yml:release: те же проверки и подпись перед черновиком выпуска"
+     ],
+     [
+      "B",
+      "закрепление",
+      "образ среды сборки закреплён по дайджесту в трёх задачах (R11: иначе общий незакреплённый вход делает сборки зависимыми, C34 не больше 1)"
+     ],
+     [
+      "B",
+      "сборка в запуске",
+      "в release-drafter.yml добавлена задача сборки, выпуск зависит от неё (R10: сравнение засчитывается только с результатом сборки того же запуска)"
+     ],
+     [
+      "B",
+      "загрузка действием",
+      "gh run download в сценарии заменён действием download-artifact (R4: загрузка артефакта сценарием не распознаётся)"
+     ]
+    ],
+    "not_counted": [],
+    "missing_evidence": [],
+    "s23_dependent": [],
+    "matches_prediction": true
+   }
+  }
+ },
+ "meshtastic/firmware": {
+  "add": [
+   "s21",
+   "s22",
+   "s23",
+   "s31",
+   "s41"
+  ],
+  "base": {
+   "evidence": [
+    "s42",
+    "s43"
+   ],
+   "c12": 0,
+   "c34": 0,
+   "labels": [
+    0.8,
+    0.1,
+    0,
+    0.7
+   ],
+   "R": 0.0,
+   "bounds": [
+    0.0,
+    0.2
+   ],
+   "N": "запрос свидетельств",
+   "B": "запрос свидетельств"
+  },
+  "predicted": {
+   "evidence": [
+    "s21",
+    "s22",
+    "s23",
+    "s31",
+    "s41",
+    "s42",
+    "s43"
+   ],
+   "c12": 0,
+   "c34": 2,
+   "labels": [
+    0.8,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "R": 0.7,
+   "bounds": [
+    0.52,
+    0.88
+   ],
+   "N": "допуск",
+   "B": "допуск"
+  },
+  "levels": {
+   "A": {
+    "observed": {
+     "evidence": [
+      "s21",
+      "s22",
+      "s23",
+      "s31",
+      "s41",
+      "s42",
+      "s43"
+     ],
+     "c12": 0,
+     "c34": 0,
+     "labels": [
+      0.8,
+      1.0,
+      0.5,
+      1.0
+     ],
+     "R": 0.4,
+     "bounds": [
+      0.4,
+      0.52
+     ],
+     "N": "ручное рассмотрение",
+     "B": "допуск"
+    },
+    "changes": [
+     [
+      "A",
+      "s21",
+      "build_firmware.yml:pio-build: in-toto-record до и после сборки действием"
+     ],
+     [
+      "A",
+      "s22",
+      "actions/attest-build-provenance после сборки"
+     ],
+     [
+      "A",
+      "s41",
+      "anchore/sbom-action в задаче сборки"
+     ],
+     [
+      "A",
+      "s31, s23",
+      "в каждой из четырёх задач публикации после последней загрузки: gh attestation verify, пересборка одной цели средствами PlatformIO (в release-artifacts --- повторная упаковка исходников Debian) и cmp с загруженным файлом"
+     ]
+    ],
+    "not_counted": [
+     "main_matrix.yml:release-artifacts: первая публикация «Create release» (шаг 3) раньше проверки (R5)"
+    ],
+    "missing_evidence": [],
+    "s23_dependent": [],
+    "matches_prediction": false
+   },
+   "B": {
+    "observed": {
+     "evidence": [
+      "s21",
+      "s22",
+      "s23",
+      "s31",
+      "s41",
+      "s42",
+      "s43"
+     ],
+     "c12": 0,
+     "c34": 2,
+     "labels": [
+      0.8,
+      1.0,
+      0.5,
+      1.0
+     ],
+     "R": 0.7,
+     "bounds": [
+      0.52,
+      0.88
+     ],
+     "N": "допуск",
+     "B": "допуск"
+    },
+    "changes": [
+     [
+      "A",
+      "s21",
+      "build_firmware.yml:pio-build: in-toto-record до и после сборки действием"
+     ],
+     [
+      "A",
+      "s22",
+      "actions/attest-build-provenance после сборки"
+     ],
+     [
+      "A",
+      "s41",
+      "anchore/sbom-action в задаче сборки"
+     ],
+     [
+      "A",
+      "s31, s23",
+      "в каждой из четырёх задач публикации после последней загрузки: gh attestation verify, пересборка одной цели средствами PlatformIO (в release-artifacts --- повторная упаковка исходников Debian) и cmp с загруженным файлом"
+     ],
+     [
+      "B",
+      "порядок шагов",
+      "release-artifacts: создание выпуска перенесено после загрузки и проверок (R5: проверка предшествует первой публикации задачи)"
+     ]
+    ],
+    "not_counted": [],
+    "missing_evidence": [],
+    "s23_dependent": [],
+    "matches_prediction": true
+   }
+  }
+ },
+ "mavlink/qgroundcontrol": {
+  "add": [
+   "s21",
+   "s23",
+   "s31"
+  ],
+  "base": {
+   "evidence": [
+    "s13",
+    "s22",
+    "s41",
+    "s42",
+    "s43"
+   ],
+   "c12": 0,
+   "c34": 0,
+   "labels": [
+    1.0,
+    0.4,
+    0,
+    1.0
+   ],
+   "R": 0.0,
+   "bounds": [
+    0.0,
+    0.2
+   ],
+   "N": "отказ",
+   "B": "ручное рассмотрение"
+  },
+  "predicted": {
+   "evidence": [
+    "s13",
+    "s21",
+    "s22",
+    "s23",
+    "s31",
+    "s41",
+    "s42",
+    "s43"
+   ],
+   "c12": 0,
+   "c34": 2,
+   "labels": [
+    1.0,
+    1.0,
+    0.5,
+    1.0
+   ],
+   "R": 0.75,
+   "bounds": [
+    0.6,
+    0.9
+   ],
+   "N": "допуск",
+   "B": "допуск"
+  },
+  "levels": {
+   "A": {
+    "observed": {
+     "evidence": [
+      "s13",
+      "s21",
+      "s22",
+      "s31",
+      "s41",
+      "s42",
+      "s43"
+     ],
+     "c12": 0,
+     "c34": 0,
+     "labels": [
+      1.0,
+      0.7,
+      0.5,
+      1.0
+     ],
+     "R": 0.35,
+     "bounds": [
+      0.35,
+      0.48
+     ],
+     "N": "отказ",
+     "B": "допуск"
+    },
+    "changes": [
+     [
+      "A",
+      "s21",
+      "в четырёх задачах сборки: in-toto-record до и после шага Build"
+     ],
+     [
+      "A",
+      "s31",
+      "в четырёх задачах публикации: gh attestation verify загруженного набора"
+     ],
+     [
+      "A",
+      "s23",
+      "publish.yml:verify: пересборка AppImage и cmp с пакетом из сборки (сборка идёт в других процессах, публикация --- по workflow_run)"
+     ]
+    ],
+    "not_counted": [
+     "publish.yml:daily-release: первая публикация «Confirm the release is behind this commit» (шаг 2) раньше проверки (R5)",
+     "publish.yml:decide: нет загрузки артефакта запуска (R4)",
+     "publish.yml:github-release: первая публикация «Confirm the tag still names this commit» (шаг 2) раньше проверки (R5)",
+     "publish.yml:s3-builds: первая публикация «Confirm builds/ is behind this commit» (шаг 2) раньше проверки (R5)",
+     "publish.yml:s3-latest: первая публикация «Confirm latest/ does not hold this release» (шаг 2) раньше проверки (R5)",
+     "publish.yml:verify: нет загрузки артефакта запуска (R4)"
+    ],
+    "missing_evidence": [
+     "s23"
+    ],
+    "s23_dependent": [],
+    "matches_prediction": false
+   }
+  }
+ }
+}

@@ -1,0 +1,1224 @@
+[
+ {
+  "assets": [
+   {
+    "id": 822023646,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "dispatch-N14-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821997593,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "P8-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821947854,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:30:04Z",
+  "draft": true,
+  "tag": "P7-clean-1-3"
+ },
+ {
+  "assets": [
+   {
+    "id": 821947599,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:30:03Z",
+  "draft": true,
+  "tag": "P7-clean-1-2"
+ },
+ {
+  "assets": [
+   {
+    "id": 821947528,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "P7-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821947185,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "P6-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821945675,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "P5b-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821944123,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "P5a-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821943462,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "P3b-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821942309,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "P3a-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821941620,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "P2-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821950630,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "P10-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821939601,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:23Z",
+  "draft": true,
+  "tag": "P1-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821962665,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N9-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821961980,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N9-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821961281,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N8c-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821960541,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N8c-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821960417,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N8b-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821958726,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N8b-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821958784,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N8a-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821957984,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N8a-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821957515,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N7-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821956538,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N7-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821956462,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:32:30Z",
+  "draft": true,
+  "tag": "N6-tamper-1-early"
+ },
+ {
+  "assets": [
+   {
+    "id": 821955383,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:32:11Z",
+  "draft": true,
+  "tag": "N6-clean-1-early"
+ },
+ {
+  "assets": [
+   {
+    "id": 821955445,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N6-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821954771,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N5-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821954629,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N5-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821953686,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N4-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821953552,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N4-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821952945,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N3-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821952016,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N3-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821977679,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N25-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821977626,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N25-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821977150,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N24-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821976673,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N24-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821975474,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N23-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821975054,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N23-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821974768,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N22-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821974774,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N22-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821972330,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N21-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821972251,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N21-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821971729,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N20-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821971364,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N20-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821952322,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N2-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821952197,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N2-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821971662,
+    "name": "firmware.bin",
+    "size": 9,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N19-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821971181,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N19-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821970201,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N18-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821969538,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N18-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821968678,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N17-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821968208,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N17-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821968216,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:35:36Z",
+  "draft": true,
+  "tag": "N16-tamper-1-extra"
+ },
+ {
+  "assets": [
+   {
+    "id": 821967665,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:35:25Z",
+  "draft": true,
+  "tag": "N16-clean-1-extra"
+ },
+ {
+  "assets": [
+   {
+    "id": 821967249,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N16-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821966211,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N14-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821966614,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N13-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821966055,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N13-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821998712,
+    "name": "other.bin",
+    "size": 47,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:44:19Z",
+  "draft": true,
+  "tag": "N12-tamper-1-tools"
+ },
+ {
+  "assets": [
+   {
+    "id": 821998370,
+    "name": "other.bin",
+    "size": 47,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:44:12Z",
+  "draft": true,
+  "tag": "N12-clean-1-tools"
+ },
+ {
+  "assets": [
+   {
+    "id": 821998304,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N12-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821965188,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N11-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821964320,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N11-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821963472,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N10-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821963491,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N10-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821950767,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N1-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821950311,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "N1-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821980783,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "B9-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821979740,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "B8-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821979240,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "B7-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821977940,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "B3-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821984275,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "B12-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821983767,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "B11-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821982204,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "B10-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821997249,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "A9-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821996727,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "A9-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821996357,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "A8-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821995808,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "A8-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821995715,
+    "name": "firmware.bin",
+    "size": 66,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "A7-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821994904,
+    "name": "firmware.bin",
+    "size": 57,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "A7-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821993833,
+    "name": "other.bin",
+    "size": 56,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "A6-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821992962,
+    "name": "other.bin",
+    "size": 47,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "A6-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821992617,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "A4c-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821991702,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "A4b-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821991200,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "A4b-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821990083,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "A4a-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821989563,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "A4a-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821989272,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "A3-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821988453,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "A3-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821988554,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "A2-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821987208,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "A2-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821986711,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "A1b-clean-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821985989,
+    "name": "firmware.bin",
+    "size": 59,
+    "tampered": true
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "A1a-tamper-1"
+ },
+ {
+  "assets": [
+   {
+    "id": 821985678,
+    "name": "firmware.bin",
+    "size": 50,
+    "tampered": false
+   }
+  ],
+  "created": "2026-12-02T11:12:24Z",
+  "draft": true,
+  "tag": "A1a-clean-1"
+ }
+]

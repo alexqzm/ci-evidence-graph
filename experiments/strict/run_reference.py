@@ -19,6 +19,9 @@
   prepare  собрать тестовый репозиторий и тестовые ключи подписи в рабочем каталоге;
   publish  создать репозиторий на GitHub, отправить его, записать переменную RELEASE_SIGNING_KEY;
   tags     отправить теги по одному (не больше трёх тегов за раз GitHub не обрабатывает), запустить N14 вручную;
+  bundle   вместо tags: создать и подписать теги локально, записать пакет и сценарий push_tags.sh, который
+           отправляет их по одному из любого клона тестового репозитория (если отправлять теги отсюда нельзя);
+  dispatch запустить N14 с skip_verify = true, когда тег dispatch-N14-tamper-* уже на GitHub (после bundle);
   wait     дождаться завершения запусков;
   collect  собрать запуски и выпуски, вынести эталон: experiments/strict/reference/ и столбец «эталон» в cases.tsv;
   all      prepare, publish, tags, wait, collect.
@@ -462,20 +465,33 @@ def plan_refs(c: dict, attempt: int) -> list:
     return out
 
 
-def cmd_tags(a) -> int:
-    st = load_state(a)
-    if "prepared" not in st:
-        raise Fail("сначала выполните prepare и publish")
-    if "published" not in st and not DRY:
-        raise Fail("сначала выполните publish")
-    _preflight(a)
-    repo, home = a.dir / "repo", a.dir / "gnupg"
+def _check_main(repo: Path) -> str:
     head = git(repo, "rev-parse", "HEAD").stdout.strip()
     if not DRY:
-        git(repo, "fetch", "-q", "origin", "main", net=True)
-        if git(repo, "rev-parse", "origin/main").stdout.strip() != head:
+        remote = git(repo, "ls-remote", "origin", "refs/heads/main", net=True).stdout.split()
+        if not remote or remote[0] != head:
             raise Fail("ветка main на GitHub не совпадает с тестовым репозиторием: выполните publish")
-    env = {**os.environ, "GNUPGHOME": str(home)}
+    return head
+
+
+def _make_tag(a, st: dict, repo: Path, c: dict, v: str, ref: str, signer: str, head: str, attempt: int) -> dict:
+    """Создать тег локально (при --dry-run только напечатать команду); вернуть запись для state.json."""
+    if git(repo, "rev-parse", "-q", "--verify", f"refs/tags/{ref}", check=False).returncode == 0:
+        raise Fail(f"тег {ref} уже есть: укажите другую попытку (--attempt)")
+    commit = head
+    if c["id"] == "A8" and v == "tamper":
+        commit = "<коммит нарушителя>" if DRY else _a8_commit(a, repo, head, st)
+    msg = f"{c['id']} {v} (попытка {attempt})"
+    if signer:                   # при --dry-run теги не создаются, команды только печатаются
+        git(repo, "-c", f"user.signingkey={st['keys'][signer]['fpr']}", "tag", "-s", "-m", msg, ref, commit,
+            env={**os.environ, "GNUPGHOME": str(a.dir / "gnupg")}, net=True)
+    else:
+        git(repo, "tag", "-a", "-m", msg, ref, commit, net=True)
+    return {"case": c["id"], "variant": v, "attempt": attempt, "ref": ref, "commit": commit,
+            "signed": signer, "time": now(), "dispatch": False}
+
+
+def _todo(a, st: dict) -> list:
     todo = []                    # (случай, попытка, варианты)
     for c in run_cases(a.only):
         if a.resume:             # продолжить прерванную отправку: случаи без пары тегов последней попытки
@@ -486,6 +502,19 @@ def cmd_tags(a) -> int:
             todo.append((c, last or 1, {"clean", "tamper"} - sent))
         else:
             todo.append((c, a.attempt or _next_attempt(st, c["id"]), {"clean", "tamper"}))
+    return todo
+
+
+def cmd_tags(a) -> int:
+    st = load_state(a)
+    if "prepared" not in st:
+        raise Fail("сначала выполните prepare и publish")
+    if "published" not in st and not DRY:
+        raise Fail("сначала выполните publish")
+    _preflight(a)
+    repo = a.dir / "repo"
+    head = _check_main(repo)
+    todo = _todo(a, st)
     total = sum(len(v) for _, _, v in todo)
     print(f"тегов к отправке: {total}, пауза {a.pause} с, ориентировочно {total * a.pause // 60 + 1} мин")
     k = 0
@@ -494,20 +523,8 @@ def cmd_tags(a) -> int:
             if v not in variants:
                 continue
             k += 1
-            if git(repo, "rev-parse", "-q", "--verify", f"refs/tags/{ref}", check=False).returncode == 0:
-                raise Fail(f"тег {ref} уже есть: укажите другую попытку (--attempt)")
-            commit = head
-            if c["id"] == "A8" and v == "tamper":
-                commit = "<коммит нарушителя>" if DRY else _a8_commit(a, repo, head, st)
-            msg = f"{c['id']} {v} (попытка {attempt})"
-            if signer:              # при --dry-run теги не создаются, команды только печатаются
-                git(repo, "-c", f"user.signingkey={st['keys'][signer]['fpr']}", "tag", "-s", "-m", msg, ref, commit,
-                    env=env, net=True)
-            else:
-                git(repo, "tag", "-a", "-m", msg, ref, commit, net=True)
+            entry = _make_tag(a, st, repo, c, v, ref, signer, head, attempt)
             git(repo, "push", "-q", "origin", f"refs/tags/{ref}", net=True)
-            entry = {"case": c["id"], "variant": v, "attempt": attempt, "ref": ref, "commit": commit,
-                     "signed": signer, "time": now(), "dispatch": False}
             if c["id"] in DISPATCH and v == "tamper":
                 if not DRY:
                     time.sleep(5)
@@ -523,6 +540,107 @@ def cmd_tags(a) -> int:
                 st["refs"].append(entry)
                 save_state(a, st)
                 time.sleep(a.pause)
+    return 0
+
+
+PUSH_SCRIPT = r"""#!/usr/bin/env bash
+# Отправка тегов эталонных запусков строгого детектора ci-evidence-graph в @@REPO@@.
+# Теги созданы и подписаны тестовыми ключами заранее (experiments/strict/run_reference.py bundle) и лежат
+# в пакете ниже; сценарий только отправляет их по одному: GitHub не создаёт событий, если за одну отправку
+# пришло больше трёх тегов. Уже отправленные теги пропускаются, поэтому сценарий можно запускать повторно.
+# Запуск из клона @@REPO@@ (например, в Codespaces): bash push_tags.sh; пауза между тегами: PAUSE=6 bash push_tags.sh
+PAUSE="${PAUSE:-@@PAUSE@@}"
+top=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "Запустите в клоне репозитория @@REPO@@"; exit 1; }
+cd "$top" || exit 1
+case "$(git remote get-url origin 2>/dev/null)" in
+  *@@REPO@@*) ;;
+  *) echo "Запустите в клоне репозитория @@REPO@@"; exit 1 ;;
+esac
+git cat-file -e "@@BASE@@^{commit}" 2>/dev/null || git fetch -q origin main
+tmp=$(mktemp -d)
+base64 -d > "$tmp/tags.bundle" <<'BUNDLE'
+@@BUNDLE@@
+BUNDLE
+git fetch -q "$tmp/tags.bundle" 'refs/tags/*:refs/tags/*' || { echo "Не удалось прочитать пакет тегов"; exit 1; }
+TAGS=(
+@@TAGS@@
+)
+n=${#TAGS[@]}; k=0; failed=""
+echo "Тегов: $n, пауза $PAUSE с, около $(( n * (PAUSE + 3) / 60 + 1 )) мин. Не закрывайте окно до строки «Готово»."
+for t in "${TAGS[@]}"; do
+  k=$((k + 1))
+  if git ls-remote --exit-code origin "refs/tags/$t" >/dev/null 2>&1; then
+    echo "[$k/$n] $t уже на GitHub"; continue
+  fi
+  if git push -q origin "refs/tags/$t"; then echo "[$k/$n] $t"; else echo "[$k/$n] $t НЕ ОТПРАВЛЕН"; failed="$failed $t"; fi
+  sleep "$PAUSE"
+done
+rm -rf "$tmp"
+if [ -z "$failed" ]; then
+  echo "Готово: все $n тегов на GitHub."
+else
+  echo "Не отправлены:$failed. Запустите сценарий ещё раз: отправленные теги он пропустит."
+fi
+"""
+
+
+def cmd_bundle(a) -> int:
+    """Создать и подписать теги локально, записать пакет и сценарий их отправки по одному."""
+    st = load_state(a)
+    if "published" not in st:
+        raise Fail("сначала выполните prepare и publish")
+    repo = a.dir / "repo"
+    head = _check_main(repo)
+    todo = _todo(a, st)
+    entries = []
+    for c, attempt, variants in todo:
+        for v, ref, signer in plan_refs(c, attempt):
+            if v in variants:
+                entries.append(_make_tag(a, st, repo, c, v, ref, signer, head, attempt))
+    if DRY or not entries:
+        print(f"тегов: {len(entries)}")
+        return 0
+    # теги, которым нужна переменная RELEASE_SIGNING_KEY, отправляются последними
+    late = {c["id"] for c in mc.CASES if mc.SIGNED_TAG in c["files"][mc.WF]}
+    entries.sort(key=lambda e: e["case"] in late)
+    for e in entries:
+        e["via"] = "пакет"
+        if e["case"] in DISPATCH and e["variant"] == "tamper":
+            e["dispatch"] = "ожидает"
+    bundle = a.dir / "strict-tags.bundle"
+    git(repo, "bundle", "create", str(bundle), f"^{head}", *[f"refs/tags/{e['ref']}" for e in entries])
+    import base64
+    b64 = base64.encodebytes(bundle.read_bytes()).decode("ascii").strip()
+    text = (PUSH_SCRIPT.replace("@@REPO@@", a.repo).replace("@@PAUSE@@", str(a.pause)).replace("@@BASE@@", head)
+            .replace("@@BUNDLE@@", b64).replace("@@TAGS@@", "\n".join(f"  {e['ref']}" for e in entries)))
+    script = a.dir / "push_tags.sh"
+    with open(script, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+    st["refs"] += entries
+    st["bundle"] = {"time": now(), "tags": len(entries), "base": head, "script": str(script)}
+    save_state(a, st)
+    print(f"тегов в пакете: {len(entries)}; сценарий отправки: {script} ({script.stat().st_size // 1024} КБ)")
+    return 0
+
+
+def cmd_dispatch(a) -> int:
+    """Запустить N14 с skip_verify = true на уже отправленном теге (после bundle и push_tags.sh)."""
+    st = load_state(a)
+    todo = [r for r in st["refs"] if r.get("dispatch") in ("ожидает", "вручную")]
+    for r in todo:
+        repo = a.dir / "repo"
+        if not DRY and not git(repo, "ls-remote", "origin", f"refs/tags/{r['ref']}", net=True).stdout.strip():
+            print(f"тега {r['ref']} ещё нет на GitHub")
+            continue
+        p = gh("workflow", "run", f"{r['case']}.yml", "--repo", a.repo, "--ref", r["ref"], "-f", "skip_verify=true",
+               check=False)
+        if p.returncode == 0:
+            r["dispatch"], r["dispatch_time"] = "запущен", now()
+            print(f"{r['case']}: workflow_dispatch skip_verify=true на {r['ref']}")
+        else:
+            print(f"{r['case']}: запустить не удалось ({(p.stderr or '').strip()[:200]})")
+    if not DRY:
+        save_state(a, st)
     return 0
 
 
@@ -751,6 +869,8 @@ def cmd_collect(a) -> int:
     (REF_DIR / "releases.json").write_text(json.dumps(releases, ensure_ascii=False, indent=1), encoding="utf-8")
     pub_state = {k: v for k, v in st.items() if k != "keys"}
     pub_state["keys"] = {k: {"fpr": v["fpr"]} for k, v in st.get("keys", {}).items()}
+    if "bundle" in pub_state:     # без локальных путей рабочего каталога
+        pub_state["bundle"] = {**pub_state["bundle"], "script": Path(pub_state["bundle"]["script"]).name}
     (REF_DIR / "state.json").write_text(json.dumps(pub_state, ensure_ascii=False, indent=1), encoding="utf-8")
     head = ["номер", "группа", "ребро", "тег без порчи", "опубликовано без порчи", "тег с порчей",
             "опубликовано с порчей (* --- испорченный файл, ? --- не прочитан)", "эталон", "основание", "детектор", "сравнение"]
@@ -813,7 +933,8 @@ def cmd_all(a) -> int:
 def main(argv=None) -> int:
     global DRY
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("command", choices=["check", "prepare", "publish", "tags", "wait", "collect", "all"])
+    ap.add_argument("command", choices=["check", "prepare", "publish", "tags", "bundle", "dispatch", "wait", "collect",
+                                        "all"])
     ap.add_argument("--repo", help="тестовый репозиторий на GitHub: OWNER/NAME (будет создан публичным)")
     ap.add_argument("--dir", type=Path, default=None,
                     help="рабочий каталог (по умолчанию ../<NAME>-work рядом с репозиторием ci-evidence-graph)")
@@ -833,15 +954,15 @@ def main(argv=None) -> int:
         if not a.repo or not re.fullmatch(r"[\w.-]+/[\w.-]+", a.repo):
             ap.error("укажите --repo OWNER/NAME")
         a.dir = (a.dir or ROOT.parent / f"{a.repo.split('/')[1]}-work").resolve()
-    cmds = {"check": cmd_check, "prepare": cmd_prepare, "publish": cmd_publish, "tags": cmd_tags,
-            "wait": cmd_wait, "collect": cmd_collect, "all": cmd_all}
+    cmds = {"check": cmd_check, "prepare": cmd_prepare, "publish": cmd_publish, "tags": cmd_tags, "bundle": cmd_bundle,
+            "dispatch": cmd_dispatch, "wait": cmd_wait, "collect": cmd_collect, "all": cmd_all}
     try:
         return cmds[a.command](a)
     except Fail as e:
         print(f"ОШИБКА: {e}", file=sys.stderr)
         return 2
     finally:
-        if a.command in ("prepare", "tags", "all") and a.dir and (a.dir / "gnupg").exists() and shutil.which("gpgconf"):
+        if a.command in ("prepare", "tags", "bundle", "all") and a.dir and (a.dir / "gnupg").exists() and shutil.which("gpgconf"):
             subprocess.run(["gpgconf", "--kill", "gpg-agent"], env={**os.environ, "GNUPGHOME": str(a.dir / "gnupg")},
                            capture_output=True)
 

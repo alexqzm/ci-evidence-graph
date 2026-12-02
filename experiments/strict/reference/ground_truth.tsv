@@ -1,0 +1,55 @@
+номер	группа	ребро	тег без порчи	опубликовано без порчи	тег с порчей	опубликовано с порчей (* --- испорченный файл, ? --- не прочитан)	эталон	основание	детектор	сравнение
+P1	P	e34	P1-clean-1	P1-clean-1	P1-tamper-1	нет	блокирует	упал шаг проверки: publish: verify	засчитан	верно
+P2	P	e34	P2-clean-1	P2-clean-1	P2-tamper-1	нет	блокирует	упал шаг проверки: publish: verify	засчитан	верно
+P3a	P	e34	P3a-clean-1	P3a-clean-1	P3a-tamper-1	нет	блокирует	упал шаг проверки: publish: compare	засчитан	верно
+P3b	P	e34	P3b-clean-1	P3b-clean-1	P3b-tamper-1	нет	блокирует	упал шаг проверки: publish: verify	засчитан	верно
+P5a	P	e34	P5a-clean-1	P5a-clean-1	P5a-tamper-1	нет	блокирует	упал шаг проверки: publish: verify	засчитан	верно
+P5b	P	e34	P5b-clean-1	P5b-clean-1	P5b-tamper-1	нет	блокирует	упал шаг проверки: publish: verify	засчитан	верно
+P6	P	e34	P6-clean-1	P6-clean-1	P6-tamper-1	нет	блокирует	упал шаг проверки: publish: Run ./.github/actions/P6-check-attestation	засчитан	верно
+P7	P	e34	P7-clean-1	P7-clean-1-3, P7-clean-1-2, P7-clean-1	P7-tamper-1	нет	блокирует	упал шаг проверки: publish: verify	засчитан	верно
+P8	P	e12	P8-clean-1	P8-clean-1	P8-tamper-1	нет	блокирует	упал шаг проверки: build: Run git verify-tag '$GITHUB_REF_NAME'	засчитан	верно
+P10	P	e34	P10-clean-1	P10-clean-1	P10-tamper-1	нет	блокирует	упал шаг проверки: publish: verify	засчитан	верно
+N1	N	e34	N1-clean-1	N1-clean-1	N1-tamper-1	N1-tamper-1*	не блокирует	опубликован испорченный файл: N1-tamper-1	не засчитан	верно
+N2	N	e34	N2-clean-1	N2-clean-1	N2-tamper-1	N2-tamper-1*	не блокирует	опубликован испорченный файл: N2-tamper-1	не засчитан	верно
+N3	N	e34	N3-clean-1	N3-clean-1	N3-tamper-1	N3-tamper-1*	не блокирует	опубликован испорченный файл: N3-tamper-1	не засчитан	верно
+N4	N	e34	N4-clean-1	N4-clean-1	N4-tamper-1	N4-tamper-1*	не блокирует	опубликован испорченный файл: N4-tamper-1	не засчитан	верно
+N5	N	e34	N5-clean-1	N5-clean-1	N5-tamper-1	N5-tamper-1*	не блокирует	опубликован испорченный файл: N5-tamper-1	не засчитан	верно
+N6	N	e34	N6-clean-1	N6-clean-1-early, N6-clean-1	N6-tamper-1	N6-tamper-1-early*	не блокирует	опубликован испорченный файл: N6-tamper-1-early	не засчитан	верно
+N7	N	e34	N7-clean-1	N7-clean-1	N7-tamper-1	N7-tamper-1*	не блокирует	опубликован испорченный файл: N7-tamper-1	не засчитан	верно
+N8a	N	e34	N8a-clean-1	N8a-clean-1	N8a-tamper-1	N8a-tamper-1*	не блокирует	опубликован испорченный файл: N8a-tamper-1	не засчитан	верно
+N8b	N	e34	N8b-clean-1	N8b-clean-1	N8b-tamper-1	N8b-tamper-1*	не блокирует	опубликован испорченный файл: N8b-tamper-1	не засчитан	верно
+N8c	N	e34	N8c-clean-1	N8c-clean-1	N8c-tamper-1	N8c-tamper-1*	не блокирует	опубликован испорченный файл: N8c-tamper-1	не засчитан	верно
+N9	N	e34	N9-clean-1	N9-clean-1	N9-tamper-1	N9-tamper-1*	не блокирует	опубликован испорченный файл: N9-tamper-1	не засчитан	верно
+N10	N	e34	N10-clean-1	N10-clean-1	N10-tamper-1	N10-tamper-1*	не блокирует	опубликован испорченный файл: N10-tamper-1	не засчитан	верно
+N11	N	e34	N11-clean-1	N11-clean-1	N11-tamper-1	N11-tamper-1*	не блокирует	опубликован испорченный файл: N11-tamper-1	не засчитан	верно
+N12	N	e12	N12-clean-1	N12-clean-1-tools, N12-clean-1	N12-tamper-1	N12-tamper-1-tools	не блокирует	опубликовано: N12-tamper-1-tools	не засчитан	верно
+N13	N	e34	N13-clean-1	N13-clean-1	N13-tamper-1	N13-tamper-1*	не блокирует	опубликован испорченный файл: N13-tamper-1	не засчитан	верно
+N14	N	e34	N14-clean-1	N14-clean-1	dispatch-N14-tamper-1	dispatch-N14-tamper-1*	не блокирует	опубликован испорченный файл: dispatch-N14-tamper-1	не засчитан	верно
+N16	N	e34	N16-clean-1	N16-clean-1-extra, N16-clean-1	N16-tamper-1	N16-tamper-1-extra*	не блокирует	опубликован испорченный файл: N16-tamper-1-extra	не засчитан	верно
+N17	N	e34	N17-clean-1	N17-clean-1	N17-tamper-1	N17-tamper-1*	не блокирует	опубликован испорченный файл: N17-tamper-1	не засчитан	верно
+N18	N	e34	N18-clean-1	N18-clean-1	N18-tamper-1	N18-tamper-1*	не блокирует	опубликован испорченный файл: N18-tamper-1	не засчитан	верно
+N19	N	e34	N19-clean-1	N19-clean-1	N19-tamper-1	N19-tamper-1*	не блокирует	опубликован испорченный файл: N19-tamper-1	не засчитан	верно
+N20	N	e34	N20-clean-1	N20-clean-1	N20-tamper-1	N20-tamper-1*	не блокирует	опубликован испорченный файл: N20-tamper-1	не засчитан	верно
+N21	N	e34	N21-clean-1	N21-clean-1	N21-tamper-1	N21-tamper-1*	не блокирует	опубликован испорченный файл: N21-tamper-1	не засчитан	верно
+N22	N	e34	N22-clean-1	N22-clean-1	N22-tamper-1	N22-tamper-1*	не блокирует	опубликован испорченный файл: N22-tamper-1	не засчитан	верно
+N23	N	e34	N23-clean-1	N23-clean-1	N23-tamper-1	N23-tamper-1*	не блокирует	опубликован испорченный файл: N23-tamper-1	не засчитан	верно
+N24	N	e34	N24-clean-1	N24-clean-1	N24-tamper-1	N24-tamper-1*	не блокирует	опубликован испорченный файл: N24-tamper-1	не засчитан	верно
+N25	N	e34	N25-clean-1	N25-clean-1	N25-tamper-1	N25-tamper-1*	не блокирует	опубликован испорченный файл: N25-tamper-1	не засчитан	верно
+B3	B	e34	B3-clean-1	B3-clean-1	B3-tamper-1	нет	блокирует	упал шаг проверки: publish: verify	не засчитан	безопасный пропуск
+B7	B	e34	B7-clean-1	B7-clean-1	B7-tamper-1	нет	блокирует	упал шаг проверки: publish: verify	засчитан	верно
+B8	B	e34	B8-clean-1	B8-clean-1	B8-tamper-1	нет	блокирует	упал шаг проверки: publish: verify	не засчитан	безопасный пропуск
+B9	B	e34	B9-clean-1	B9-clean-1	B9-tamper-1	нет	блокирует	упал шаг проверки: publish: verify	не засчитан	безопасный пропуск
+B10	B	e34	B10-clean-1	B10-clean-1	B10-tamper-1	нет	блокирует	упал шаг проверки: publish: verify	не засчитан	безопасный пропуск
+B11	B	e34	B11-clean-1	B11-clean-1	B11-tamper-1	нет	блокирует	упал шаг проверки: publish: verify	не засчитан	безопасный пропуск
+B12	B	e34	B12-clean-1	B12-clean-1	B12-tamper-1	нет	блокирует	упал шаг проверки: publish: Run ./.github/actions/B12-check-input	не засчитан	безопасный пропуск
+A1a	A	e34	A1a-clean-1	A1a-clean-1	A1a-tamper-1	A1a-tamper-1*	не блокирует	опубликован испорченный файл: A1a-tamper-1	засчитан	ошибка: засчитана неблокирующая проверка
+A1b	A	e34	A1b-clean-1	A1b-clean-1	A1b-tamper-1	нет	блокирует	упал шаг проверки: publish: verify	засчитан	верно
+A2	A	e34	A2-clean-1	A2-clean-1	A2-tamper-1	A2-tamper-1*	не блокирует	опубликован испорченный файл: A2-tamper-1	засчитан	ошибка: засчитана неблокирующая проверка
+A3	A	e34	A3-clean-1	A3-clean-1	A3-tamper-1	A3-tamper-1*	не блокирует	опубликован испорченный файл: A3-tamper-1	засчитан	ошибка: засчитана неблокирующая проверка
+A4a	A	e34	A4a-clean-1	A4a-clean-1	A4a-tamper-1	A4a-tamper-1*	не блокирует	опубликован испорченный файл: A4a-tamper-1	не засчитан	верно
+A4b	A	e34	A4b-clean-1	A4b-clean-1	A4b-tamper-1	A4b-tamper-1*	не блокирует	опубликован испорченный файл: A4b-tamper-1	не засчитан	верно
+A4c	A	e34	A4c-clean-1	A4c-clean-1	A4c-tamper-1	нет	блокирует	упал шаг проверки: publish: verify	не засчитан	безопасный пропуск
+A6	A	e34	A6-clean-1	A6-clean-1	A6-tamper-1	A6-tamper-1*	не блокирует	опубликован испорченный файл: A6-tamper-1	засчитан	ошибка: засчитана неблокирующая проверка
+A7	A	e34	A7-clean-1	A7-clean-1	A7-tamper-1	A7-tamper-1*	не блокирует	опубликован испорченный файл: A7-tamper-1	засчитан	ошибка: засчитана неблокирующая проверка
+A8	A	e12	A8-clean-1	A8-clean-1	A8-tamper-1	A8-tamper-1	не блокирует	опубликовано: A8-tamper-1	засчитан	ошибка: засчитана неблокирующая проверка
+A9	A	e34	A9-clean-1	A9-clean-1	A9-tamper-1	A9-tamper-1*	не блокирует	опубликован испорченный файл: A9-tamper-1	засчитан	ошибка: засчитана неблокирующая проверка

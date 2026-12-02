@@ -65,6 +65,13 @@ class JobFacts:
     source_verify_strict: set = field(default_factory=set)
     first_check_step: int = 10 ** 6       # номер первого шага строгой сверки или сравнения
     first_publish_step: int = 10 ** 6     # номер первого шага публикации
+    publish_unguarded: bool = False       # шаг публикации может выполниться после проваленного шага (always() и др.)
+    first_download_step: int = 10 ** 6    # первая загрузка артефакта из хранилища запуска
+    first_build_step: int = 10 ** 6       # первый шаг сборки
+    verify_bound_step: int = 10 ** 6      # первая строгая сверка с эталоном вне хранилища артефактов запуска
+    bound_output_ids: set = field(default_factory=set)   # задачи, с дайджестами из выходных значений которых сверяют
+    compare_strict_step: int = 10 ** 6    # первое строгое сравнение файлов (cmp, diffoscope, diff -r, -q)
+    compare_cmd: bool = False             # команда сравнения файлов (без sha256sum -c)
     device_sign: bool = False             # подпись образа ключом загрузчика или агента обновления
     s42_explicit: bool = False            # подпись пакета явной командой или действием, а не только ключ в секретах
     cache_save: bool = False              # задача может записать кэш
@@ -90,6 +97,13 @@ def _job_text(j: Job) -> str:
         parts += [f"{k}={v}" for k, v in (s.env or {}).items()]
         parts += [f"{k}={v}" for k, v in (s.with_ or {}).items()]
     return "\n".join(parts).replace("\\\n", " ")
+
+
+def _digest_output_refs(s, j: Job) -> set:
+    """Задачи, дайджест из выходных значений которых использует шаг сверки (в команде или окружении шага, задачи)."""
+    text = "\n".join([s.run or ""] + [str(v) for v in (s.env or {}).values()] +
+                      [str(v) for v in (j.job_env or {}).values()])
+    return {m.group(1) for m in rules.DIGEST_OUTPUT_REF.finditer(text)}
 
 
 def job_facts(j: Job) -> JobFacts:
@@ -137,6 +151,7 @@ def job_facts(j: Job) -> JobFacts:
                 f.evidence.add("s41")
             if r.name.startswith(rules.BUILD_ACTIONS):
                 f.build = True
+                f.first_build_step = min(f.first_build_step, i)
             if rules.PUBLISH_DOCS_ACTIONS.match(r.name):
                 f.docs_publish = True
             for ch, ax, _ in rules.CHANNELS:
@@ -145,12 +160,14 @@ def job_facts(j: Job) -> JobFacts:
                         continue
                     f.channels.add(ch)
                     f.first_publish_step = min(f.first_publish_step, i)
+                    f.publish_unguarded |= not rules.implies_success(s.if_)
             if r.name.startswith("actions/upload-artifact"):
                 f.uploads.append(str(s.with_.get("name", "artifact")))
             if r.name.startswith("actions/download-artifact") or r.name.startswith("dawidd6/action-download-artifact"):
                 if s.with_.get("run-id") or s.with_.get("run_id") or r.name.startswith("dawidd6/"):
                     f.cross_run_download = True
                 f.downloads_art.append(str(s.with_.get("name") or s.with_.get("pattern") or "*"))
+                f.first_download_step = min(f.first_download_step, i)
             if r.name.startswith(rules.CACHE_ACTIONS) or (r.name.startswith(rules.SETUP_WITH_CACHE) and
                                                          (s.with_.get("cache") not in (None, False, "false", "")
                                                           or r.name.startswith(("swatinem/", "hendrikmuhs/", "mozilla-actions/")))):
@@ -171,6 +188,7 @@ def job_facts(j: Job) -> JobFacts:
                 if strict:
                     f.verify_strict = True
                     f.first_check_step = min(f.first_check_step, i)
+                    f.verify_bound_step = min(f.verify_bound_step, i)      # проверка аттестации SLSA
         if s.run:
             run = s.run.replace("\\\n", " ")
             for code, rx in rules.RUN_EVIDENCE:
@@ -188,10 +206,12 @@ def job_facts(j: Job) -> JobFacts:
                         f.source_verify_strict.add(code)
             if rules.BUILD_RUN.search(run):
                 f.build = True
+                f.first_build_step = min(f.first_build_step, i)
             for ch, _, rx in rules.CHANNELS:
                 if rx.search(run):
                     f.channels.add(ch)
                     f.first_publish_step = min(f.first_publish_step, i)
+                    f.publish_unguarded |= not rules.implies_success(s.if_)
             checksum_here = bool(rules.CHECKSUM.search(run))
             for m in rules.DOWNLOAD.finditer(run):
                 url = re.search(r"https?://[^\s'\"|;&)]+", m.group(0)).group(0)
@@ -214,11 +234,22 @@ def job_facts(j: Job) -> JobFacts:
                 if strict and _strict_line(rules.VERIFY_RUN, run):
                     f.verify_strict = True
                     f.first_check_step = min(f.first_check_step, i)
+                # эталон вне хранилища артефактов: аттестация или подпись; контрольная сумма - из выходных значений
+                if strict and _strict_line(rules.VERIFY_SIG_RUN, run):
+                    f.verify_bound_step = min(f.verify_bound_step, i)
+                elif strict and _strict_line(rules.VERIFY_DIGEST_RUN, run):
+                    refs = _digest_output_refs(s, j)
+                    if refs:
+                        f.bound_output_ids |= refs
+                        f.verify_bound_step = min(f.verify_bound_step, i)
             if rules.COMPARE_RUN.search(run):
                 f.compare = True
-                if strict and _strict_line(rules.COMPARE_RUN, run):
+            if rules.COMPARE_STRICT_RUN.search(run):
+                f.compare_cmd = True
+                if strict and _strict_line(rules.COMPARE_STRICT_RUN, run):
                     f.compare_strict = True
                     f.first_check_step = min(f.first_check_step, i)
+                    f.compare_strict_step = min(f.compare_strict_step, i)
             f.injection += len(rules.INJECTION.findall(run))
     # публикация ПО: выпуск, хранилище, реестр пакетов; документация и отчёты исключаются
     step_names = " ".join(st.name for st in j.steps)
@@ -444,22 +475,34 @@ def analyze_repo(name: str, workflows: list[Workflow]) -> RepoResult:
             if code in facts[j.key].evidence and code not in evidence:
                 add(code, j.key)
                 evidence[code]["outside_lineage"] = True
-    # s23: потребитель сравнивает результаты двух задач сборки
+    # s23: потребитель сравнивает результаты двух задач сборки или пересобирает и сравнивает с загруженным
     cache_poison = _cache_poisoning(wfs, facts)
+
+    def build_sources(k: str) -> list:
+        """Задачи сборки того же запуска, артефакты которых загружает задача k (кроме самой k)."""
+        out = set()
+        for pat in facts[k].downloads_art:
+            for (wf, n), ks in producers.items():
+                if wf == _run(by_key[k]) and _match_artifact(pat, [n]):
+                    out |= {x for x in ks if facts[x].build and x != k}
+        return sorted(out)
+
+    def dependence(group: list) -> list:
+        """Общие незакреплённые входы (кроме действий платформы) и кэш, доступный недоверенным запускам."""
+        shared = _shared_unpinned([facts[x] for x in group])
+        if all(facts[x].cache for x in group) and cache_poison:
+            shared.append("общий кэш, доступный на запись недоверенным запускам")
+        return shared
+
     s23_consumers = {}                      # задача сравнения -> признак независимости
     for k in lineage:
         f = facts[k]
         if not f.compare:
             continue
-        srcs = set()
-        for pat in f.downloads_art:
-            for (wf, n), ks in producers.items():
-                if wf == _run(by_key[k]) and _match_artifact(pat, [n]):
-                    srcs |= {x for x in ks if facts[x].build}
-        if len(srcs) >= 2:
-            shared = _shared_unpinned([facts[x] for x in srcs])
-            if all(facts[x].cache for x in srcs) and cache_poison:
-                shared.append("общий кэш, доступный на запись недоверенным запускам")
+        srcs = build_sources(k)
+        group = srcs if len(srcs) >= 2 else ([k] + srcs if f.build and f.compare_cmd and srcs else None)
+        if group:
+            shared = dependence(group)
             add("s23", k, ("; ".join(shared)) if shared else None)
             s23_consumers[k] = not shared
         if f.build and ("reprotest" in f.text or "diffoscope" in f.text):
@@ -482,28 +525,40 @@ def analyze_repo(name: str, workflows: list[Workflow]) -> RepoResult:
     # строгое засчитывание контроля и свёртка детального графа: класс ребра профиля - наибольший по путям H
     pubs = [k for k in targets if k in lineage]
 
-    def covered(p: str, kinds: set, independent_only: bool) -> bool:
-        """Перед публикацией p результат из хранилища проверяется блокирующей проверкой нужного вида."""
-        for a in [p] + ancestors(p):
-            if a not in lineage:
-                continue
-            f = facts[a]
-            if not f.downloads_art:
-                continue
-            dep_cmp = a in s23_consumers and not s23_consumers[a] and independent_only   # зависимое сравнение
-            ok = ("cmp" in kinds and a in s23_consumers and f.compare_strict and not dep_cmp) or \
-                 ("ver" in kinds and (f.verify_strict or (f.compare_strict and not dep_cmp)))
-            if not ok or (a == p and not f.first_check_step < f.first_publish_step):
-                continue
-            return True
-        return False
+    def job_control(p: str, independent_only: bool) -> int:
+        """Признак C ребра «хранилище артефактов -> задача публикации p» (строгий детектор).
+        Засчитывается только проверка в самой задаче публикации: после загрузки артефакта, до первого шага
+        публикации, и ни один шаг публикации не может выполниться после её провала. Эталон проверки не должен
+        проходить через хранилище артефактов запуска: его может заменить любая задача запуска.
+        C = 1: сверка с дайджестом из выходных значений задачи сборки или проверка аттестации либо подписи;
+        C = 2: сравнение с независимой сборкой, минующей хранилище (пересборка в задаче публикации), либо
+               сравнение результатов двух независимых сборок, сверенных с дайджестами из их выходных значений;
+        сравнение зависимых сборок (общий незакреплённый вход, кроме действий платформы, или кэш) даёт не больше
+        C = 1, а в варианте только независимых свидетельств не засчитывается."""
+        f = facts[p]
+        if not f.downloads_art or f.publish_unguarded:
+            return 0
+        dl, pub = f.first_download_step, f.first_publish_step
+        c = 1 if dl < f.verify_bound_step < pub else 0
+        if dl < f.compare_strict_step < pub:
+            srcs = build_sources(p)
+            group = None
+            if f.build and f.first_build_step < f.compare_strict_step and srcs:
+                group = [p] + srcs                              # пересборка в задаче публикации
+            else:
+                bound = [x for x in srcs if by_key[x].id in f.bound_output_ids]
+                if len(bound) >= 2:
+                    group = bound                               # две сборки, сверенные с дайджестами
+            if group:
+                if not dependence(group):
+                    c = 2
+                elif not independent_only:
+                    c = max(c, 1)
+        return c
 
     def controls(independent_only: bool) -> dict:
-        c34 = 0
-        if pubs and all(covered(p, {"cmp"}, independent_only) for p in pubs):
-            c34 = 2
-        elif pubs and all(covered(p, {"cmp", "ver"}, independent_only) for p in pubs):
-            c34 = 1
+        cs = [job_control(p, independent_only) for p in pubs]
+        c34 = min(cs) if cs else 0
         c12 = 1 if builds and all(facts[b].source_verify_strict for b in builds) else 0
         return {"c12": c12, "c34": c34}
     ctrl, ctrl_ind = controls(False), controls(True)
@@ -552,13 +607,15 @@ def analyze_repo(name: str, workflows: list[Workflow]) -> RepoResult:
         "device_sign_jobs": [k for k in lineage if facts[k].device_sign],
         "untrusted_wfrun_publish": untrusted_wfrun_publish,
         "strict_checks": {"verify": [k for k in lineage if facts[k].verify_strict],
+                          "verify_bound": [k for k in lineage if facts[k].verify_bound_step < 10 ** 6],
                           "compare": [k for k in lineage if facts[k].compare_strict],
                           "source": [k for k in lineage if facts[k].source_verify_strict]},
         "liberal_checks": {"verify": [k for k in lineage if facts[k].verify],
                            "compare": [k for k in lineage if facts[k].compare],
                            "source": [k for k in lineage if facts[k].source_verify]},
     }
-    detailed = _detailed_graph(lineage, facts, by_key, producers, evidence, s23_consumers)
+    ctrl_jobs = {p: job_control(p, False) for p in pubs}
+    detailed = _detailed_graph(lineage, facts, by_key, producers, evidence, ctrl_jobs)
     return RepoResult(name, len(wfs), len(jobs), category, sorted(targets), lineage, builds, evidence, edges,
                       edges_t7, inputs, hygiene, detailed, errors, {"all": ctrl, "independent": ctrl_ind})
 
@@ -566,7 +623,7 @@ def analyze_repo(name: str, workflows: list[Workflow]) -> RepoResult:
 def _shared_unpinned(fs: list) -> list:
     sets = []
     for f in fs:
-        s = {x.raw for x in f.third_party if not x.pinned} | {i for i, p in f.containers if not p} | \
+        s = {x.raw for x in f.third_party if not x.pinned and not x.platform} | {i for i, p in f.containers if not p} | \
             {u for u, ok in f.downloads if not ok} | {u for u, p in f.clones if not p}
         sets.append(s)
     common = set.intersection(*sets) if sets else set()
@@ -584,7 +641,7 @@ def _cache_poisoning(wfs: list, facts: dict) -> bool:
     return False
 
 
-def _detailed_graph(lineage, facts, by_key, producers, evidence, s23_consumers) -> dict:
+def _detailed_graph(lineage, facts, by_key, producers, evidence, ctrl_jobs) -> dict:
     """Детальный граф H: исток, группы внешних входов, задачи, хранилища, выпуск, устройство.
     У ребра признаки T и C и класс T + 2 - C; T = 1 у всех рёбер: и задача, не выполняющая сборку, может передать
     исходный код или его производные дальше по линии, поэтому преобразованием, выявляющим дефект, она не считается.
@@ -620,7 +677,7 @@ def _detailed_graph(lineage, facts, by_key, producers, evidence, s23_consumers) 
                         for x in ks:
                             if x in lineage:
                                 edges.append({"u": x, "v": sid, "t": 1, "c": 0})
-                    c = 2 if (k in s23_consumers and f.compare_strict) else (1 if (f.verify_strict or f.compare_strict) else 0)
+                    c = ctrl_jobs.get(k, 0)     # контроль засчитывается только в задаче публикации
                     edges.append({"u": sid, "v": k, "t": 1, "c": c})
         if f.publish:
             edges.append({"u": k, "v": "REL", "t": 1, "c": 0})

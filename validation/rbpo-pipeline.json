@@ -162,9 +162,8 @@
    "verify": [
     ".github/workflows/selftest.yml:demo-app/verify"
    ],
-   "compare": [
-    ".github/workflows/selftest.yml:demo-app/verify"
-   ],
+   "verify_bound": [],
+   "compare": [],
    "source": []
   },
   "liberal_checks": {
@@ -452,22 +451,22 @@
     "u": "A:.github/workflows/selftest.yml:dist",
     "v": ".github/workflows/selftest.yml:demo-app/verify",
     "t": 1,
-    "c": 2,
-    "class": 1
+    "c": 0,
+    "class": 3
    },
    {
     "u": "A:.github/workflows/selftest.yml:rbpo-part-build",
     "v": ".github/workflows/selftest.yml:demo-app/verify",
     "t": 1,
-    "c": 2,
-    "class": 1
+    "c": 0,
+    "class": 3
    },
    {
     "u": "A:.github/workflows/selftest.yml:rbpo-part-rebuild",
     "v": ".github/workflows/selftest.yml:demo-app/verify",
     "t": 1,
-    "c": 2,
-    "class": 1
+    "c": 0,
+    "class": 3
    }
   ]
  },
@@ -731,7 +730,7 @@
    }
   }
  },
- "seconds": 0.2791,
+ "seconds": 0.0439,
  "workflow_files": 3,
  "steps": 49
 }

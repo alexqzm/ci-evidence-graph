@@ -86,6 +86,67 @@ TRIVIAL_IF = re.compile(r"^\s*(\$\{\{)?\s*(success|always)\(\)\s*(\}\})?\s*$")
 SUPPRESS_LINE = re.compile(r"\|\|\s*(true|:|echo\b|exit\s+0|printf\b)|;\s*true\s*$")
 SET_PLUS_E = re.compile(r"^\s*set\s+\+e\b", re.M)
 
+# Условия шагов и задач. Без функций проверки состояния GitHub добавляет к условию success(): шаг (задача)
+# выполняется только после успеха предыдущих шагов (задач, от которых она зависит). С always(), failure(),
+# cancelled() шаг может выполниться и после проваленной проверки.
+STATUS_FN = re.compile(r"\b(success|always|cancelled|failure)\s*\(\s*\)")
+_STRING = re.compile(r"'(?:[^']|'')*'")
+
+
+def _split_top(expr: str, op: str) -> list:
+    """Разбиение выражения по оператору op («&&» или «||») вне скобок; строки заранее заменены."""
+    parts, depth, start, i = [], 0, 0, 0
+    while i < len(expr):
+        ch = expr[i]
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+        elif depth == 0 and expr.startswith(op, i):
+            parts.append(expr[start:i].strip())
+            i += len(op)
+            start = i
+            continue
+        i += 1
+    parts.append(expr[start:].strip())
+    return parts
+
+
+def _strip_parens(e: str) -> str:
+    """Снимает внешние скобки, охватывающие всё выражение."""
+    e = e.strip()
+    while e.startswith("(") and e.endswith(")"):
+        depth = 0
+        for i, ch in enumerate(e):
+            depth += (ch == "(") - (ch == ")")
+            if depth == 0 and i < len(e) - 1:
+                return e
+        e = e[1:-1].strip()
+    return e
+
+
+def implies_success(cond) -> bool:
+    """Шаг (задача) с условием cond выполняется только после успеха предыдущих: условия нет, в нём нет функций
+    проверки состояния (неявное success()) или success() входит в выражение конъюнктом верхнего уровня.
+    Остальные условия с функциями состояния (always(), failure(), cancelled(), !failure(), «success() || ...»)
+    считаются допускающими выполнение после проваленной проверки: так консервативнее для строгого детектора."""
+    e = str(cond if cond is not None else "").strip()
+    m = re.fullmatch(r"\$\{\{(.*)\}\}", e, re.S)
+    if m:
+        e = m.group(1).strip()
+    e = _STRING.sub("''", e)                      # строковые литералы не содержат вызовов функций
+    if not e or not STATUS_FN.search(e):
+        return True
+
+    def conjuncts(x: str) -> list:
+        x = _strip_parens(x)
+        if len(_split_top(x, "||")) > 1:
+            return [x]
+        parts = _split_top(x, "&&")
+        return [x] if len(parts) == 1 else [c for part in parts for c in conjuncts(part)]
+
+    return any(re.fullmatch(r"success\s*\(\s*\)", _strip_parens(c)) for c in conjuncts(e))
+
 # Инструменты, которые засчитываются только в позиции команды (а не в тексте сообщений и установке пакетов)
 CMD_EVIDENCE = [
     ("s13", re.compile(r"^(\S*/)?(cppcheck|clang-tidy|run-clang-tidy|scan-build|flawfinder|semgrep(\s+scan|\s+ci)?|cov-build|"
@@ -181,15 +242,24 @@ CHANNELS = [
 ]
 
 # --------------------------------------------------------------------------- проверка переданного
-# Потребитель сверяет полученное с дайджестом или аттестацией -> К=1
-VERIFY_RUN = re.compile(
+# Потребитель сверяет полученное с дайджестом или аттестацией. Для строгого детектора эталон не должен проходить
+# через хранилище артефактов запуска (его может заменить любая задача запуска): проверка аттестации или подписи
+# засчитывается сама по себе, сверка контрольной суммы --- только с дайджестом из выходных значений задачи сборки.
+VERIFY_SIG_RUN = re.compile(
     r"\bgh\s+attestation\s+verify\b|\bcosign\s+verify(-blob|-attestation)?\b|\bslsa-verifier\s+verify|"
+    r"\bgpg2?\b[^\n]*--verify\b|\bminisign\b[^\n]*-V\b|\bopenssl\s+dgst\b[^\n]*-verify\b")
+VERIFY_DIGEST_RUN = re.compile(
     r"\bsha(1|224|256|384|512)sum\b[^\n]*(-c\b|--check\b)|\bshasum\b[^\n]*(-c\b|--check\b)|\bb2sum\b[^\n]*-c\b|"
-    r"\bgpg2?\b[^\n]*--verify\b|\bminisign\b[^\n]*-V\b|\bopenssl\s+dgst\b[^\n]*-verify\b|"
     r"\b(verify[-_]artifact|verify[-_]digest)\b")
+VERIFY_RUN = re.compile(VERIFY_SIG_RUN.pattern + "|" + VERIFY_DIGEST_RUN.pattern)   # полный поиск (s31)
+# дайджест из выходных значений другой задачи: needs.<задача>.outputs.<имя с digest, sha, hash, checksum, sum>
+DIGEST_OUTPUT_REF = re.compile(r"needs\.([\w-]+)\.outputs\.[\w-]*(digest|sha|hash|checksum|sum)[\w-]*", re.I)
 VERIFY_ACTIONS = ("slsa-framework/slsa-verifier", "sigstore/cosign-installer")  # установщик сам не проверяет
-COMPARE_RUN = re.compile(r"\b(cmp|diffoscope|reprotest|diff\s+-r|diff\s+--brief|compare[-_]builds?)\b|"
-                         r"\bsha256sum\b[^\n]*(-c\b|--check\b)")
+# Сравнение результатов: полный поиск засчитывает и sha256sum -c (сверку с контрольными суммами другой сборки),
+# строгий детектор --- только команды сравнения файлов (код возврата 1 при расхождении).
+_COMPARE_CMD = r"\b(cmp|diffoscope|reprotest|diff\s+-[a-zA-Z]*[qr][a-zA-Z]*|diff\s+--brief|compare[-_]builds?)\b"
+COMPARE_STRICT_RUN = re.compile(_COMPARE_CMD)
+COMPARE_RUN = re.compile(_COMPARE_CMD + r"|\bsha256sum\b[^\n]*(-c\b|--check\b)")
 
 # Расширение каталога для собственных средств организации. Здесь - команды набора rbpo-pipeline
 # автора (сверка с хранилищем и аттестацией, сравнение с повторной сборкой). По умолчанию выключено;

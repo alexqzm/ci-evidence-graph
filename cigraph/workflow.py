@@ -201,6 +201,10 @@ def _steps(root: Path, raw: list, origin: str, depth: int = 0, seen: set = froze
         if ref and ref.kind == "local" and depth < 4:
             inner = _composite_steps(root, ref.name, depth, set(seen))
             if inner:
+                for st in inner:            # условие и continue-on-error вызова действуют на все его шаги
+                    if step.if_.strip():
+                        st.if_ = f"({step.if_}) && ({st.if_})" if st.if_.strip() else step.if_
+                    st.continue_on_error = st.continue_on_error or step.continue_on_error
                 out.extend(inner)
     return out
 
@@ -246,8 +250,11 @@ def load_workflow(root: Path, path: Path, caller: dict | None = None, depth: int
         uses = j.get("uses")
         jref = parse_ref(str(uses)) if uses else None
         jev = narrow_events(events, j.get("if"))
+        jif = str(j.get("if") or "")
+        if caller and caller.get("if"):    # условие вызывающей задачи действует на все задачи процесса
+            jif = f"({caller['if']}) && ({jif})" if jif.strip() else caller["if"]
         job = Job(key, rel, str(jid), str(j.get("name") or jid), needs, ro, self_hosted, perms, explicit,
-                  str(j.get("if") or ""), _steps(root, j.get("steps") or [], "job"), _container_images(j),
+                  jif, _steps(root, j.get("steps") or [], "job"), _container_images(j),
                   None, j.get("outputs") if isinstance(j.get("outputs"), dict) else {},
                   (j.get("environment") if isinstance(j.get("environment"), str)
                    else (j.get("environment") or {}).get("name") if isinstance(j.get("environment"), dict) else None),
@@ -259,7 +266,8 @@ def load_workflow(root: Path, path: Path, caller: dict | None = None, depth: int
                 target = root / "__outside__"
             if target.exists():
                 sub = load_workflow(root, target, {"key": key, "events": jev, "tag_push": tag_push,
-                                                   "permissions": perms, "perms_explicit": explicit}, depth + 1)
+                                                   "permissions": perms, "perms_explicit": explicit,
+                                                   "if": jif}, depth + 1)
                 for sj in sub.jobs:
                     if not sj.needs:
                         sj.needs = list(needs)

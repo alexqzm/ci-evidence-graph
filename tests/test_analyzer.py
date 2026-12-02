@@ -145,8 +145,8 @@ def test_rebuild_comparison_and_shared_input(tmp_path):
     r = analyze_repo("t", load_repo(root))
     assert "s23" in r.evidence
     assert r.evidence["s23"]["dependent"]               # общий незакреплённый вход двух сборок
-    assert r.edges["e34"]["class"] == 1                  # блокирующее сравнение перед публикацией: C = 2
-    assert r.edges_t7["e34"]["class"] == 3               # зависимое сравнение контролем не считается
+    # обе копии прошли через хранилище артефактов и могут быть заменены одинаково: контроля нет (решение 4)
+    assert r.edges["e34"]["class"] == 3 and r.edges_t7["e34"]["class"] == 3
 
 
 def test_command_position_and_attest_variants(tmp_path):
@@ -350,3 +350,292 @@ def test_key_only_signature_is_marked(tmp_path):
     text = RELEASE.replace("cosign sign-blob --yes fw.bin --bundle fw.sig", "./tools/release.sh ${{ secrets.GPG_KEY }}")
     r = analyze_repo("t", load_repo(make_repo(tmp_path, {".github/workflows/release.yml": text})))
     assert "s42" in r.evidence and r.evidence["s42"]["key_only"]
+
+
+# ----------------------------------------------------------------- решение 1: условия публикации (план R1, N8, N9)
+PUB_COND = STRICT.replace("      - CHECK\n", "      - run: gh attestation verify fw.bin -R o/r\n")
+
+
+@pytest.mark.parametrize("cond,cls", [
+    ("", 2),                                                          # без условия: неявное success()
+    ("if: success()", 2),
+    ("if: \"${{ success() && startsWith(github.ref, 'refs/tags/') }}\"", 2),
+    ("if: \"startsWith(github.ref, 'refs/tags/')\"", 2),              # без функций состояния
+    ("if: always()", 3),                                              # N8
+    ("if: ${{ always() }}", 3),
+    ("if: failure()", 3),
+    ("if: \"!cancelled()\"", 3),
+    ("if: \"success() || github.event_name == 'workflow_dispatch'\"", 3),
+    ("if: \"always() && steps.v.outcome == 'success'\"", 3),          # блокирует, но не засчитывается (консервативно)
+])
+def test_publication_step_condition(tmp_path, cond, cls):
+    pub = "      - uses: softprops/action-gh-release@v2"
+    text = PUB_COND.replace(pub, f"      - {cond}\n        uses: softprops/action-gh-release@v2" if cond else pub)
+    r = analyze_repo("t", load_repo(make_repo(tmp_path, {".github/workflows/r.yml": text})))
+    assert r.edges["e34"]["class"] == cls
+
+
+def test_publication_by_command_after_failure(tmp_path):
+    pub = "      - uses: softprops/action-gh-release@v2"
+    text = PUB_COND.replace(pub, "      - if: always()\n        run: gh release create v1 fw.bin")
+    r = analyze_repo("t", load_repo(make_repo(tmp_path, {".github/workflows/r.yml": text})))
+    assert r.category == "publish" and r.edges["e34"]["class"] == 3
+
+
+SEPARATE = """
+on: {push: {tags: ['v*']}}
+permissions: {contents: read}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: make
+      - uses: actions/upload-artifact@v4
+        with: {name: fw}
+  verify:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: fw}
+      - run: gh attestation verify fw.bin -R o/r
+  MID
+  release:
+    needs: [build, NEED]
+    JOBCOND
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: fw}
+      - uses: softprops/action-gh-release@v2
+"""
+
+
+@pytest.mark.parametrize("jobcond,cls", [
+    ("", 3),                                                          # P4: между задачами артефакт можно заменить
+    ("if: success()", 3),
+    ("if: \"needs.verify.result == 'success'\"", 3),
+    ("if: always()", 3),                                              # N9
+    ("if: \"!cancelled()\"", 3),
+])
+def test_check_in_separate_job_is_not_control(tmp_path, jobcond, cls):
+    text = SEPARATE.replace("  MID\n", "").replace("NEED", "verify").replace("    JOBCOND\n", f"    {jobcond}\n" if jobcond else "")
+    r = analyze_repo("t", load_repo(make_repo(tmp_path, {".github/workflows/r.yml": text})))
+    assert r.edges["e34"]["class"] == cls
+
+
+def test_intermediate_job_with_always_is_not_control(tmp_path):
+    """B1: между проверкой и публикацией задача с always(); консервативно не засчитывается."""
+    mid = ("  pack:\n    needs: verify\n    if: always()\n    runs-on: ubuntu-latest\n"
+           "    steps:\n      - run: echo pack\n")
+    text = SEPARATE.replace("  MID\n", mid).replace("NEED", "pack").replace("    JOBCOND\n", "")
+    r = analyze_repo("t", load_repo(make_repo(tmp_path, {".github/workflows/r.yml": text})))
+    assert r.edges["e34"]["class"] == 3
+
+
+def test_composite_publication_called_with_always(tmp_path):
+    """Условие и continue-on-error шага, вызывающего локальное составное действие, переходят на его шаги."""
+    files = {
+        ".github/workflows/r.yml": PUB_COND.replace(
+            "      - uses: softprops/action-gh-release@v2", "      - if: always()\n        uses: ./.github/actions/pub"),
+        ".github/actions/pub/action.yml": """
+        runs:
+          using: composite
+          steps:
+            - run: gh release create v1 fw.bin
+              shell: bash
+        """,
+    }
+    r = analyze_repo("t", load_repo(make_repo(tmp_path, files)))
+    assert r.category == "publish" and r.edges["e34"]["class"] == 3
+    files[".github/workflows/r.yml"] = PUB_COND.replace(
+        "      - run: gh attestation verify fw.bin -R o/r", "      - continue-on-error: true\n        uses: ./.github/actions/chk").replace(
+        "      - uses: softprops/action-gh-release@v2", "      - uses: softprops/action-gh-release@v2")
+    files[".github/actions/chk/action.yml"] = """
+        runs:
+          using: composite
+          steps:
+            - run: gh attestation verify fw.bin -R o/r
+              shell: bash
+        """
+    r = analyze_repo("t", load_repo(make_repo(tmp_path, files)))
+    assert r.edges["e34"]["class"] == 3
+
+
+@pytest.mark.parametrize("cond,ok", [
+    ("", True), ("success()", True), ("${{ success() }}", True), ("(success()) && github.ref == 'x'", True),
+    ("github.event_name == 'push'", True), ("always()", False), ("${{ !cancelled() }}", False),
+    ("failure() || success()", False), ("success() || inputs.force", False), ("!failure()", False),
+    ("always() && success()", True), ("(success() && a) && b", True), ("contains(x, 'always()')", True),
+])
+def test_implies_success(cond, ok):
+    assert rules.implies_success(cond) is ok
+
+
+def test_reusable_call_condition_reaches_called_jobs(tmp_path):
+    """Условие задачи, вызывающей локальный повторно используемый процесс, переходит на его задачи;
+    проверка в самой задаче публикации засчитывается независимо от условия вызова."""
+    files = {
+        ".github/workflows/r.yml": """
+        on: {push: {tags: ['v*']}}
+        jobs:
+          build:
+            runs-on: ubuntu-latest
+            steps:
+              - run: make
+              - uses: actions/upload-artifact@v4
+                with: {name: fw}
+          call:
+            needs: build
+            if: always()
+            uses: ./.github/workflows/pub.yml
+        """,
+        ".github/workflows/pub.yml": """
+        on: {workflow_call: {}}
+        jobs:
+          pub:
+            runs-on: ubuntu-latest
+            permissions: {contents: write}
+            steps:
+              - uses: actions/download-artifact@v4
+                with: {name: fw}
+              - run: gh attestation verify fw.bin -R o/r
+              - uses: softprops/action-gh-release@v2
+        """}
+    root = make_repo(tmp_path, files)
+    sub = [j for w in load_repo(root) for j in w.jobs if j.key.endswith("call/pub")]
+    assert sub and "always()" in sub[0].if_
+    r = analyze_repo("t", load_repo(root))
+    assert r.category == "publish" and r.edges["e34"]["class"] == 2
+
+
+# ----------------------------------------------------------------- решение 4: эталон проверки вне хранилища артефактов
+ONE_BUILD = textwrap.dedent("""
+on: {push: {tags: ['v*']}}
+permissions: {contents: write}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs: {digest: "${{ steps.h.outputs.digest }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: make firmware.bin
+      - id: h
+        run: echo "digest=$(sha256sum firmware.bin | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: firmware, path: firmware.bin}
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: firmware}
+      CHECK
+      - run: gh release create "$GITHUB_REF_NAME" firmware.bin --draft
+""")
+
+DIGEST_ENV = ('- env: {DIGEST: "${{ needs.build.outputs.digest }}"}\n'
+              '        run: echo "$DIGEST  firmware.bin" | sha256sum -c -')
+
+
+@pytest.mark.parametrize("check,cls", [
+    (DIGEST_ENV, 2),                                                                     # P1
+    ('- run: echo "${{ needs.build.outputs.digest }}  firmware.bin" | sha256sum -c -', 2),
+    ("- run: sha256sum -c firmware.bin.sha256", 3),                                      # A5: эталон из хранилища
+    ("- run: gh attestation verify firmware.bin -R o/r", 2),                             # P2
+    ("- run: cosign verify-blob --key cosign.pub --bundle fw.bundle firmware.bin", 2),
+])
+def test_reference_outside_artifact_storage(tmp_path, check, cls):
+    text = ONE_BUILD.replace("      CHECK", "      " + check)
+    r = analyze_repo("t", load_repo(make_repo(tmp_path, {".github/workflows/r.yml": text})))
+    assert "s31" in r.evidence and r.edges["e34"]["class"] == cls
+
+
+def test_check_before_download_is_not_control(tmp_path):
+    text = ONE_BUILD.replace("      CHECK\n", "").replace(
+        "      - uses: actions/download-artifact@v4", "      - run: gh attestation verify firmware.bin -R o/r\n"
+                                                      "      - uses: actions/download-artifact@v4")
+    r = analyze_repo("t", load_repo(make_repo(tmp_path, {".github/workflows/r.yml": text})))
+    assert r.edges["e34"]["class"] == 3
+
+
+TWO_BUILDS = textwrap.dedent("""
+on: {push: {tags: ['v*']}}
+permissions: {contents: write}
+jobs:
+  build-a:
+    runs-on: ubuntu-latest
+    outputs: {digest: "${{ steps.h.outputs.digest }}"}
+    steps:
+      - uses: actions/checkout@v4
+      INPUT
+      - run: make firmware.bin
+      - id: h
+        run: echo "digest=$(sha256sum firmware.bin | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: fw-a, path: firmware.bin}
+  build-b:
+    runs-on: ubuntu-latest
+    outputs: {digest: "${{ steps.h.outputs.digest }}"}
+    steps:
+      - uses: actions/checkout@v4
+      INPUT
+      - run: make firmware.bin
+      - id: h
+        run: echo "digest=$(sha256sum firmware.bin | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: fw-b, path: firmware.bin}
+  publish:
+    needs: [build-a, build-b]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+      CHECK
+      - run: gh release create "$GITHUB_REF_NAME" fw-a/firmware.bin --draft
+""")
+BOUND = ('- run: |\n'
+         '          echo "${{ needs.build-a.outputs.digest }}  fw-a/firmware.bin" | sha256sum -c -\n'
+         '          echo "${{ needs.build-b.outputs.digest }}  fw-b/firmware.bin" | sha256sum -c -')
+CMP = "- run: cmp fw-a/firmware.bin fw-b/firmware.bin"
+
+
+@pytest.mark.parametrize("inp,check,cls,cls_t7,dep", [
+    ("", CMP, 3, 3, False),                                                # бывший P3: обе копии из хранилища
+    ("", BOUND + "\n      " + CMP, 1, 1, False),                         # P3b: обе сверены с дайджестами
+    ("- uses: vendor/toolchain@v3", BOUND + "\n      " + CMP, 2, 2, True),   # B7: зависимые сборки
+    ("", "- run: sha256sum -c fw-a/SHA256SUMS && sha256sum -c fw-b/SHA256SUMS", 3, 3, False),
+])
+def test_two_build_comparison(tmp_path, inp, check, cls, cls_t7, dep):
+    text = TWO_BUILDS.replace("      INPUT\n", ("      " + inp + "\n") if inp else "").replace("      CHECK", "      " + check)
+    r = analyze_repo("t", load_repo(make_repo(tmp_path, {".github/workflows/r.yml": text})))
+    assert "s23" in r.evidence and bool(r.evidence["s23"]["dependent"]) is dep   # действия платформы не общий вход
+    assert r.edges["e34"]["class"] == cls and r.edges_t7["e34"]["class"] == cls_t7
+
+
+@pytest.mark.parametrize("inp,cmd,cls,cls_t7", [
+    ("", "cmp firmware.bin dl/firmware.bin", 1, 1),                               # P3a: пересборка в задаче публикации
+    ("", "diff -q firmware.bin dl/firmware.bin", 1, 1),
+    ("- uses: vendor/toolchain@v3", "cmp firmware.bin dl/firmware.bin", 2, 3),     # зависимые сборки: не больше C = 1
+])
+def test_rebuild_in_publication_job(tmp_path, inp, cmd, cls, cls_t7):
+    extra = ("      " + inp + "\n") if inp else ""
+    text = ONE_BUILD.replace("      - uses: actions/checkout@v4\n", "      - uses: actions/checkout@v4\n" + extra, 1)
+    text = text.replace("      - uses: actions/download-artifact@v4\n        with: {name: firmware}\n      CHECK",
+                        "      - uses: actions/checkout@v4\n" + extra + "      - run: make firmware.bin\n"
+                        "      - uses: actions/download-artifact@v4\n        with: {name: firmware, path: dl}\n"
+                        "      - run: " + cmd)
+    r = analyze_repo("t", load_repo(make_repo(tmp_path, {".github/workflows/r.yml": text})))
+    assert "s23" in r.evidence
+    assert r.edges["e34"]["class"] == cls and r.edges_t7["e34"]["class"] == cls_t7
+
+
+def test_two_uploads_of_one_build_is_not_control(tmp_path):
+    """B6: две выгрузки результата одной сборки --- независимого эталона нет."""
+    text = ONE_BUILD.replace("      - uses: actions/upload-artifact@v4\n        with: {name: firmware, path: firmware.bin}",
+                             "      - uses: actions/upload-artifact@v4\n        with: {name: fw-1, path: firmware.bin}\n"
+                             "      - uses: actions/upload-artifact@v4\n        with: {name: fw-2, path: firmware.bin}")
+    text = text.replace("      - uses: actions/download-artifact@v4\n        with: {name: firmware}\n      CHECK",
+                        "      - uses: actions/download-artifact@v4\n      - run: cmp fw-1/firmware.bin fw-2/firmware.bin")
+    r = analyze_repo("t", load_repo(make_repo(tmp_path, {".github/workflows/r.yml": text})))
+    assert "s23" not in r.evidence and r.edges["e34"]["class"] == 3

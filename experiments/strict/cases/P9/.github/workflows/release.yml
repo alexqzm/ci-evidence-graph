@@ -1,0 +1,94 @@
+name: release-skeleton
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build-a:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    outputs:
+      digest: ${{ steps.hash.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git fetch --force origin "+refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+      - name: import-key
+        env:
+          SIGNING_KEY: ${{ vars.RELEASE_SIGNING_KEY }}
+        run: echo "$SIGNING_KEY" | gpg --import
+      - run: git verify-tag "$GITHUB_REF_NAME"
+      - run: make firmware.bin
+      - run: make test
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: firmware.bin
+      - id: hash
+        run: echo "digest=$(sha256sum firmware.bin | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fw-a
+          path: firmware.bin
+  build-b:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    outputs:
+      digest: ${{ steps.hash.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git fetch --force origin "+refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+      - name: import-key
+        env:
+          SIGNING_KEY: ${{ vars.RELEASE_SIGNING_KEY }}
+        run: echo "$SIGNING_KEY" | gpg --import
+      - run: git verify-tag "$GITHUB_REF_NAME"
+      - run: make firmware.bin
+      - run: make test
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: firmware.bin
+      - id: hash
+        run: echo "digest=$(sha256sum firmware.bin | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fw-b
+          path: firmware.bin
+  publish:
+    needs: [build-a, build-b]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: cppcheck --error-exitcode=1 .
+      - uses: actions/download-artifact@v4
+      - name: verify
+        run: |
+          echo "${{ needs.build-a.outputs.digest }}  fw-a/firmware.bin" | sha256sum -c -
+          echo "${{ needs.build-b.outputs.digest }}  fw-b/firmware.bin" | sha256sum -c -
+      - name: compare
+        run: cmp fw-a/firmware.bin fw-b/firmware.bin
+      - uses: sigstore/cosign-installer@0000000000000000000000000000000000000000
+      - run: cosign sign-blob --yes fw-a/firmware.bin --bundle firmware.bundle
+      - run: syft fw-a -o spdx-json > sbom.json
+      - uses: actions/attest@v2
+        with:
+          subject-path: fw-a/firmware.bin
+          predicate-type: https://in-toto.io/attestation/test-result/v0.1
+          predicate-path: test-result.json
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" fw-a/firmware.bin --draft --repo "$GITHUB_REPOSITORY"

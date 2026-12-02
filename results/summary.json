@@ -15,12 +15,12 @@
  "workflow_files": 581,
  "jobs": 1202,
  "steps": 10576,
- "seconds_total": 8.34,
+ "seconds_total": 5.47,
  "seconds_max": [
-  2.1305,
+  1.4218,
   "project-chip/connectedhomeip"
  ],
- "seconds_median": 0.062,
+ "seconds_median": 0.04,
  "categories": {
   "artifacts": 9,
   "publish": 20,
@@ -372,12 +372,16 @@
   "liberal_verify": [
    "ArduPilot/MissionPlanner"
   ],
-  "liberal_compare": [],
+  "liberal_compare": [
+   "ExpressLRS/ExpressLRS"
+  ],
   "liberal_source": [],
   "strict_verify": [
    "ArduPilot/MissionPlanner"
   ],
-  "strict_compare": [],
+  "strict_compare": [
+   "ExpressLRS/ExpressLRS"
+  ],
   "strict_source": []
  },
  "edge_classes": {
@@ -2005,9 +2009,10 @@
     "verify": [
      ".github/workflows/build-attest.yml:build"
     ],
-    "compare": [
+    "verify_bound": [
      ".github/workflows/build-attest.yml:build"
     ],
+    "compare": [],
     "source": []
    },
    "R_all": 0.0,
@@ -2065,9 +2070,8 @@
     "verify": [
      ".github/workflows/selftest.yml:demo-app/verify"
     ],
-    "compare": [
-     ".github/workflows/selftest.yml:demo-app/verify"
-    ],
+    "verify_bound": [],
+    "compare": [],
     "source": []
    },
    "R_all": 0.21,
@@ -2125,6 +2129,7 @@
    ],
    "strict": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -2252,7 +2257,7 @@
    550
   ],
   "tp_unpinned_nonplatform": 123,
-  "seconds_total": 0.73
+  "seconds_total": 0.46
  },
  "holdout2": {
   "projects_total": 19,
@@ -2349,7 +2354,7 @@
    686
   ],
   "tp_unpinned_nonplatform": 106,
-  "seconds_total": 1.5
+  "seconds_total": 0.76
  },
  "manual_review": {
   "corpus": {

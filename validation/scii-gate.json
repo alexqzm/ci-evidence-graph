@@ -130,9 +130,10 @@
    "verify": [
     ".github/workflows/build-attest.yml:build"
    ],
-   "compare": [
+   "verify_bound": [
     ".github/workflows/build-attest.yml:build"
    ],
+   "compare": [],
    "source": []
   },
   "liberal_checks": {
@@ -558,7 +559,7 @@
    }
   }
  },
- "seconds": 0.0114,
+ "seconds": 0.0076,
  "workflow_files": 2,
  "steps": 18
 }

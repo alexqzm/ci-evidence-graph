@@ -20,13 +20,13 @@
   ".github/workflows/selftest.yml:demo-app/rebuild"
  ],
  "evidence": {
-  "s13": {
+  "s41": {
    "jobs": [
     ".github/workflows/selftest.yml:demo-app/analyze"
    ],
    "dependent": []
   },
-  "s41": {
+  "s13": {
    "jobs": [
     ".github/workflows/selftest.yml:demo-app/analyze"
    ],
@@ -148,6 +148,7 @@
   "untrusted_wfrun_publish": [],
   "strict_checks": {
    "verify": [],
+   "verify_bound": [],
    "compare": [],
    "source": []
   },
@@ -799,7 +800,7 @@
    }
   }
  },
- "seconds": 0.0589,
+ "seconds": 0.0376,
  "workflow_files": 3,
  "steps": 49
 }

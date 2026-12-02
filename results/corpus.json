@@ -208,9 +208,8 @@
     "verify": [
      ".github/workflows/test_sitl_last_letter.yml:autotest"
     ],
-    "compare": [
-     ".github/workflows/test_sitl_last_letter.yml:autotest"
-    ],
+    "verify_bound": [],
+    "compare": [],
     "source": []
    },
    "liberal_checks": {
@@ -1182,7 +1181,7 @@
     }
    }
   },
-  "seconds": 0.4098,
+  "seconds": 0.2702,
   "workflow_files": 36,
   "steps": 425,
   "group": "autopilot",
@@ -1315,6 +1314,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -1908,7 +1908,7 @@
     }
    }
   },
-  "seconds": 0.2494,
+  "seconds": 0.1789,
   "workflow_files": 34,
   "steps": 450,
   "group": "autopilot",
@@ -2045,6 +2045,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -2691,7 +2692,7 @@
     }
    }
   },
-  "seconds": 0.0678,
+  "seconds": 0.0475,
   "workflow_files": 9,
   "steps": 103,
   "group": "autopilot",
@@ -2835,6 +2836,7 @@
    ],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -3701,7 +3703,7 @@
     }
    }
   },
-  "seconds": 0.2746,
+  "seconds": 0.0707,
   "workflow_files": 13,
   "steps": 183,
   "group": "autopilot",
@@ -3823,6 +3825,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -4474,7 +4477,7 @@
     }
    }
   },
-  "seconds": 0.1488,
+  "seconds": 0.1084,
   "workflow_files": 18,
   "steps": 209,
   "group": "autopilot",
@@ -4606,12 +4609,17 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
-    "compare": [],
+    "verify_bound": [],
+    "compare": [
+     ".github/workflows/build.yml:build-and-validate-artifacts"
+    ],
     "source": []
    },
    "liberal_checks": {
     "verify": [],
-    "compare": [],
+    "compare": [
+     ".github/workflows/build.yml:build-and-validate-artifacts"
+    ],
     "source": []
    }
   },
@@ -5213,7 +5221,7 @@
     }
    }
   },
-  "seconds": 0.0161,
+  "seconds": 0.0121,
   "workflow_files": 3,
   "steps": 39,
   "group": "autopilot",
@@ -5324,6 +5332,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -5850,7 +5859,7 @@
     }
    }
   },
-  "seconds": 0.0076,
+  "seconds": 0.0052,
   "workflow_files": 3,
   "steps": 15,
   "group": "autopilot",
@@ -5906,7 +5915,7 @@
    ".github/workflows/windows.yml:gstreamer-tests"
   ],
   "evidence": {
-   "s41": {
+   "s22": {
     "jobs": [
      ".github/workflows/android.yml:build",
      ".github/workflows/linux.yml:build",
@@ -5921,7 +5930,7 @@
     ],
     "dependent": []
    },
-   "s22": {
+   "s41": {
     "jobs": [
      ".github/workflows/android.yml:build",
      ".github/workflows/linux.yml:build",
@@ -6050,6 +6059,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -7035,7 +7045,7 @@
     }
    }
   },
-  "seconds": 1.6165,
+  "seconds": 1.0039,
   "workflow_files": 36,
   "steps": 1799,
   "group": "gcs",
@@ -7186,6 +7196,7 @@
     "verify": [
      ".github/workflows/mac.yml:buildOSX"
     ],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -7753,7 +7764,7 @@
     }
    }
   },
-  "seconds": 0.0341,
+  "seconds": 0.0173,
   "workflow_files": 4,
   "steps": 48,
   "group": "gcs",
@@ -7873,6 +7884,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -8484,7 +8496,7 @@
     }
    }
   },
-  "seconds": 0.011,
+  "seconds": 0.0078,
   "workflow_files": 3,
   "steps": 28,
   "group": "gcs",
@@ -8635,6 +8647,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -9070,7 +9083,7 @@
     }
    }
   },
-  "seconds": 0.2472,
+  "seconds": 0.1915,
   "workflow_files": 48,
   "steps": 371,
   "group": "rtos",
@@ -9223,6 +9236,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -9939,7 +9953,7 @@
     }
    }
   },
-  "seconds": 0.145,
+  "seconds": 0.0986,
   "workflow_files": 14,
   "steps": 130,
   "group": "rtos",
@@ -10058,6 +10072,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -10470,7 +10485,7 @@
     }
    }
   },
-  "seconds": 0.0554,
+  "seconds": 0.0291,
   "workflow_files": 13,
   "steps": 66,
   "group": "rtos",
@@ -10595,6 +10610,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -11038,7 +11054,7 @@
     }
    }
   },
-  "seconds": 0.0465,
+  "seconds": 0.0308,
   "workflow_files": 7,
   "steps": 90,
   "group": "rtos",
@@ -11151,6 +11167,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -11677,7 +11694,7 @@
     }
    }
   },
-  "seconds": 0.0201,
+  "seconds": 0.013,
   "workflow_files": 9,
   "steps": 28,
   "group": "rtos",
@@ -11803,6 +11820,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -12281,7 +12299,7 @@
     }
    }
   },
-  "seconds": 0.0415,
+  "seconds": 0.0323,
   "workflow_files": 12,
   "steps": 74,
   "group": "rtos",
@@ -12394,6 +12412,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -12920,7 +12939,7 @@
     }
    }
   },
-  "seconds": 0.0713,
+  "seconds": 0.0576,
   "workflow_files": 11,
   "steps": 158,
   "group": "rtos",
@@ -13040,6 +13059,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -13613,7 +13633,7 @@
     }
    }
   },
-  "seconds": 0.0351,
+  "seconds": 0.0253,
   "workflow_files": 8,
   "steps": 89,
   "group": "rtos",
@@ -13744,6 +13764,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -14087,7 +14108,7 @@
     }
    }
   },
-  "seconds": 0.017,
+  "seconds": 0.0163,
   "workflow_files": 2,
   "steps": 24,
   "group": "rtos",
@@ -14212,6 +14233,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -14657,7 +14679,7 @@
     }
    }
   },
-  "seconds": 0.087,
+  "seconds": 0.0651,
   "workflow_files": 29,
   "steps": 283,
   "group": "rtos",
@@ -14798,6 +14820,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -15442,7 +15465,7 @@
     }
    }
   },
-  "seconds": 0.3214,
+  "seconds": 0.2317,
   "workflow_files": 13,
   "steps": 429,
   "group": "rtos",
@@ -15574,6 +15597,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -15939,7 +15963,7 @@
     }
    }
   },
-  "seconds": 0.1621,
+  "seconds": 0.1123,
   "workflow_files": 21,
   "steps": 356,
   "group": "rtos",
@@ -16065,6 +16089,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -16805,7 +16830,7 @@
     }
    }
   },
-  "seconds": 0.045,
+  "seconds": 0.0323,
   "workflow_files": 5,
   "steps": 112,
   "group": "iot",
@@ -16953,6 +16978,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -17314,7 +17340,7 @@
     }
    }
   },
-  "seconds": 0.2161,
+  "seconds": 0.1308,
   "workflow_files": 25,
   "steps": 294,
   "group": "iot",
@@ -17429,6 +17455,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -18012,7 +18039,7 @@
     }
    }
   },
-  "seconds": 0.0236,
+  "seconds": 0.0119,
   "workflow_files": 11,
   "steps": 4,
   "group": "iot",
@@ -18154,6 +18181,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -18829,7 +18857,7 @@
     }
    }
   },
-  "seconds": 0.1154,
+  "seconds": 0.0778,
   "workflow_files": 10,
   "steps": 182,
   "group": "iot",
@@ -19017,6 +19045,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -22219,7 +22248,7 @@
     }
    }
   },
-  "seconds": 0.7417,
+  "seconds": 0.4393,
   "workflow_files": 32,
   "steps": 789,
   "group": "iot",
@@ -22351,6 +22380,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -22818,7 +22848,7 @@
     }
    }
   },
-  "seconds": 0.0463,
+  "seconds": 0.0315,
   "workflow_files": 9,
   "steps": 74,
   "group": "iot",
@@ -22957,6 +22987,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -23783,7 +23814,7 @@
     }
    }
   },
-  "seconds": 0.1446,
+  "seconds": 0.0946,
   "workflow_files": 15,
   "steps": 144,
   "group": "iot",
@@ -23929,6 +23960,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -24341,7 +24373,7 @@
     }
    }
   },
-  "seconds": 2.1305,
+  "seconds": 1.4218,
   "workflow_files": 70,
   "steps": 2739,
   "group": "iot",
@@ -24460,6 +24492,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -24872,7 +24905,7 @@
     }
    }
   },
-  "seconds": 0.0304,
+  "seconds": 0.0231,
   "workflow_files": 12,
   "steps": 39,
   "group": "fab",
@@ -24991,6 +25024,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -25538,7 +25572,7 @@
     }
    }
   },
-  "seconds": 0.0163,
+  "seconds": 0.0159,
   "workflow_files": 5,
   "steps": 20,
   "group": "fab",
@@ -25649,6 +25683,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -26175,7 +26210,7 @@
     }
    }
   },
-  "seconds": 0.0026,
+  "seconds": 0.0029,
   "workflow_files": 1,
   "steps": 1,
   "group": "fab",
@@ -26313,6 +26348,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -26945,7 +26981,7 @@
     }
    }
   },
-  "seconds": 0.0326,
+  "seconds": 0.0224,
   "workflow_files": 1,
   "steps": 92,
   "group": "fab",
@@ -27074,6 +27110,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -27547,7 +27584,7 @@
     }
    }
   },
-  "seconds": 0.0425,
+  "seconds": 0.0322,
   "workflow_files": 9,
   "steps": 84,
   "group": "auto",
@@ -27658,6 +27695,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -28184,7 +28222,7 @@
     }
    }
   },
-  "seconds": 0.6642,
+  "seconds": 0.5072,
   "workflow_files": 30,
   "steps": 605,
   "group": "auto",

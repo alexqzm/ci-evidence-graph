@@ -135,6 +135,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -840,7 +841,7 @@
     }
    }
   },
-  "seconds": 0.044,
+  "seconds": 0.0294,
   "workflow_files": 8,
   "steps": 81,
   "group": "iot",
@@ -980,6 +981,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -1589,7 +1591,7 @@
     }
    }
   },
-  "seconds": 0.2857,
+  "seconds": 0.1569,
   "workflow_files": 35,
   "steps": 362,
   "group": "auto",
@@ -1715,6 +1717,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -2446,7 +2449,7 @@
     }
    }
   },
-  "seconds": 0.0251,
+  "seconds": 0.0172,
   "workflow_files": 7,
   "steps": 47,
   "group": "iot",
@@ -2564,6 +2567,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -3196,7 +3200,7 @@
     }
    }
   },
-  "seconds": 0.0121,
+  "seconds": 0.0079,
   "workflow_files": 2,
   "steps": 17,
   "group": "autopilot",
@@ -3390,6 +3394,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -4500,7 +4505,7 @@
     }
    }
   },
-  "seconds": 0.1499,
+  "seconds": 0.1046,
   "workflow_files": 9,
   "steps": 359,
   "group": "gcs",
@@ -4627,6 +4632,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -5270,7 +5276,7 @@
     }
    }
   },
-  "seconds": 0.032,
+  "seconds": 0.0245,
   "workflow_files": 1,
   "steps": 44,
   "group": "iot",
@@ -5409,6 +5415,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -5774,7 +5781,7 @@
     }
    }
   },
-  "seconds": 0.0277,
+  "seconds": 0.0188,
   "workflow_files": 10,
   "steps": 75,
   "group": "iot",
@@ -5934,10 +5941,8 @@
      ".github/workflows/publish_luckfox_inputs.yml:publish",
      ".github/workflows/publish_x21_inputs.yml:publish"
     ],
-    "compare": [
-     ".github/workflows/publish_luckfox_inputs.yml:publish",
-     ".github/workflows/publish_x21_inputs.yml:publish"
-    ],
+    "verify_bound": [],
+    "compare": [],
     "source": []
    },
    "liberal_checks": {
@@ -6476,7 +6481,7 @@
     }
    }
   },
-  "seconds": 0.1107,
+  "seconds": 0.0759,
   "workflow_files": 17,
   "steps": 199,
   "group": "autopilot",
@@ -6596,6 +6601,7 @@
    "untrusted_wfrun_publish": [],
    "strict_checks": {
     "verify": [],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -7176,7 +7182,7 @@
     }
    }
   },
-  "seconds": 0.0409,
+  "seconds": 0.028,
   "workflow_files": 9,
   "steps": 70,
   "group": "iot",

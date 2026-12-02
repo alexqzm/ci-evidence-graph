@@ -1,0 +1,2192 @@
+{
+ "base_theta": {
+  "N": 0.496,
+  "B": 0.27
+ },
+ "threshold": [
+  {
+   "U": "N",
+   "theta": 0.3,
+   "min": 2,
+   "max": 6,
+   "unreachable": 0,
+   "s31_in_all": true,
+   "per": {
+    "PX4/PX4-Autopilot": 5,
+    "betaflight/betaflight": 5,
+    "iNavFlight/inav": 6,
+    "EdgeTX/edgetx": 6,
+    "ExpressLRS/ExpressLRS": 5,
+    "mavlink/qgroundcontrol": 2,
+    "ArduPilot/MissionPlanner": 4,
+    "ArduPilot/MAVProxy": 6,
+    "zephyrproject-rtos/zephyr": 4,
+    "adafruit/circuitpython": 5,
+    "openthread/openthread": 4,
+    "arendst/Tasmota": 6,
+    "esphome/esphome": 3,
+    "openwrt/openwrt": 6,
+    "home-assistant/operating-system": 5,
+    "meshtastic/firmware": 4,
+    "flipperdevices/flipperzero-firmware": 5,
+    "OpenIPC/firmware": 6,
+    "project-chip/connectedhomeip": 4,
+    "LinuxCNC/linuxcnc": 5
+   }
+  },
+  {
+   "U": "N",
+   "theta": 0.35,
+   "min": 2,
+   "max": 6,
+   "unreachable": 0,
+   "s31_in_all": true,
+   "per": {
+    "PX4/PX4-Autopilot": 5,
+    "betaflight/betaflight": 5,
+    "iNavFlight/inav": 6,
+    "EdgeTX/edgetx": 6,
+    "ExpressLRS/ExpressLRS": 5,
+    "mavlink/qgroundcontrol": 2,
+    "ArduPilot/MissionPlanner": 4,
+    "ArduPilot/MAVProxy": 6,
+    "zephyrproject-rtos/zephyr": 4,
+    "adafruit/circuitpython": 5,
+    "openthread/openthread": 5,
+    "arendst/Tasmota": 6,
+    "esphome/esphome": 4,
+    "openwrt/openwrt": 6,
+    "home-assistant/operating-system": 5,
+    "meshtastic/firmware": 4,
+    "flipperdevices/flipperzero-firmware": 6,
+    "OpenIPC/firmware": 6,
+    "project-chip/connectedhomeip": 5,
+    "LinuxCNC/linuxcnc": 6
+   }
+  },
+  {
+   "U": "N",
+   "theta": 0.4,
+   "min": 2,
+   "max": 6,
+   "unreachable": 0,
+   "s31_in_all": true,
+   "per": {
+    "PX4/PX4-Autopilot": 5,
+    "betaflight/betaflight": 5,
+    "iNavFlight/inav": 6,
+    "EdgeTX/edgetx": 6,
+    "ExpressLRS/ExpressLRS": 5,
+    "mavlink/qgroundcontrol": 2,
+    "ArduPilot/MissionPlanner": 4,
+    "ArduPilot/MAVProxy": 6,
+    "zephyrproject-rtos/zephyr": 4,
+    "adafruit/circuitpython": 5,
+    "openthread/openthread": 5,
+    "arendst/Tasmota": 6,
+    "esphome/esphome": 4,
+    "openwrt/openwrt": 6,
+    "home-assistant/operating-system": 5,
+    "meshtastic/firmware": 4,
+    "flipperdevices/flipperzero-firmware": 6,
+    "OpenIPC/firmware": 6,
+    "project-chip/connectedhomeip": 5,
+    "LinuxCNC/linuxcnc": 6
+   }
+  },
+  {
+   "U": "N",
+   "theta": 0.45,
+   "min": 2,
+   "max": 7,
+   "unreachable": 0,
+   "s31_in_all": true,
+   "per": {
+    "PX4/PX4-Autopilot": 6,
+    "betaflight/betaflight": 6,
+    "iNavFlight/inav": 7,
+    "EdgeTX/edgetx": 7,
+    "ExpressLRS/ExpressLRS": 6,
+    "mavlink/qgroundcontrol": 2,
+    "ArduPilot/MissionPlanner": 5,
+    "ArduPilot/MAVProxy": 7,
+    "zephyrproject-rtos/zephyr": 4,
+    "adafruit/circuitpython": 6,
+    "openthread/openthread": 5,
+    "arendst/Tasmota": 7,
+    "esphome/esphome": 4,
+    "openwrt/openwrt": 7,
+    "home-assistant/operating-system": 6,
+    "meshtastic/firmware": 5,
+    "flipperdevices/flipperzero-firmware": 6,
+    "OpenIPC/firmware": 7,
+    "project-chip/connectedhomeip": 5,
+    "LinuxCNC/linuxcnc": 6
+   }
+  },
+  {
+   "U": "N",
+   "theta": 0.5,
+   "min": 3,
+   "max": 7,
+   "unreachable": 0,
+   "s31_in_all": true,
+   "per": {
+    "PX4/PX4-Autopilot": 6,
+    "betaflight/betaflight": 6,
+    "iNavFlight/inav": 7,
+    "EdgeTX/edgetx": 7,
+    "ExpressLRS/ExpressLRS": 6,
+    "mavlink/qgroundcontrol": 3,
+    "ArduPilot/MissionPlanner": 5,
+    "ArduPilot/MAVProxy": 7,
+    "zephyrproject-rtos/zephyr": 5,
+    "adafruit/circuitpython": 6,
+    "openthread/openthread": 6,
+    "arendst/Tasmota": 7,
+    "esphome/esphome": 5,
+    "openwrt/openwrt": 7,
+    "home-assistant/operating-system": 6,
+    "meshtastic/firmware": 5,
+    "flipperdevices/flipperzero-firmware": 7,
+    "OpenIPC/firmware": 7,
+    "project-chip/connectedhomeip": 6,
+    "LinuxCNC/linuxcnc": 7
+   }
+  },
+  {
+   "U": "N",
+   "theta": 0.55,
+   "min": 3,
+   "max": 8,
+   "unreachable": 0,
+   "s31_in_all": true,
+   "per": {
+    "PX4/PX4-Autopilot": 7,
+    "betaflight/betaflight": 7,
+    "iNavFlight/inav": 8,
+    "EdgeTX/edgetx": 8,
+    "ExpressLRS/ExpressLRS": 7,
+    "mavlink/qgroundcontrol": 3,
+    "ArduPilot/MissionPlanner": 6,
+    "ArduPilot/MAVProxy": 8,
+    "zephyrproject-rtos/zephyr": 5,
+    "adafruit/circuitpython": 7,
+    "openthread/openthread": 6,
+    "arendst/Tasmota": 8,
+    "esphome/esphome": 5,
+    "openwrt/openwrt": 8,
+    "home-assistant/operating-system": 7,
+    "meshtastic/firmware": 6,
+    "flipperdevices/flipperzero-firmware": 7,
+    "OpenIPC/firmware": 8,
+    "project-chip/connectedhomeip": 6,
+    "LinuxCNC/linuxcnc": 7
+   }
+  },
+  {
+   "U": "N",
+   "theta": 0.6,
+   "min": 3,
+   "max": 8,
+   "unreachable": 0,
+   "s31_in_all": true,
+   "per": {
+    "PX4/PX4-Autopilot": 7,
+    "betaflight/betaflight": 7,
+    "iNavFlight/inav": 8,
+    "EdgeTX/edgetx": 8,
+    "ExpressLRS/ExpressLRS": 7,
+    "mavlink/qgroundcontrol": 3,
+    "ArduPilot/MissionPlanner": 6,
+    "ArduPilot/MAVProxy": 8,
+    "zephyrproject-rtos/zephyr": 5,
+    "adafruit/circuitpython": 7,
+    "openthread/openthread": 6,
+    "arendst/Tasmota": 8,
+    "esphome/esphome": 5,
+    "openwrt/openwrt": 8,
+    "home-assistant/operating-system": 7,
+    "meshtastic/firmware": 6,
+    "flipperdevices/flipperzero-firmware": 7,
+    "OpenIPC/firmware": 8,
+    "project-chip/connectedhomeip": 6,
+    "LinuxCNC/linuxcnc": 7
+   }
+  },
+  {
+   "U": "N",
+   "theta": 0.496,
+   "min": 3,
+   "max": 7,
+   "unreachable": 0,
+   "s31_in_all": true,
+   "per": {
+    "PX4/PX4-Autopilot": 6,
+    "betaflight/betaflight": 6,
+    "iNavFlight/inav": 7,
+    "EdgeTX/edgetx": 7,
+    "ExpressLRS/ExpressLRS": 6,
+    "mavlink/qgroundcontrol": 3,
+    "ArduPilot/MissionPlanner": 5,
+    "ArduPilot/MAVProxy": 7,
+    "zephyrproject-rtos/zephyr": 5,
+    "adafruit/circuitpython": 6,
+    "openthread/openthread": 6,
+    "arendst/Tasmota": 7,
+    "esphome/esphome": 5,
+    "openwrt/openwrt": 7,
+    "home-assistant/operating-system": 6,
+    "meshtastic/firmware": 5,
+    "flipperdevices/flipperzero-firmware": 7,
+    "OpenIPC/firmware": 7,
+    "project-chip/connectedhomeip": 6,
+    "LinuxCNC/linuxcnc": 7
+   }
+  },
+  {
+   "U": "B",
+   "theta": 0.3,
+   "min": 2,
+   "max": 6,
+   "unreachable": 0,
+   "s31_in_all": true,
+   "per": {
+    "PX4/PX4-Autopilot": 5,
+    "betaflight/betaflight": 5,
+    "iNavFlight/inav": 6,
+    "EdgeTX/edgetx": 6,
+    "ExpressLRS/ExpressLRS": 5,
+    "mavlink/qgroundcontrol": 2,
+    "ArduPilot/MissionPlanner": 4,
+    "ArduPilot/MAVProxy": 6,
+    "zephyrproject-rtos/zephyr": 4,
+    "adafruit/circuitpython": 5,
+    "openthread/openthread": 4,
+    "arendst/Tasmota": 6,
+    "esphome/esphome": 3,
+    "openwrt/openwrt": 6,
+    "home-assistant/operating-system": 5,
+    "meshtastic/firmware": 4,
+    "flipperdevices/flipperzero-firmware": 5,
+    "OpenIPC/firmware": 6,
+    "project-chip/connectedhomeip": 4,
+    "LinuxCNC/linuxcnc": 5
+   }
+  },
+  {
+   "U": "B",
+   "theta": 0.35,
+   "min": 2,
+   "max": 6,
+   "unreachable": 0,
+   "s31_in_all": true,
+   "per": {
+    "PX4/PX4-Autopilot": 5,
+    "betaflight/betaflight": 5,
+    "iNavFlight/inav": 6,
+    "EdgeTX/edgetx": 6,
+    "ExpressLRS/ExpressLRS": 5,
+    "mavlink/qgroundcontrol": 2,
+    "ArduPilot/MissionPlanner": 4,
+    "ArduPilot/MAVProxy": 6,
+    "zephyrproject-rtos/zephyr": 4,
+    "adafruit/circuitpython": 5,
+    "openthread/openthread": 5,
+    "arendst/Tasmota": 6,
+    "esphome/esphome": 4,
+    "openwrt/openwrt": 6,
+    "home-assistant/operating-system": 5,
+    "meshtastic/firmware": 4,
+    "flipperdevices/flipperzero-firmware": 6,
+    "OpenIPC/firmware": 6,
+    "project-chip/connectedhomeip": 5,
+    "LinuxCNC/linuxcnc": 6
+   }
+  },
+  {
+   "U": "B",
+   "theta": 0.4,
+   "min": 2,
+   "max": 6,
+   "unreachable": 0,
+   "s31_in_all": true,
+   "per": {
+    "PX4/PX4-Autopilot": 5,
+    "betaflight/betaflight": 5,
+    "iNavFlight/inav": 6,
+    "EdgeTX/edgetx": 6,
+    "ExpressLRS/ExpressLRS": 5,
+    "mavlink/qgroundcontrol": 2,
+    "ArduPilot/MissionPlanner": 4,
+    "ArduPilot/MAVProxy": 6,
+    "zephyrproject-rtos/zephyr": 4,
+    "adafruit/circuitpython": 5,
+    "openthread/openthread": 5,
+    "arendst/Tasmota": 6,
+    "esphome/esphome": 4,
+    "openwrt/openwrt": 6,
+    "home-assistant/operating-system": 5,
+    "meshtastic/firmware": 4,
+    "flipperdevices/flipperzero-firmware": 6,
+    "OpenIPC/firmware": 6,
+    "project-chip/connectedhomeip": 5,
+    "LinuxCNC/linuxcnc": 6
+   }
+  },
+  {
+   "U": "B",
+   "theta": 0.45,
+   "min": 2,
+   "max": 7,
+   "unreachable": 0,
+   "s31_in_all": true,
+   "per": {
+    "PX4/PX4-Autopilot": 6,
+    "betaflight/betaflight": 6,
+    "iNavFlight/inav": 7,
+    "EdgeTX/edgetx": 7,
+    "ExpressLRS/ExpressLRS": 6,
+    "mavlink/qgroundcontrol": 2,
+    "ArduPilot/MissionPlanner": 5,
+    "ArduPilot/MAVProxy": 7,
+    "zephyrproject-rtos/zephyr": 4,
+    "adafruit/circuitpython": 6,
+    "openthread/openthread": 5,
+    "arendst/Tasmota": 7,
+    "esphome/esphome": 4,
+    "openwrt/openwrt": 7,
+    "home-assistant/operating-system": 6,
+    "meshtastic/firmware": 5,
+    "flipperdevices/flipperzero-firmware": 6,
+    "OpenIPC/firmware": 7,
+    "project-chip/connectedhomeip": 5,
+    "LinuxCNC/linuxcnc": 6
+   }
+  },
+  {
+   "U": "B",
+   "theta": 0.5,
+   "min": 3,
+   "max": 7,
+   "unreachable": 0,
+   "s31_in_all": true,
+   "per": {
+    "PX4/PX4-Autopilot": 6,
+    "betaflight/betaflight": 6,
+    "iNavFlight/inav": 7,
+    "EdgeTX/edgetx": 7,
+    "ExpressLRS/ExpressLRS": 6,
+    "mavlink/qgroundcontrol": 3,
+    "ArduPilot/MissionPlanner": 5,
+    "ArduPilot/MAVProxy": 7,
+    "zephyrproject-rtos/zephyr": 5,
+    "adafruit/circuitpython": 6,
+    "openthread/openthread": 6,
+    "arendst/Tasmota": 7,
+    "esphome/esphome": 5,
+    "openwrt/openwrt": 7,
+    "home-assistant/operating-system": 6,
+    "meshtastic/firmware": 5,
+    "flipperdevices/flipperzero-firmware": 7,
+    "OpenIPC/firmware": 7,
+    "project-chip/connectedhomeip": 6,
+    "LinuxCNC/linuxcnc": 7
+   }
+  },
+  {
+   "U": "B",
+   "theta": 0.55,
+   "min": 3,
+   "max": 8,
+   "unreachable": 0,
+   "s31_in_all": true,
+   "per": {
+    "PX4/PX4-Autopilot": 7,
+    "betaflight/betaflight": 7,
+    "iNavFlight/inav": 8,
+    "EdgeTX/edgetx": 8,
+    "ExpressLRS/ExpressLRS": 7,
+    "mavlink/qgroundcontrol": 3,
+    "ArduPilot/MissionPlanner": 6,
+    "ArduPilot/MAVProxy": 8,
+    "zephyrproject-rtos/zephyr": 5,
+    "adafruit/circuitpython": 7,
+    "openthread/openthread": 6,
+    "arendst/Tasmota": 8,
+    "esphome/esphome": 5,
+    "openwrt/openwrt": 8,
+    "home-assistant/operating-system": 7,
+    "meshtastic/firmware": 6,
+    "flipperdevices/flipperzero-firmware": 7,
+    "OpenIPC/firmware": 8,
+    "project-chip/connectedhomeip": 6,
+    "LinuxCNC/linuxcnc": 7
+   }
+  },
+  {
+   "U": "B",
+   "theta": 0.6,
+   "min": 3,
+   "max": 8,
+   "unreachable": 0,
+   "s31_in_all": true,
+   "per": {
+    "PX4/PX4-Autopilot": 7,
+    "betaflight/betaflight": 7,
+    "iNavFlight/inav": 8,
+    "EdgeTX/edgetx": 8,
+    "ExpressLRS/ExpressLRS": 7,
+    "mavlink/qgroundcontrol": 3,
+    "ArduPilot/MissionPlanner": 6,
+    "ArduPilot/MAVProxy": 8,
+    "zephyrproject-rtos/zephyr": 5,
+    "adafruit/circuitpython": 7,
+    "openthread/openthread": 6,
+    "arendst/Tasmota": 8,
+    "esphome/esphome": 5,
+    "openwrt/openwrt": 8,
+    "home-assistant/operating-system": 7,
+    "meshtastic/firmware": 6,
+    "flipperdevices/flipperzero-firmware": 7,
+    "OpenIPC/firmware": 8,
+    "project-chip/connectedhomeip": 6,
+    "LinuxCNC/linuxcnc": 7
+   }
+  },
+  {
+   "U": "B",
+   "theta": 0.27,
+   "min": 2,
+   "max": 5,
+   "unreachable": 0,
+   "s31_in_all": true,
+   "per": {
+    "PX4/PX4-Autopilot": 4,
+    "betaflight/betaflight": 4,
+    "iNavFlight/inav": 5,
+    "EdgeTX/edgetx": 5,
+    "ExpressLRS/ExpressLRS": 4,
+    "mavlink/qgroundcontrol": 2,
+    "ArduPilot/MissionPlanner": 3,
+    "ArduPilot/MAVProxy": 5,
+    "zephyrproject-rtos/zephyr": 4,
+    "adafruit/circuitpython": 4,
+    "openthread/openthread": 4,
+    "arendst/Tasmota": 5,
+    "esphome/esphome": 3,
+    "openwrt/openwrt": 5,
+    "home-assistant/operating-system": 4,
+    "meshtastic/firmware": 3,
+    "flipperdevices/flipperzero-firmware": 5,
+    "OpenIPC/firmware": 5,
+    "project-chip/connectedhomeip": 4,
+    "LinuxCNC/linuxcnc": 5
+   }
+  }
+ ],
+ "stable": {
+  "N": [
+   0.48,
+   0.52
+  ],
+  "B": [
+   0.245,
+   0.28
+  ]
+ },
+ "weights": [
+  {
+   "variant": "s11->s12",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s11->s13",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 1,
+    "changed": 13,
+    "range": [
+     3,
+     8
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.554,
+    "max_change": 1,
+    "changed": 13,
+    "range": [
+     3,
+     8
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.36,
+    "max_change": 1,
+    "changed": 18,
+    "range": [
+     2,
+     6
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s11->s14",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.554,
+    "max_change": 1,
+    "changed": 13,
+    "range": [
+     3,
+     8
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.36,
+    "max_change": 1,
+    "changed": 18,
+    "range": [
+     2,
+     6
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s12->s11",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s12->s13",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 1,
+    "changed": 13,
+    "range": [
+     3,
+     8
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.554,
+    "max_change": 1,
+    "changed": 13,
+    "range": [
+     3,
+     8
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.36,
+    "max_change": 1,
+    "changed": 18,
+    "range": [
+     2,
+     6
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s12->s14",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.554,
+    "max_change": 1,
+    "changed": 13,
+    "range": [
+     3,
+     8
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.36,
+    "max_change": 1,
+    "changed": 18,
+    "range": [
+     2,
+     6
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s13->s11",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.439,
+    "max_change": 1,
+    "changed": 20,
+    "range": [
+     2,
+     6
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.18,
+    "max_change": 1,
+    "changed": 11,
+    "range": [
+     1,
+     4
+    ],
+    "unreachable": 0,
+    "s31_in_all": false
+   }
+  },
+  {
+   "variant": "s13->s12",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.439,
+    "max_change": 1,
+    "changed": 20,
+    "range": [
+     2,
+     6
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.18,
+    "max_change": 1,
+    "changed": 11,
+    "range": [
+     1,
+     4
+    ],
+    "unreachable": 0,
+    "s31_in_all": false
+   }
+  },
+  {
+   "variant": "s13->s14",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s21->s22",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 1,
+    "changed": 7,
+    "range": [
+     2,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 1,
+    "changed": 7,
+    "range": [
+     2,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s21->s23",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 1,
+    "changed": 7,
+    "range": [
+     2,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 1,
+    "changed": 7,
+    "range": [
+     2,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s21->s24",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 1,
+    "changed": 7,
+    "range": [
+     2,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 1,
+    "changed": 7,
+    "range": [
+     2,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s22->s21",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s22->s23",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s22->s24",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s23->s21",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s23->s22",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s23->s24",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s31->s32",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 1,
+    "changed": 13,
+    "range": [
+     3,
+     8
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 1,
+    "changed": 13,
+    "range": [
+     2,
+     6
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 1,
+    "changed": 13,
+    "range": [
+     3,
+     8
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 1,
+    "changed": 13,
+    "range": [
+     2,
+     6
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s32->s31",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 1,
+    "changed": 7,
+    "range": [
+     2,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 1,
+    "changed": 7,
+    "range": [
+     2,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s41->s42",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s41->s43",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s42->s41",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 1,
+    "changed": 6,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 1,
+    "changed": 6,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s42->s43",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s43->s41",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 1,
+    "changed": 6,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 1,
+    "changed": 6,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s43->s42",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s51->s52",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s51->s53",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s51->s54",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.441,
+    "max_change": 1,
+    "changed": 7,
+    "range": [
+     2,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.24,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s52->s51",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s52->s53",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s52->s54",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.441,
+    "max_change": 1,
+    "changed": 7,
+    "range": [
+     2,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.24,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s53->s51",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s53->s52",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "s53->s54",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     3,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.441,
+    "max_change": 1,
+    "changed": 7,
+    "range": [
+     2,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.24,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  },
+  {
+   "variant": "равные",
+   "N, прежний": {
+    "theta": 0.496,
+    "max_change": 1,
+    "changed": 7,
+    "range": [
+     2,
+     7
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, прежний": {
+    "theta": 0.27,
+    "max_change": 0,
+    "changed": 0,
+    "range": [
+     2,
+     5
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "N, по процедуре": {
+    "theta": 0.51,
+    "max_change": 1,
+    "changed": 13,
+    "range": [
+     3,
+     8
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   },
+   "B, по процедуре": {
+    "theta": 0.375,
+    "max_change": 1,
+    "changed": 18,
+    "range": [
+     2,
+     6
+    ],
+    "unreachable": 0,
+    "s31_in_all": true
+   }
+  }
+ ]
+}

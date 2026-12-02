@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Если вы используете этот код или данные корпуса, сошлитесь на него так."
 title: "ci-evidence-graph: извлечение параметров профиля графа доказательств целостности из описания конвейера сборки GitHub Actions"
 type: software
-version: 0.4.3
+version: 0.4.4
 date-released: 2026-12-02
 license: Apache-2.0
 repository-code: "https://github.com/alexqzm/ci-evidence-graph"

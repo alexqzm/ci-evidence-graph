@@ -1,0 +1,948 @@
+{
+ "zizmor": "zizmor 1.33.1",
+ "date": "2026-12-02T14:48:38Z",
+ "sets": {
+  "corpus": {
+   "repos": 36,
+   "with_result": 36,
+   "findings": 3721,
+   "by_ident": [
+    [
+     "unpinned-uses",
+     1459
+    ],
+    [
+     "artipacked",
+     633
+    ],
+    [
+     "excessive-permissions",
+     499
+    ],
+    [
+     "template-injection",
+     480
+    ],
+    [
+     "self-repository",
+     445
+    ],
+    [
+     "dangerous-triggers",
+     66
+    ],
+    [
+     "cache-poisoning",
+     25
+    ],
+    [
+     "secrets-inherit",
+     25
+    ],
+    [
+     "unpinned-images",
+     19
+    ],
+    [
+     "dependabot-cooldown",
+     14
+    ],
+    [
+     "archived-uses",
+     13
+    ],
+    [
+     "superfluous-actions",
+     13
+    ],
+    [
+     "github-env",
+     12
+    ],
+    [
+     "insecure-commands",
+     7
+    ],
+    [
+     "adhoc-packages",
+     6
+    ],
+    [
+     "unsound-condition",
+     2
+    ],
+    [
+     "use-trusted-publishing",
+     2
+    ],
+    [
+     "obfuscation",
+     1
+    ]
+   ],
+   "publishing": {
+    "repos": 20,
+    "findings": 2594,
+    "in_lineage": 665,
+    "in_lineage_by_ident": [
+     [
+      "unpinned-uses",
+      314
+     ],
+     [
+      "template-injection",
+      134
+     ],
+     [
+      "artipacked",
+      75
+     ],
+     [
+      "excessive-permissions",
+      62
+     ],
+     [
+      "self-repository",
+      43
+     ],
+     [
+      "superfluous-actions",
+      13
+     ],
+     [
+      "insecure-commands",
+      7
+     ],
+     [
+      "cache-poisoning",
+      5
+     ],
+     [
+      "archived-uses",
+      4
+     ],
+     [
+      "unpinned-images",
+      3
+     ],
+     [
+      "secrets-inherit",
+      2
+     ],
+     [
+      "adhoc-packages",
+      1
+     ],
+     [
+      "use-trusted-publishing",
+      1
+     ],
+     [
+      "dangerous-triggers",
+      1
+     ]
+    ]
+   },
+   "unpinned_uses": {
+    "all": 1459,
+    "platform": 1134,
+    "other": 325
+   },
+   "evidence_jobs": [
+    {
+     "repo": "mavlink/qgroundcontrol",
+     "code": "s22",
+     "job": ".github/workflows/android.yml:build",
+     "ours_dependent": false,
+     "outside_lineage": false,
+     "zizmor_unpinned_nonplatform": [],
+     "zizmor_unpinned_platform": [],
+     "zizmor_cache_poisoning": 0,
+     "zizmor_unpinned_images": 0,
+     "zizmor_other": {}
+    },
+    {
+     "repo": "mavlink/qgroundcontrol",
+     "code": "s22",
+     "job": ".github/workflows/linux.yml:build",
+     "ours_dependent": false,
+     "outside_lineage": false,
+     "zizmor_unpinned_nonplatform": [],
+     "zizmor_unpinned_platform": [],
+     "zizmor_cache_poisoning": 0,
+     "zizmor_unpinned_images": 0,
+     "zizmor_other": {}
+    },
+    {
+     "repo": "mavlink/qgroundcontrol",
+     "code": "s22",
+     "job": ".github/workflows/macos.yml:build",
+     "ours_dependent": false,
+     "outside_lineage": false,
+     "zizmor_unpinned_nonplatform": [],
+     "zizmor_unpinned_platform": [],
+     "zizmor_cache_poisoning": 0,
+     "zizmor_unpinned_images": 0,
+     "zizmor_other": {}
+    },
+    {
+     "repo": "mavlink/qgroundcontrol",
+     "code": "s22",
+     "job": ".github/workflows/windows.yml:build",
+     "ours_dependent": false,
+     "outside_lineage": false,
+     "zizmor_unpinned_nonplatform": [],
+     "zizmor_unpinned_platform": [],
+     "zizmor_cache_poisoning": 0,
+     "zizmor_unpinned_images": 0,
+     "zizmor_other": {}
+    },
+    {
+     "repo": "mavlink/qgroundcontrol",
+     "code": "s42",
+     "job": ".github/workflows/macos.yml:build",
+     "ours_dependent": false,
+     "outside_lineage": false,
+     "zizmor_unpinned_nonplatform": [],
+     "zizmor_unpinned_platform": [],
+     "zizmor_cache_poisoning": 0,
+     "zizmor_unpinned_images": 0,
+     "zizmor_other": {}
+    },
+    {
+     "repo": "ArduPilot/MissionPlanner",
+     "code": "s42",
+     "job": ".github/workflows/android.yml:buildAPK",
+     "ours_dependent": true,
+     "outside_lineage": false,
+     "zizmor_unpinned_nonplatform": [
+      "\"marvinpinto/action-automatic-releases@v1.2.1\"",
+      "r0adkll/sign-android-release@v1"
+     ],
+     "zizmor_unpinned_platform": [
+      "actions/cache@v4",
+      "actions/checkout@v2",
+      "actions/upload-artifact@v4"
+     ],
+     "zizmor_cache_poisoning": 1,
+     "zizmor_unpinned_images": 0,
+     "zizmor_other": {
+      "artipacked": 1,
+      "excessive-permissions": 2,
+      "cache-poisoning": 1,
+      "archived-uses": 1
+     }
+    },
+    {
+     "repo": "esphome/esphome",
+     "code": "s42",
+     "job": ".github/workflows/release.yml:deploy-pypi",
+     "ours_dependent": true,
+     "outside_lineage": false,
+     "zizmor_unpinned_nonplatform": [
+      "pypa/gh-action-pypi-publish@v1.14.3"
+     ],
+     "zizmor_unpinned_platform": [
+      "actions/checkout@v7.0.1",
+      "actions/setup-python@v7.1.0"
+     ],
+     "zizmor_cache_poisoning": 0,
+     "zizmor_unpinned_images": 0,
+     "zizmor_other": {
+      "artipacked": 1
+     }
+    },
+    {
+     "repo": "home-assistant/operating-system",
+     "code": "s42",
+     "job": ".github/workflows/build.yaml:sign",
+     "ours_dependent": true,
+     "outside_lineage": false,
+     "zizmor_unpinned_nonplatform": [
+      "shogo82148/actions-upload-release-asset@v1.10.7",
+      "sigstore/cosign-installer@v4.1.3"
+     ],
+     "zizmor_unpinned_platform": [
+      "actions/download-artifact@v8.0.2",
+      "actions/setup-python@v7.1.0"
+     ],
+     "zizmor_cache_poisoning": 0,
+     "zizmor_unpinned_images": 0,
+     "zizmor_other": {
+      "excessive-permissions": 1,
+      "template-injection": 1
+     }
+    },
+    {
+     "repo": "meshtastic/firmware",
+     "code": "s42",
+     "job": ".github/workflows/main_matrix.yml:build-debian-src/build-debian-src",
+     "ours_dependent": true,
+     "outside_lineage": false,
+     "zizmor_unpinned_nonplatform": [
+      "crazy-max/ghaction-import-gpg@v7"
+     ],
+     "zizmor_unpinned_platform": [
+      "actions/cache/restore@v6",
+      "actions/cache/save@v6",
+      "actions/checkout@v7",
+      "actions/upload-artifact@v7"
+     ],
+     "zizmor_cache_poisoning": 0,
+     "zizmor_unpinned_images": 0,
+     "zizmor_other": {
+      "artipacked": 1
+     }
+    },
+    {
+     "repo": "meshtastic/firmware",
+     "code": "s42",
+     "job": ".github/workflows/main_matrix.yml:release-artifacts",
+     "ours_dependent": true,
+     "outside_lineage": false,
+     "zizmor_unpinned_nonplatform": [
+      "softprops/action-gh-release@v3"
+     ],
+     "zizmor_unpinned_platform": [
+      "actions/checkout@v7",
+      "actions/download-artifact@v8",
+      "actions/setup-python@v7",
+      "actions/upload-artifact@v7"
+     ],
+     "zizmor_cache_poisoning": 0,
+     "zizmor_unpinned_images": 0,
+     "zizmor_other": {
+      "artipacked": 1,
+      "excessive-permissions": 1,
+      "template-injection": 13,
+      "superfluous-actions": 1
+     }
+    }
+   ],
+   "dependence_vs_zizmor": {
+    "зависимо; находки zizmor есть": 5,
+    "независимо; находки zizmor нет": 5
+   },
+   "audits": {
+    "cache-poisoning": {
+     "in_publishing_repos": 22,
+     "in_lineage": 5,
+     "lineage_jobs": 5,
+     "repos_with_lineage_finding": 3,
+     "lineage_items": [
+      "ArduPilot/MissionPlanner:.github/workflows/android.yml:buildAPK:High",
+      "LinuxCNC/linuxcnc:.github/workflows/ci.yml:htmldocs:High",
+      "LinuxCNC/linuxcnc:.github/workflows/ci.yml:rip-and-test-clang:High",
+      "LinuxCNC/linuxcnc:.github/workflows/ci.yml:rip-and-test:High",
+      "OpenIPC/firmware:.github/workflows/build-one.yml:buildroot:High"
+     ]
+    },
+    "dangerous-triggers": {
+     "in_publishing_repos": 45,
+     "in_lineage": 1,
+     "lineage_jobs": 0,
+     "repos_with_lineage_finding": 1,
+     "lineage_items": [
+      "OpenIPC/firmware:.github/workflows/image.yml:workflow:High"
+     ]
+    },
+    "use-trusted-publishing": {
+     "in_publishing_repos": 2,
+     "in_lineage": 1,
+     "lineage_jobs": 1,
+     "repos_with_lineage_finding": 1,
+     "lineage_items": [
+      "ArduPilot/MAVProxy:.github/workflows/python-publish.yml:deploy:Informational"
+     ]
+    },
+    "artipacked": {
+     "in_publishing_repos": 380,
+     "in_lineage": 75,
+     "lineage_jobs": 72,
+     "repos_with_lineage_finding": 16,
+     "lineage_items": null
+    },
+    "template-injection": {
+     "in_publishing_repos": 380,
+     "in_lineage": 134,
+     "lineage_jobs": 34,
+     "repos_with_lineage_finding": 12,
+     "lineage_items": null
+    },
+    "excessive-permissions": {
+     "in_publishing_repos": 276,
+     "in_lineage": 62,
+     "lineage_jobs": 44,
+     "repos_with_lineage_finding": 14,
+     "lineage_items": null
+    },
+    "unpinned-images": {
+     "in_publishing_repos": 16,
+     "in_lineage": 3,
+     "lineage_jobs": 3,
+     "repos_with_lineage_finding": 2,
+     "lineage_items": [
+      "EdgeTX/edgetx:.github/workflows/nightly.yml:build:High",
+      "PX4/PX4-Autopilot:.github/workflows/build_all_targets.yml:seed:High",
+      "PX4/PX4-Autopilot:.github/workflows/build_all_targets.yml:setup:High"
+     ]
+    },
+    "secrets-inherit": {
+     "in_publishing_repos": 23,
+     "in_lineage": 2,
+     "lineage_jobs": 2,
+     "repos_with_lineage_finding": 1,
+     "lineage_items": null
+    },
+    "github-env": {
+     "in_publishing_repos": 12,
+     "in_lineage": 0,
+     "lineage_jobs": 0,
+     "repos_with_lineage_finding": 0,
+     "lineage_items": null
+    }
+   },
+   "unpinned_code_jobs": {
+    "zizmor": 40,
+    "ours": 54,
+    "both": 40,
+    "zizmor_only": []
+   },
+   "lineage_jobs_total": 126,
+   "lineage_jobs_with_unpinned_nonplatform_uses": 39,
+   "severity_in_lineage": [
+    [
+     "High",
+     381
+    ],
+    [
+     "Medium",
+     131
+    ],
+    [
+     "Low",
+     99
+    ],
+    [
+     "Informational",
+     54
+    ]
+   ],
+   "no_result": []
+  },
+  "holdout": {
+   "repos": 9,
+   "with_result": 9,
+   "findings": 1104,
+   "by_ident": [
+    [
+     "unpinned-uses",
+     512
+    ],
+    [
+     "template-injection",
+     199
+    ],
+    [
+     "excessive-permissions",
+     133
+    ],
+    [
+     "artipacked",
+     132
+    ],
+    [
+     "self-repository",
+     49
+    ],
+    [
+     "superfluous-actions",
+     26
+    ],
+    [
+     "github-env",
+     17
+    ],
+    [
+     "cache-poisoning",
+     9
+    ],
+    [
+     "dependabot-cooldown",
+     6
+    ],
+    [
+     "insecure-commands",
+     6
+    ],
+    [
+     "dangerous-triggers",
+     4
+    ],
+    [
+     "secrets-inherit",
+     4
+    ],
+    [
+     "adhoc-packages",
+     4
+    ],
+    [
+     "misfeature",
+     2
+    ],
+    [
+     "github-app",
+     1
+    ]
+   ],
+   "publishing": {
+    "repos": 7,
+    "findings": 921,
+    "in_lineage": 335,
+    "in_lineage_by_ident": [
+     [
+      "unpinned-uses",
+      192
+     ],
+     [
+      "artipacked",
+      37
+     ],
+     [
+      "excessive-permissions",
+      36
+     ],
+     [
+      "superfluous-actions",
+      26
+     ],
+     [
+      "template-injection",
+      21
+     ],
+     [
+      "self-repository",
+      14
+     ],
+     [
+      "cache-poisoning",
+      4
+     ],
+     [
+      "misfeature",
+      2
+     ],
+     [
+      "insecure-commands",
+      1
+     ],
+     [
+      "secrets-inherit",
+      1
+     ],
+     [
+      "dangerous-triggers",
+      1
+     ]
+    ]
+   },
+   "unpinned_uses": {
+    "all": 512,
+    "platform": 375,
+    "other": 137
+   },
+   "evidence_jobs": [
+    {
+     "repo": "mavlink/MAVSDK",
+     "code": "s42",
+     "job": ".github/workflows/pypi.yml:publish",
+     "ours_dependent": true,
+     "outside_lineage": false,
+     "zizmor_unpinned_nonplatform": [
+      "pypa/gh-action-pypi-publish@release/v1"
+     ],
+     "zizmor_unpinned_platform": [
+      "actions/download-artifact@v7"
+     ],
+     "zizmor_cache_poisoning": 0,
+     "zizmor_unpinned_images": 0,
+     "zizmor_other": {
+      "dangerous-triggers": 1
+     }
+    }
+   ],
+   "dependence_vs_zizmor": {
+    "зависимо; находки zizmor есть": 1
+   },
+   "audits": {
+    "cache-poisoning": {
+     "in_publishing_repos": 9,
+     "in_lineage": 4,
+     "lineage_jobs": 3,
+     "repos_with_lineage_finding": 2,
+     "lineage_items": [
+      "Hypfer/Valetudo:.github/workflows/release.yml:publish-release:High",
+      "openmv/openmv:.github/workflows/firmware.yml:build-firmware:High",
+      "openmv/openmv:.github/workflows/firmware.yml:code-size-report:High"
+     ]
+    },
+    "dangerous-triggers": {
+     "in_publishing_repos": 4,
+     "in_lineage": 1,
+     "lineage_jobs": 0,
+     "repos_with_lineage_finding": 1,
+     "lineage_items": [
+      "mavlink/MAVSDK:.github/workflows/pypi.yml:workflow:High"
+     ]
+    },
+    "use-trusted-publishing": {
+     "in_publishing_repos": 0,
+     "in_lineage": 0,
+     "lineage_jobs": 0,
+     "repos_with_lineage_finding": 0,
+     "lineage_items": []
+    },
+    "artipacked": {
+     "in_publishing_repos": 111,
+     "in_lineage": 37,
+     "lineage_jobs": 36,
+     "repos_with_lineage_finding": 7,
+     "lineage_items": null
+    },
+    "template-injection": {
+     "in_publishing_repos": 134,
+     "in_lineage": 21,
+     "lineage_jobs": 9,
+     "repos_with_lineage_finding": 5,
+     "lineage_items": null
+    },
+    "excessive-permissions": {
+     "in_publishing_repos": 110,
+     "in_lineage": 36,
+     "lineage_jobs": 29,
+     "repos_with_lineage_finding": 5,
+     "lineage_items": null
+    },
+    "unpinned-images": {
+     "in_publishing_repos": 0,
+     "in_lineage": 0,
+     "lineage_jobs": 0,
+     "repos_with_lineage_finding": 0,
+     "lineage_items": []
+    },
+    "secrets-inherit": {
+     "in_publishing_repos": 4,
+     "in_lineage": 1,
+     "lineage_jobs": 1,
+     "repos_with_lineage_finding": 1,
+     "lineage_items": null
+    },
+    "github-env": {
+     "in_publishing_repos": 17,
+     "in_lineage": 0,
+     "lineage_jobs": 0,
+     "repos_with_lineage_finding": 0,
+     "lineage_items": null
+    }
+   },
+   "unpinned_code_jobs": {
+    "zizmor": 24,
+    "ours": 30,
+    "both": 24,
+    "zizmor_only": []
+   },
+   "lineage_jobs_total": 51,
+   "lineage_jobs_with_unpinned_nonplatform_uses": 24,
+   "severity_in_lineage": [
+    [
+     "High",
+     201
+    ],
+    [
+     "Low",
+     58
+    ],
+    [
+     "Medium",
+     44
+    ],
+    [
+     "Informational",
+     32
+    ]
+   ],
+   "no_result": []
+  },
+  "holdout2": {
+   "repos": 18,
+   "with_result": 18,
+   "findings": 1069,
+   "by_ident": [
+    [
+     "unpinned-uses",
+     464
+    ],
+    [
+     "artipacked",
+     172
+    ],
+    [
+     "template-injection",
+     169
+    ],
+    [
+     "excessive-permissions",
+     125
+    ],
+    [
+     "self-repository",
+     66
+    ],
+    [
+     "unpinned-images",
+     17
+    ],
+    [
+     "dangerous-triggers",
+     14
+    ],
+    [
+     "cache-poisoning",
+     14
+    ],
+    [
+     "dependabot-cooldown",
+     9
+    ],
+    [
+     "archived-uses",
+     6
+    ],
+    [
+     "superfluous-actions",
+     6
+    ],
+    [
+     "github-env",
+     3
+    ],
+    [
+     "misfeature",
+     2
+    ],
+    [
+     "secrets-inherit",
+     1
+    ],
+    [
+     "unsafe-checkout",
+     1
+    ]
+   ],
+   "publishing": {
+    "repos": 8,
+    "findings": 501,
+    "in_lineage": 210,
+    "in_lineage_by_ident": [
+     [
+      "unpinned-uses",
+      85
+     ],
+     [
+      "template-injection",
+      67
+     ],
+     [
+      "artipacked",
+      18
+     ],
+     [
+      "excessive-permissions",
+      15
+     ],
+     [
+      "superfluous-actions",
+      6
+     ],
+     [
+      "archived-uses",
+      5
+     ],
+     [
+      "cache-poisoning",
+      5
+     ],
+     [
+      "unpinned-images",
+      4
+     ],
+     [
+      "self-repository",
+      2
+     ],
+     [
+      "secrets-inherit",
+      1
+     ],
+     [
+      "unsafe-checkout",
+      1
+     ],
+     [
+      "misfeature",
+      1
+     ]
+    ]
+   },
+   "unpinned_uses": {
+    "all": 464,
+    "platform": 369,
+    "other": 95
+   },
+   "evidence_jobs": [
+    {
+     "repo": "betaflight/betaflight-configurator",
+     "code": "s42",
+     "job": ".github/workflows/build-release.yml:modern_build/build",
+     "ours_dependent": false,
+     "outside_lineage": false,
+     "zizmor_unpinned_nonplatform": [],
+     "zizmor_unpinned_platform": [
+      "actions/cache@v5",
+      "actions/checkout@v5",
+      "actions/setup-java@v5",
+      "actions/setup-node@v5",
+      "actions/upload-artifact@v6"
+     ],
+     "zizmor_cache_poisoning": 0,
+     "zizmor_unpinned_images": 0,
+     "zizmor_other": {
+      "unsafe-checkout": 1
+     }
+    },
+    {
+     "repo": "betaflight/betaflight-configurator",
+     "code": "s42",
+     "job": ".github/workflows/tauri-nightly.yml:android",
+     "ours_dependent": false,
+     "outside_lineage": false,
+     "zizmor_unpinned_nonplatform": [],
+     "zizmor_unpinned_platform": [
+      "actions/checkout@v5",
+      "actions/setup-java@v5",
+      "actions/setup-node@v5",
+      "actions/upload-artifact@v6"
+     ],
+     "zizmor_cache_poisoning": 0,
+     "zizmor_unpinned_images": 0,
+     "zizmor_other": {}
+    }
+   ],
+   "dependence_vs_zizmor": {
+    "независимо; находки zizmor нет": 2
+   },
+   "audits": {
+    "cache-poisoning": {
+     "in_publishing_repos": 10,
+     "in_lineage": 5,
+     "lineage_jobs": 3,
+     "repos_with_lineage_finding": 3,
+     "lineage_items": [
+      "bdring/FluidNC:.github/workflows/manual.yml:build:High",
+      "emuflight/EmuFlight:.github/workflows/build.yml:build:High",
+      "speeduino/speeduino:.github/workflows/create-release.yml:build:High"
+     ]
+    },
+    "dangerous-triggers": {
+     "in_publishing_repos": 4,
+     "in_lineage": 0,
+     "lineage_jobs": 0,
+     "repos_with_lineage_finding": 0,
+     "lineage_items": []
+    },
+    "use-trusted-publishing": {
+     "in_publishing_repos": 0,
+     "in_lineage": 0,
+     "lineage_jobs": 0,
+     "repos_with_lineage_finding": 0,
+     "lineage_items": []
+    },
+    "artipacked": {
+     "in_publishing_repos": 74,
+     "in_lineage": 18,
+     "lineage_jobs": 18,
+     "repos_with_lineage_finding": 8,
+     "lineage_items": null
+    },
+    "template-injection": {
+     "in_publishing_repos": 85,
+     "in_lineage": 67,
+     "lineage_jobs": 11,
+     "repos_with_lineage_finding": 5,
+     "lineage_items": null
+    },
+    "excessive-permissions": {
+     "in_publishing_repos": 55,
+     "in_lineage": 15,
+     "lineage_jobs": 11,
+     "repos_with_lineage_finding": 7,
+     "lineage_items": null
+    },
+    "unpinned-images": {
+     "in_publishing_repos": 17,
+     "in_lineage": 4,
+     "lineage_jobs": 4,
+     "repos_with_lineage_finding": 1,
+     "lineage_items": [
+      "qmk/qmk_firmware:.github/workflows/api.yml:api_data:High",
+      "qmk/qmk_firmware:.github/workflows/ci_build_major_branch.yml:determine_concurrency:High",
+      "qmk/qmk_firmware:.github/workflows/ci_build_major_branch_keymap.yml:build_targets:High",
+      "qmk/qmk_firmware:.github/workflows/ci_build_major_branch_keymap.yml:generate_targets:High"
+     ]
+    },
+    "secrets-inherit": {
+     "in_publishing_repos": 1,
+     "in_lineage": 1,
+     "lineage_jobs": 1,
+     "repos_with_lineage_finding": 1,
+     "lineage_items": null
+    },
+    "github-env": {
+     "in_publishing_repos": 0,
+     "in_lineage": 0,
+     "lineage_jobs": 0,
+     "repos_with_lineage_finding": 0,
+     "lineage_items": null
+    }
+   },
+   "unpinned_code_jobs": {
+    "zizmor": 12,
+    "ours": 16,
+    "both": 12,
+    "zizmor_only": []
+   },
+   "lineage_jobs_total": 33,
+   "lineage_jobs_with_unpinned_nonplatform_uses": 9,
+   "severity_in_lineage": [
+    [
+     "High",
+     108
+    ],
+    [
+     "Informational",
+     38
+    ],
+    [
+     "Medium",
+     33
+    ],
+    [
+     "Low",
+     31
+    ]
+   ],
+   "no_result": []
+  }
+ }
+}

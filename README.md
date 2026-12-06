@@ -1,5 +1,7 @@
 # ci-evidence-graph
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24906176.svg)](https://doi.org/10.5281/zenodo.24906176)
+
 Анализатор извлекает из описания конвейера сборки GitHub Actions параметры профиля политики графа доказательств целостности для метода SCII ([scii-gate](https://github.com/alexqzm/scii-gate)):
 
 - линию происхождения выпуска --- задачи публикации и все задачи, результаты которых им передаются, с моделью доверия событий (`pull_request_target`, `issue_comment`, `workflow_run` от недоверенного источника);
@@ -115,4 +117,4 @@ Apache-2.0, см. `LICENSE`.
 
 ## Цитирование
 
-См. `CITATION.cff`.
+Версия 0.4.5, по которой получены результаты статьи, архивирована на Zenodo: DOI [10.5281/zenodo.24906176](https://doi.org/10.5281/zenodo.24906176). См. также `CITATION.cff`.

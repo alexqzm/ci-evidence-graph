@@ -20,13 +20,13 @@
   ".github/workflows/selftest.yml:demo-app/rebuild"
  ],
  "evidence": {
-  "s41": {
+  "s13": {
    "jobs": [
     ".github/workflows/selftest.yml:demo-app/analyze"
    ],
    "dependent": []
   },
-  "s13": {
+  "s41": {
    "jobs": [
     ".github/workflows/selftest.yml:demo-app/analyze"
    ],
@@ -114,6 +114,7 @@
   "third_party_refs": 22,
   "third_party_unpinned": 0,
   "third_party_unpinned_nonplatform": 0,
+  "third_party_locked": 0,
   "containers": 0,
   "containers_unpinned": 0,
   "downloads": 0,
@@ -128,6 +129,8 @@
  "hygiene": {
   "all_third_party_refs": 25,
   "all_third_party_unpinned": 0,
+  "all_third_party_locked": 0,
+  "lock_workflows": 0,
   "pwn_request_jobs": [],
   "workflow_run_artifacts": [],
   "cache_poisoning_path": false,
@@ -800,7 +803,7 @@
    }
   }
  },
- "seconds": 0.0376,
+ "seconds": 0.0396,
  "workflow_files": 3,
  "steps": 49
 }

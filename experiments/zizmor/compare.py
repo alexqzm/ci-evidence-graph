@@ -27,7 +27,14 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
-from cigraph.workflow import load_repo  # noqa: E402
+from cigraph.workflow import load_lock, load_repo  # noqa: E402
+
+# zizmor 1.33.1 ищет lock-файл в корне git-репозитория, найденном вверх от входного каталога
+# (crates/zizmor/src/registry/input/root.rs, models/lock.rs). Каталоги проектов лежали внутри одного
+# репозитория (ветка zizmor-input), поэтому lock-файлы проектов не учитывались. --lock-aware повторяет правило
+# zizmor при запуске в клоне самого проекта (audit/unpinned_uses.rs): находки unpinned-uses в шагах процесса,
+# подключённого к lock-файлу, снимаются; в составных действиях и вызовах процессов остаются.
+LOCK_AWARE = False
 
 SETS = {  # выборка: (результаты анализатора, снимки)
     "corpus": ("results/corpus.json", "corpus/data/repos"),
@@ -70,7 +77,8 @@ def job_map(snapshot: Path):
             acts = set()
             for s in j.steps:
                 if s.origin.startswith("composite:"):
-                    acts.add(s.origin.split(":", 1)[1].lstrip("./").rstrip("/"))
+                    # «./.github/actions/x» -> «.github/actions/x» (lstrip("./") отрезал бы и точку каталога .github)
+                    acts.add(s.origin.split(":", 1)[1].removeprefix("./").rstrip("/"))
             out[j.key] = (j.wf, j.id, acts)
     return out
 
@@ -90,6 +98,12 @@ def analyze_set(tag: str, zdir: Path, res_path: Path, snap_root: Path):
             per_repo.append({"repo": name, "zizmor": "нет результата"})
             continue
         jm = job_map(snap_root / repo_dir)
+        lock = load_lock(snap_root / repo_dir) if LOCK_AWARE else None
+        if lock:
+            findings = [f for f in findings if not (
+                f["ident"] == "unpinned-uses" and route_keys(primary(f))[:1] == ["jobs"]
+                and route_keys(primary(f))[2:3] == ["steps"]
+                and rel_path(primary(f)["symbolic"]["key"]["Local"]["verbatim_path"], repo_dir) in lock.workflows)]
         lineage = [k for k in r.get("lineage", []) if k in jm]
         lin_pairs = {(jm[k][0], jm[k][1]) for k in lineage}
         lin_files = {jm[k][0] for k in lineage}
@@ -233,7 +247,12 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("zizmor_dir")
     ap.add_argument("--out", default=str(HERE))
+    ap.add_argument("--lock-aware", action="store_true",
+                    help="снять находки unpinned-uses в шагах процессов под lock-файлом (как zizmor в клоне проекта)")
     a = ap.parse_args(argv)
+    global LOCK_AWARE
+    LOCK_AWARE = a.lock_aware
+    sfx = "_lock" if a.lock_aware else ""
     zdir = Path(a.zizmor_dir)
     all_rows, summary = [], {"zizmor": (zdir / "version.txt").read_text().strip(),
                              "date": (zdir / "date.txt").read_text().strip(), "sets": {}}
@@ -245,11 +264,11 @@ def main(argv=None) -> int:
     out = Path(a.out)
     cols = ["set", "repo", "publishing", "ident", "severity", "confidence", "file", "line", "level", "job", "target",
             "platform_target", "in_lineage", "evidence_in_job"]
-    with open(out / "findings.tsv", "w", encoding="utf-8") as fh:
+    with open(out / f"findings{sfx}.tsv", "w", encoding="utf-8") as fh:
         fh.write("\t".join(cols) + "\n")
         for x in all_rows:
             fh.write("\t".join(str(x[c]) for c in cols) + "\n")
-    (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / f"summary{sfx}.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     for tag, s in summary["sets"].items():
         print(tag, s["repos"], "проектов,", s["findings"], "находок; публикующих", s["publishing"]["repos"],
               "в линиях", s["publishing"]["in_lineage"], "из", s["publishing"]["findings"])

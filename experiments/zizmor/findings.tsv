@@ -94,10 +94,10 @@ corpus	PX4/PX4-Autopilot	True	template-injection	High	High	.github/actions/build
 corpus	PX4/PX4-Autopilot	True	unpinned-uses	High	High	.github/actions/build-deb/action.yml	23	action		actions/cache/restore@v5	True	False	
 corpus	PX4/PX4-Autopilot	True	unpinned-uses	High	High	.github/actions/build-deb/action.yml	55	action		actions/cache/save@v5	True	False	
 corpus	PX4/PX4-Autopilot	True	unpinned-uses	High	High	.github/actions/build-deb/action.yml	111	action		actions/upload-artifact@v7	True	False	
-corpus	PX4/PX4-Autopilot	True	unpinned-uses	High	High	.github/actions/save-ccache/action.yml	19	action		actions/cache/save@v5	True	False	
-corpus	PX4/PX4-Autopilot	True	template-injection	High	High	.github/actions/setup-ccache/action.yml	49	action			False	False	
-corpus	PX4/PX4-Autopilot	True	template-injection	High	High	.github/actions/setup-ccache/action.yml	52	action			False	False	
-corpus	PX4/PX4-Autopilot	True	unpinned-uses	High	High	.github/actions/setup-ccache/action.yml	36	action		actions/cache/restore@v5	True	False	
+corpus	PX4/PX4-Autopilot	True	unpinned-uses	High	High	.github/actions/save-ccache/action.yml	19	action		actions/cache/save@v5	True	True	
+corpus	PX4/PX4-Autopilot	True	template-injection	High	High	.github/actions/setup-ccache/action.yml	49	action			False	True	
+corpus	PX4/PX4-Autopilot	True	template-injection	High	High	.github/actions/setup-ccache/action.yml	52	action			False	True	
+corpus	PX4/PX4-Autopilot	True	unpinned-uses	High	High	.github/actions/setup-ccache/action.yml	36	action		actions/cache/restore@v5	True	True	
 corpus	PX4/PX4-Autopilot	True	artipacked	Low	Low	.github/workflows/build_all_targets.yml	127	job	group_targets		False	True	s43
 corpus	PX4/PX4-Autopilot	True	artipacked	Low	Low	.github/workflows/build_all_targets.yml	224	job	seed		False	True	
 corpus	PX4/PX4-Autopilot	True	artipacked	Low	Low	.github/workflows/build_all_targets.yml	257	job	setup		False	True	
@@ -586,8 +586,8 @@ corpus	iNavFlight/inav	True	unpinned-uses	High	High	.github/workflows/pr-test-bu
 corpus	iNavFlight/inav	True	unpinned-uses	High	High	.github/workflows/pr-test-builds.yml	108	job	publish	actions/github-script@v7	True	False	
 corpus	iNavFlight/inav	True	artipacked	Medium	Low	.github/workflows/sync-maintenance-branches.yml	34	job	sync		False	False	
 corpus	iNavFlight/inav	True	unpinned-uses	High	High	.github/workflows/sync-maintenance-branches.yml	34	job	sync	actions/checkout@v4	True	False	
-corpus	EdgeTX/edgetx	True	unpinned-uses	High	High	.github/actions/fetch_deps/action.yml	22	action		actions/cache@v6	True	False	
-corpus	EdgeTX/edgetx	True	github-env	High	Low	.github/actions/fetch_deps/action.yml	40	action			False	False	
+corpus	EdgeTX/edgetx	True	unpinned-uses	High	High	.github/actions/fetch_deps/action.yml	22	action		actions/cache@v6	True	True	
+corpus	EdgeTX/edgetx	True	github-env	High	Low	.github/actions/fetch_deps/action.yml	40	action			False	True	
 corpus	EdgeTX/edgetx	True	unpinned-uses	High	High	.github/actions/python_dependencies/action.yml	12	action		astral-sh/setup-uv@v10.0.1	False	False	
 corpus	EdgeTX/edgetx	True	github-env	High	Low	.github/actions/python_dependencies/action.yml	20	action			False	False	
 corpus	EdgeTX/edgetx	True	github-env	High	Low	.github/actions/python_dependencies/action.yml	20	action			False	False	
@@ -1667,33 +1667,33 @@ corpus	micropython/micropython	False	unpinned-uses	High	High	.github/workflows/p
 corpus	micropython/micropython	False	artipacked	Low	Low	.github/workflows/ruff.yml	9	job	ruff		False	False	
 corpus	micropython/micropython	False	excessive-permissions	Medium	Medium	.github/workflows/ruff.yml	6	job	ruff		False	False	
 corpus	micropython/micropython	False	unpinned-uses	High	High	.github/workflows/ruff.yml	9	job	ruff	actions/checkout@v7	True	False	
-corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/deps/apt_packages/action.yml	19	action		actions/cache/restore@v5	True	False	
-corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/deps/apt_packages/action.yml	57	action		actions/cache/save@v5	True	False	
-corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/deps/external/action.yml	26	action		carlosperate/arm-none-eabi-gcc-action@v1	False	False	
-corpus	adafruit/circuitpython	True	self-repository	Low	High	.github/actions/deps/external/action.yml	50	action			False	False	
-corpus	adafruit/circuitpython	True	self-repository	Low	High	.github/actions/deps/ports/action.yml	16	action			False	False	
-corpus	adafruit/circuitpython	True	self-repository	Low	High	.github/actions/deps/ports/action.yml	20	action			False	False	
-corpus	adafruit/circuitpython	True	self-repository	Low	High	.github/actions/deps/ports/action.yml	24	action			False	False	
-corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/deps/ports/espressif/action.yml	22	action		actions/cache@v5	True	False	
-corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/deps/ports/espressif/action.yml	30	action		actions/cache@v5	True	False	
-corpus	adafruit/circuitpython	True	github-env	High	Low	.github/actions/deps/ports/nordic/action.yml	7	action			False	False	
-corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/deps/ports/zephyr-cp/action.yml	36	action		zephyrproject-rtos/action-zephyr-setup@v1	False	False	
-corpus	adafruit/circuitpython	True	github-env	High	Low	.github/actions/deps/ports/zephyr-cp/action.yml	24	action			False	False	
-corpus	adafruit/circuitpython	True	self-repository	Low	High	.github/actions/deps/ports/zephyr-cp/action.yml	18	action			False	False	
-corpus	adafruit/circuitpython	True	self-repository	Low	High	.github/actions/deps/ports/zephyr-cp/action.yml	32	action			False	False	
-corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/deps/python/action.yml	19	action		actions/cache@v5	True	False	
-corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/deps/python/action.yml	27	action		actions/cache/restore@v5	True	False	
-corpus	adafruit/circuitpython	True	template-injection	High	High	.github/actions/deps/submodules/action.yml	51	action			False	False	
-corpus	adafruit/circuitpython	True	template-injection	High	High	.github/actions/deps/submodules/action.yml	78	action			False	False	
-corpus	adafruit/circuitpython	True	template-injection	High	High	.github/actions/deps/submodules/action.yml	96	action			False	False	
-corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/deps/submodules/action.yml	57	action		actions/cache@v5	True	False	
-corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/deps/submodules/action.yml	65	action		actions/cache/restore@v5	True	False	
-corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/deps/submodules/action.yml	84	action		actions/cache@v5	True	False	
-corpus	adafruit/circuitpython	True	github-env	High	Low	.github/actions/deps/submodules/action.yml	102	action			False	False	
-corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/mpy_cross/action.yml	19	action		actions/download-artifact@v8	True	False	
-corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/mpy_cross/action.yml	39	action		actions/upload-artifact@v7	True	False	
-corpus	adafruit/circuitpython	True	template-injection	High	High	.github/actions/upload_aws/action.yml	30	action			False	False	
-corpus	adafruit/circuitpython	True	template-injection	High	High	.github/actions/upload_aws/action.yml	30	action			False	False	
+corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/deps/apt_packages/action.yml	19	action		actions/cache/restore@v5	True	True	
+corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/deps/apt_packages/action.yml	57	action		actions/cache/save@v5	True	True	
+corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/deps/external/action.yml	26	action		carlosperate/arm-none-eabi-gcc-action@v1	False	True	
+corpus	adafruit/circuitpython	True	self-repository	Low	High	.github/actions/deps/external/action.yml	50	action			False	True	
+corpus	adafruit/circuitpython	True	self-repository	Low	High	.github/actions/deps/ports/action.yml	16	action			False	True	
+corpus	adafruit/circuitpython	True	self-repository	Low	High	.github/actions/deps/ports/action.yml	20	action			False	True	
+corpus	adafruit/circuitpython	True	self-repository	Low	High	.github/actions/deps/ports/action.yml	24	action			False	True	
+corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/deps/ports/espressif/action.yml	22	action		actions/cache@v5	True	True	
+corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/deps/ports/espressif/action.yml	30	action		actions/cache@v5	True	True	
+corpus	adafruit/circuitpython	True	github-env	High	Low	.github/actions/deps/ports/nordic/action.yml	7	action			False	True	
+corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/deps/ports/zephyr-cp/action.yml	36	action		zephyrproject-rtos/action-zephyr-setup@v1	False	True	
+corpus	adafruit/circuitpython	True	github-env	High	Low	.github/actions/deps/ports/zephyr-cp/action.yml	24	action			False	True	
+corpus	adafruit/circuitpython	True	self-repository	Low	High	.github/actions/deps/ports/zephyr-cp/action.yml	18	action			False	True	
+corpus	adafruit/circuitpython	True	self-repository	Low	High	.github/actions/deps/ports/zephyr-cp/action.yml	32	action			False	True	
+corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/deps/python/action.yml	19	action		actions/cache@v5	True	True	
+corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/deps/python/action.yml	27	action		actions/cache/restore@v5	True	True	
+corpus	adafruit/circuitpython	True	template-injection	High	High	.github/actions/deps/submodules/action.yml	51	action			False	True	
+corpus	adafruit/circuitpython	True	template-injection	High	High	.github/actions/deps/submodules/action.yml	78	action			False	True	
+corpus	adafruit/circuitpython	True	template-injection	High	High	.github/actions/deps/submodules/action.yml	96	action			False	True	
+corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/deps/submodules/action.yml	57	action		actions/cache@v5	True	True	
+corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/deps/submodules/action.yml	65	action		actions/cache/restore@v5	True	True	
+corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/deps/submodules/action.yml	84	action		actions/cache@v5	True	True	
+corpus	adafruit/circuitpython	True	github-env	High	Low	.github/actions/deps/submodules/action.yml	102	action			False	True	
+corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/mpy_cross/action.yml	19	action		actions/download-artifact@v8	True	True	
+corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/actions/mpy_cross/action.yml	39	action		actions/upload-artifact@v7	True	True	
+corpus	adafruit/circuitpython	True	template-injection	High	High	.github/actions/upload_aws/action.yml	30	action			False	True	
+corpus	adafruit/circuitpython	True	template-injection	High	High	.github/actions/upload_aws/action.yml	30	action			False	True	
 corpus	adafruit/circuitpython	True	excessive-permissions	Medium	Medium	.github/workflows/build-board-custom.yml	38	job	build		False	False	
 corpus	adafruit/circuitpython	True	template-injection	High	High	.github/workflows/build-board-custom.yml	79	job	build		False	False	
 corpus	adafruit/circuitpython	True	unpinned-uses	High	High	.github/workflows/build-board-custom.yml	73	job	build	actions/setup-python@v6	True	False	
@@ -2212,8 +2212,8 @@ corpus	home-assistant/operating-system	True	template-injection	Informational	Low
 corpus	home-assistant/operating-system	True	template-injection	Informational	Low	.github/actions/bump-rpi-imager-version/action.yml	83	action			False	False	
 corpus	home-assistant/operating-system	True	template-injection	Informational	Low	.github/actions/bump-rpi-imager-version/action.yml	83	action			False	False	
 corpus	home-assistant/operating-system	True	template-injection	Informational	Low	.github/actions/bump-rpi-imager-version/action.yml	83	action			False	False	
-corpus	home-assistant/operating-system	True	template-injection	High	High	.github/actions/haos-builder-command/action.yml	21	action			False	False	
-corpus	home-assistant/operating-system	True	template-injection	High	High	.github/actions/haos-builder-command/action.yml	22	action			False	False	
+corpus	home-assistant/operating-system	True	template-injection	High	High	.github/actions/haos-builder-command/action.yml	21	action			False	True	
+corpus	home-assistant/operating-system	True	template-injection	High	High	.github/actions/haos-builder-command/action.yml	22	action			False	True	
 corpus	home-assistant/operating-system	True	unpinned-uses	High	High	.github/workflows/actions-lock.yaml	29	job	verify	actions/checkout@v7.0.1	True	False	
 corpus	home-assistant/operating-system	True	excessive-permissions	Medium	Medium	.github/workflows/artifacts-index.yaml	37	job	build-index		False	True	
 corpus	home-assistant/operating-system	True	template-injection	High	High	.github/workflows/artifacts-index.yaml	62	job	build-index		False	True	
@@ -2300,11 +2300,11 @@ corpus	meshtastic/firmware	True	unpinned-uses	High	High	.github/actions/build-va
 corpus	meshtastic/firmware	True	unpinned-uses	High	High	.github/actions/build-variant/action.yml	90	action		dsaltares/fetch-gh-release-asset@master	False	False	
 corpus	meshtastic/firmware	True	unpinned-uses	High	High	.github/actions/build-variant/action.yml	103	action		actions/upload-artifact@v7	True	False	
 corpus	meshtastic/firmware	True	self-repository	Low	High	.github/actions/build-variant/action.yml	44	action			False	False	
-corpus	meshtastic/firmware	True	artipacked	Low	Low	.github/actions/setup-base/action.yml	7	action			False	False	
-corpus	meshtastic/firmware	True	unpinned-uses	High	High	.github/actions/setup-base/action.yml	8	action		actions/checkout@v7	True	False	
-corpus	meshtastic/firmware	True	unpinned-uses	High	High	.github/actions/setup-base/action.yml	19	action		actions/setup-python@v7	True	False	
-corpus	meshtastic/firmware	True	self-repository	Low	High	.github/actions/setup-native/action.yml	9	action			False	False	
-corpus	meshtastic/firmware	True	unpinned-uses	High	High	.github/actions/setup-native-test/action.yml	11	action		actions/setup-python@v7	True	False	
+corpus	meshtastic/firmware	True	artipacked	Low	Low	.github/actions/setup-base/action.yml	7	action			False	True	
+corpus	meshtastic/firmware	True	unpinned-uses	High	High	.github/actions/setup-base/action.yml	8	action		actions/checkout@v7	True	True	
+corpus	meshtastic/firmware	True	unpinned-uses	High	High	.github/actions/setup-base/action.yml	19	action		actions/setup-python@v7	True	True	
+corpus	meshtastic/firmware	True	self-repository	Low	High	.github/actions/setup-native/action.yml	9	action			False	True	
+corpus	meshtastic/firmware	True	unpinned-uses	High	High	.github/actions/setup-native-test/action.yml	11	action		actions/setup-python@v7	True	True	
 corpus	meshtastic/firmware	True	artipacked	Low	Low	.github/workflows/build_debian_src.yml	29	job	build-debian-src		False	True	s42
 corpus	meshtastic/firmware	True	unpinned-uses	High	High	.github/workflows/build_debian_src.yml	30	job	build-debian-src	actions/checkout@v7	True	True	s42
 corpus	meshtastic/firmware	True	unpinned-uses	High	High	.github/workflows/build_debian_src.yml	52	job	build-debian-src	crazy-max/ghaction-import-gpg@v7	False	True	s42
@@ -2602,29 +2602,29 @@ corpus	meshtastic/firmware	True	unpinned-uses	High	High	.github/workflows/trunk_
 corpus	meshtastic/firmware	True	unpinned-uses	High	High	.github/workflows/update_protobufs.yml	35	job	update-protobufs	actions/checkout@v7	True	False	
 corpus	meshtastic/firmware	True	unpinned-uses	High	High	.github/workflows/update_protobufs.yml	92	job	update-protobufs	actions/setup-go@v7	True	False	
 corpus	meshtastic/firmware	True	unpinned-uses	High	High	.github/workflows/update_protobufs.yml	102	job	update-protobufs	peter-evans/create-pull-request@v8	False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	29	action			False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	30	action			False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	33	action			False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	34	action			False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	37	action			False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	38	action			False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	41	action			False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	41	action			False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	45	action			False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	45	action			False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	53	action			False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	55	action			False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	55	action			False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	56	action			False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	61	action			False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	65	action			False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	67	action			False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	71	action			False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	73	action			False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	75	action			False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	77	action			False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	77	action			False	False	
-corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	77	action			False	False	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	29	action			False	True	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	30	action			False	True	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	33	action			False	True	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	34	action			False	True	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	37	action			False	True	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	38	action			False	True	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	41	action			False	True	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	41	action			False	True	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	45	action			False	True	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	45	action			False	True	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	53	action			False	True	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	55	action			False	True	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	55	action			False	True	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	56	action			False	True	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	61	action			False	True	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	65	action			False	True	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	67	action			False	True	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	71	action			False	True	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	73	action			False	True	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	75	action			False	True	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	77	action			False	True	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	77	action			False	True	
+corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/actions/submit_sdk/action.yml	77	action			False	True	
 corpus	flipperdevices/flipperzero-firmware	True	artipacked	Medium	Low	.github/workflows/build.yml	31	job	main		False	True	
 corpus	flipperdevices/flipperzero-firmware	True	excessive-permissions	Medium	Medium	.github/workflows/build.yml	21	job	main		False	True	
 corpus	flipperdevices/flipperzero-firmware	True	template-injection	High	High	.github/workflows/build.yml	43	job	main		False	True	
@@ -2829,20 +2829,20 @@ corpus	OpenIPC/firmware	True	template-injection	Informational	Low	.github/workfl
 corpus	OpenIPC/firmware	True	unpinned-uses	High	High	.github/workflows/vendor-abi.yml	34	job	audit	actions/checkout@v4	True	False	
 corpus	OpenIPC/firmware	True	unpinned-uses	High	High	.github/workflows/vendor-abi.yml	72	job	audit	actions/cache@v4	True	False	
 corpus	OpenIPC/firmware	True	unpinned-uses	High	High	.github/workflows/vendor-abi.yml	110	job	audit	actions/upload-artifact@v4	True	False	
-corpus	project-chip/connectedhomeip	True	template-injection	High	High	.github/actions/bootstrap/action.yaml	31	action			False	False	
-corpus	project-chip/connectedhomeip	True	template-injection	High	High	.github/actions/bootstrap/action.yaml	63	action			False	False	
-corpus	project-chip/connectedhomeip	True	template-injection	High	High	.github/actions/bootstrap/action.yaml	89	action			False	False	
-corpus	project-chip/connectedhomeip	True	self-repository	Low	High	.github/actions/bootstrap/action.yaml	73	action			False	False	
-corpus	project-chip/connectedhomeip	True	self-repository	Low	High	.github/actions/bootstrap/action.yaml	92	action			False	False	
+corpus	project-chip/connectedhomeip	True	template-injection	High	High	.github/actions/bootstrap/action.yaml	31	action			False	True	
+corpus	project-chip/connectedhomeip	True	template-injection	High	High	.github/actions/bootstrap/action.yaml	63	action			False	True	
+corpus	project-chip/connectedhomeip	True	template-injection	High	High	.github/actions/bootstrap/action.yaml	89	action			False	True	
+corpus	project-chip/connectedhomeip	True	self-repository	Low	High	.github/actions/bootstrap/action.yaml	73	action			False	True	
+corpus	project-chip/connectedhomeip	True	self-repository	Low	High	.github/actions/bootstrap/action.yaml	92	action			False	True	
 corpus	project-chip/connectedhomeip	True	self-repository	Low	High	.github/actions/checkout-submodules-and-bootstrap/action.yaml	19	action			False	False	
 corpus	project-chip/connectedhomeip	True	self-repository	Low	High	.github/actions/checkout-submodules-and-bootstrap/action.yaml	21	action			False	False	
 corpus	project-chip/connectedhomeip	True	self-repository	Low	High	.github/actions/checkout-submodules-and-bootstrap/action.yaml	23	action			False	False	
 corpus	project-chip/connectedhomeip	True	self-repository	Low	High	.github/actions/checkout-submodules-and-bootstrap/action.yaml	25	action			False	False	
 corpus	project-chip/connectedhomeip	True	self-repository	Low	High	.github/actions/checkout-submodules-and-bootstrap/action.yaml	30	action			False	False	
-corpus	project-chip/connectedhomeip	True	template-injection	High	High	.github/actions/dynamic/action.yaml	21	action			False	False	
-corpus	project-chip/connectedhomeip	True	template-injection	High	High	.github/actions/dynamic/action.yaml	22	action			False	False	
-corpus	project-chip/connectedhomeip	True	template-injection	High	High	.github/actions/dynamic/action.yaml	30	action			False	False	
-corpus	project-chip/connectedhomeip	True	self-repository	Low	High	.github/actions/dynamic/action.yaml	38	action			False	False	
+corpus	project-chip/connectedhomeip	True	template-injection	High	High	.github/actions/dynamic/action.yaml	21	action			False	True	
+corpus	project-chip/connectedhomeip	True	template-injection	High	High	.github/actions/dynamic/action.yaml	22	action			False	True	
+corpus	project-chip/connectedhomeip	True	template-injection	High	High	.github/actions/dynamic/action.yaml	30	action			False	True	
+corpus	project-chip/connectedhomeip	True	self-repository	Low	High	.github/actions/dynamic/action.yaml	38	action			False	True	
 corpus	project-chip/connectedhomeip	True	template-injection	High	High	.github/actions/setup-ccache/action.yml	57	action			False	False	
 corpus	project-chip/connectedhomeip	True	template-injection	High	High	.github/actions/setup-ccache/action.yml	59	action			False	False	
 corpus	project-chip/connectedhomeip	True	template-injection	High	High	.github/actions/setup-ccache/action.yml	61	action			False	False	
@@ -3770,11 +3770,11 @@ holdout	wled/WLED	True	unpinned-uses	High	High	.github/workflows/usermods.yml	81
 holdout	wled/WLED	True	unpinned-uses	High	High	.github/workflows/usermods.yml	90	job	build	actions/setup-python@v5	True	False	
 holdout	wled/WLED	True	excessive-permissions	Medium	Medium	.github/workflows/wled-ci.yml	10	job	wled_build		False	False	
 holdout	wled/WLED	True	self-repository	Low	High	.github/workflows/wled-ci.yml	11	job	wled_build		False	False	
-holdout	rusefi/rusefi	True	unpinned-uses	High	High	.github/actions/cache-bundle-dependencies/action.yml	7	action		actions/cache@v6	True	False	
-holdout	rusefi/rusefi	True	unpinned-uses	High	High	.github/actions/cache-bundle-dependencies/action.yml	12	action		actions/cache@v6	True	False	
-holdout	rusefi/rusefi	True	unpinned-uses	High	High	.github/actions/setup-java/action.yml	15	action		actions/setup-java@v5	True	False	
-holdout	rusefi/rusefi	True	unpinned-uses	High	High	.github/actions/setup-java/action.yml	20	action		gradle/actions/setup-gradle@v6	False	False	
-holdout	rusefi/rusefi	True	template-injection	High	High	.github/actions/submodule-init/action.yml	32	action			False	False	
+holdout	rusefi/rusefi	True	unpinned-uses	High	High	.github/actions/cache-bundle-dependencies/action.yml	7	action		actions/cache@v6	True	True	
+holdout	rusefi/rusefi	True	unpinned-uses	High	High	.github/actions/cache-bundle-dependencies/action.yml	12	action		actions/cache@v6	True	True	
+holdout	rusefi/rusefi	True	unpinned-uses	High	High	.github/actions/setup-java/action.yml	15	action		actions/setup-java@v5	True	True	
+holdout	rusefi/rusefi	True	unpinned-uses	High	High	.github/actions/setup-java/action.yml	20	action		gradle/actions/setup-gradle@v6	False	True	
+holdout	rusefi/rusefi	True	template-injection	High	High	.github/actions/submodule-init/action.yml	32	action			False	True	
 holdout	rusefi/rusefi	True	template-injection	High	High	.github/actions/unit-test-coverage-report/action.yaml	66	action			False	False	
 holdout	rusefi/rusefi	True	unpinned-uses	High	High	.github/actions/unit-test-coverage-report/action.yaml	36	action		irongut/CodeCoverageSummary@v1.3.0	False	False	
 holdout	rusefi/rusefi	True	unpinned-uses	High	High	.github/actions/unit-test-coverage-report/action.yaml	45	action		dawidd6/action-download-artifact@v11	False	False	
@@ -4583,7 +4583,7 @@ holdout	Hypfer/Valetudo	True	unpinned-uses	High	High	.github/workflows/release.y
 holdout	Hypfer/Valetudo	True	unpinned-uses	High	High	.github/workflows/release.yml	137	job	publish-release	'hypfer/upload-release-asset@v1.2.0'	False	True	
 holdout	Hypfer/Valetudo	True	cache-poisoning	High	Low	.github/workflows/release.yml	13	job	publish-release		False	True	
 holdout	Hypfer/Valetudo	True	excessive-permissions	Medium	Medium	.github/workflows/request.yml	7	job	delete		False	False	
-holdout	OpenHD/OpenHD	True	template-injection	High	High	.github/actions/setup-native-build/action.yml	25	action			False	False	
+holdout	OpenHD/OpenHD	True	template-injection	High	High	.github/actions/setup-native-build/action.yml	25	action			False	True	
 holdout	OpenHD/OpenHD	True	dependabot-cooldown	Medium	High	.github/dependabot.yml	8	other			False	False	
 holdout	OpenHD/OpenHD	True	artipacked	Low	Low	.github/workflows/build_components.yml	96	job	component		False	True	
 holdout	OpenHD/OpenHD	True	unpinned-uses	High	High	.github/workflows/build_components.yml	97	job	component	actions/checkout@v7	True	True	

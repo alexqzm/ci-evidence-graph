@@ -11,9 +11,9 @@ zephyrproject-rtos/zephyr	1	release.yml:release	—	0	5	5	4	4
 adafruit/circuitpython	3	build.yml:mpy-cross-mac, build	—	3	6	7	4	5
 openthread/openthread	1	monthly-release.yml:create-release	—	0	6	6	4	5
 arendst/Tasmota	1	—	—	1	7	8	5	6
-esphome/esphome	1	release.yml:deploy-pypi	—	1	5	5	3	4
+esphome/esphome	1	release.yml:deploy-pypi	—	0	5	5	3	4
 openwrt/openwrt	1	github-release.yml:release	—	0	7	8	5	6
-home-assistant/operating-system	3	artifacts-index.yaml:build-index	—	6	6	7	4	5
+home-assistant/operating-system	3	artifacts-index.yaml:build-index	—	2	6	7	4	5
 meshtastic/firmware	4	—	main_matrix.yml:release-artifacts	5	5	6	3	4
 flipperdevices/flipperzero-firmware	1	build.yml:main	—	2	7	7	5	6
 OpenIPC/firmware	6	build-one.yml:buildroot, image.yml:toolchain, toolchain-asan.yml:toolchain-asan, toolchain.yml:toolchain, uboot.yml:toolchain	—	2	7	8	5	6

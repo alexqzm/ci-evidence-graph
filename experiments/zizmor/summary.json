@@ -83,19 +83,19 @@
    "publishing": {
     "repos": 20,
     "findings": 2594,
-    "in_lineage": 665,
+    "in_lineage": 737,
     "in_lineage_by_ident": [
      [
       "unpinned-uses",
-      314
+      333
      ],
      [
       "template-injection",
-      134
+      172
      ],
      [
       "artipacked",
-      75
+      76
      ],
      [
       "excessive-permissions",
@@ -103,7 +103,7 @@
      ],
      [
       "self-repository",
-      43
+      53
      ],
      [
       "superfluous-actions",
@@ -119,6 +119,10 @@
      ],
      [
       "archived-uses",
+      4
+     ],
+     [
+      "github-env",
       4
      ],
      [
@@ -357,14 +361,14 @@
     },
     "artipacked": {
      "in_publishing_repos": 380,
-     "in_lineage": 75,
+     "in_lineage": 76,
      "lineage_jobs": 72,
      "repos_with_lineage_finding": 16,
      "lineage_items": null
     },
     "template-injection": {
      "in_publishing_repos": 380,
-     "in_lineage": 134,
+     "in_lineage": 172,
      "lineage_jobs": 34,
      "repos_with_lineage_finding": 12,
      "lineage_items": null
@@ -396,24 +400,29 @@
     },
     "github-env": {
      "in_publishing_repos": 12,
-     "in_lineage": 0,
+     "in_lineage": 4,
      "lineage_jobs": 0,
-     "repos_with_lineage_finding": 0,
+     "repos_with_lineage_finding": 2,
      "lineage_items": null
     }
    },
    "unpinned_code_jobs": {
-    "zizmor": 40,
-    "ours": 54,
-    "both": 40,
-    "zizmor_only": []
+    "zizmor": 43,
+    "ours": 53,
+    "both": 42,
+    "zizmor_only": [
+     [
+      "home-assistant/operating-system",
+      ".github/workflows/build.yaml:prepare"
+     ]
+    ]
    },
    "lineage_jobs_total": 126,
    "lineage_jobs_with_unpinned_nonplatform_uses": 39,
    "severity_in_lineage": [
     [
      "High",
-     381
+     442
     ],
     [
      "Medium",
@@ -421,7 +430,7 @@
     ],
     [
      "Low",
-     99
+     110
     ],
     [
      "Informational",
@@ -499,11 +508,11 @@
    "publishing": {
     "repos": 7,
     "findings": 921,
-    "in_lineage": 335,
+    "in_lineage": 341,
     "in_lineage_by_ident": [
      [
       "unpinned-uses",
-      192
+      196
      ],
      [
       "artipacked",
@@ -519,7 +528,7 @@
      ],
      [
       "template-injection",
-      21
+      23
      ],
      [
       "self-repository",
@@ -612,7 +621,7 @@
     },
     "template-injection": {
      "in_publishing_repos": 134,
-     "in_lineage": 21,
+     "in_lineage": 23,
      "lineage_jobs": 9,
      "repos_with_lineage_finding": 5,
      "lineage_items": null
@@ -647,9 +656,9 @@
     }
    },
    "unpinned_code_jobs": {
-    "zizmor": 24,
+    "zizmor": 27,
     "ours": 30,
-    "both": 24,
+    "both": 27,
     "zizmor_only": []
    },
    "lineage_jobs_total": 51,
@@ -657,7 +666,7 @@
    "severity_in_lineage": [
     [
      "High",
-     201
+     207
     ],
     [
      "Low",

@@ -149,6 +149,7 @@
    "third_party_refs": 128,
    "third_party_unpinned": 128,
    "third_party_unpinned_nonplatform": 2,
+   "third_party_locked": 0,
    "containers": 20,
    "containers_unpinned": 14,
    "downloads": 0,
@@ -163,6 +164,8 @@
   "hygiene": {
    "all_third_party_refs": 187,
    "all_third_party_unpinned": 187,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [
     ".github/workflows/test_size_comment.yml:comment"
@@ -1181,7 +1184,7 @@
     }
    }
   },
-  "seconds": 0.2702,
+  "seconds": 0.2541,
   "workflow_files": 36,
   "steps": 425,
   "group": "autopilot",
@@ -1278,6 +1281,7 @@
    "third_party_refs": 14,
    "third_party_unpinned": 14,
    "third_party_unpinned_nonplatform": 5,
+   "third_party_locked": 0,
    "containers": 2,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -1292,6 +1296,8 @@
   "hygiene": {
    "all_third_party_refs": 188,
    "all_third_party_unpinned": 188,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [
     ".github/workflows/pr-ai-review.yml:review"
    ],
@@ -1908,7 +1914,7 @@
     }
    }
   },
-  "seconds": 0.1789,
+  "seconds": 0.2072,
   "workflow_files": 34,
   "steps": 450,
   "group": "autopilot",
@@ -2011,6 +2017,7 @@
    "third_party_refs": 11,
    "third_party_unpinned": 11,
    "third_party_unpinned_nonplatform": 0,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -2025,6 +2032,8 @@
   "hygiene": {
    "all_third_party_refs": 34,
    "all_third_party_unpinned": 33,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -2692,7 +2701,7 @@
     }
    }
   },
-  "seconds": 0.0475,
+  "seconds": 0.0647,
   "workflow_files": 9,
   "steps": 103,
   "group": "autopilot",
@@ -2795,6 +2804,7 @@
    "third_party_refs": 36,
    "third_party_unpinned": 36,
    "third_party_unpinned_nonplatform": 2,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -2809,6 +2819,8 @@
   "hygiene": {
    "all_third_party_refs": 87,
    "all_third_party_unpinned": 87,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [
     ".github/workflows/ci-size-report.yml:publish-baseline",
@@ -3703,7 +3715,7 @@
     }
    }
   },
-  "seconds": 0.0707,
+  "seconds": 0.0652,
   "workflow_files": 13,
   "steps": 183,
   "group": "autopilot",
@@ -3792,6 +3804,7 @@
    "third_party_refs": 10,
    "third_party_unpinned": 10,
    "third_party_unpinned_nonplatform": 4,
+   "third_party_locked": 0,
    "containers": 1,
    "containers_unpinned": 1,
    "downloads": 0,
@@ -3806,6 +3819,8 @@
   "hygiene": {
    "all_third_party_refs": 86,
    "all_third_party_unpinned": 86,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -4477,7 +4492,7 @@
     }
    }
   },
-  "seconds": 0.1084,
+  "seconds": 0.1089,
   "workflow_files": 18,
   "steps": 209,
   "group": "autopilot",
@@ -4575,6 +4590,7 @@
    "third_party_refs": 22,
    "third_party_unpinned": 22,
    "third_party_unpinned_nonplatform": 3,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -4589,6 +4605,8 @@
   "hygiene": {
    "all_third_party_refs": 24,
    "all_third_party_unpinned": 24,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -5221,7 +5239,7 @@
     }
    }
   },
-  "seconds": 0.0121,
+  "seconds": 0.0109,
   "workflow_files": 3,
   "steps": 39,
   "group": "autopilot",
@@ -5301,6 +5319,7 @@
    "third_party_refs": 5,
    "third_party_unpinned": 5,
    "third_party_unpinned_nonplatform": 2,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -5315,6 +5334,8 @@
   "hygiene": {
    "all_third_party_refs": 5,
    "all_third_party_unpinned": 5,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -5859,7 +5880,7 @@
     }
    }
   },
-  "seconds": 0.0052,
+  "seconds": 0.0045,
   "workflow_files": 3,
   "steps": 15,
   "group": "autopilot",
@@ -5915,7 +5936,13 @@
    ".github/workflows/windows.yml:gstreamer-tests"
   ],
   "evidence": {
-   "s22": {
+   "s43": {
+    "jobs": [
+     ".github/workflows/android.yml:build"
+    ],
+    "dependent": []
+   },
+   "s41": {
     "jobs": [
      ".github/workflows/android.yml:build",
      ".github/workflows/linux.yml:build",
@@ -5924,13 +5951,7 @@
     ],
     "dependent": []
    },
-   "s43": {
-    "jobs": [
-     ".github/workflows/android.yml:build"
-    ],
-    "dependent": []
-   },
-   "s41": {
+   "s22": {
     "jobs": [
      ".github/workflows/android.yml:build",
      ".github/workflows/linux.yml:build",
@@ -6019,6 +6040,7 @@
    "third_party_refs": 502,
    "third_party_unpinned": 359,
    "third_party_unpinned_nonplatform": 0,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -6033,6 +6055,8 @@
   "hygiene": {
    "all_third_party_refs": 926,
    "all_third_party_unpinned": 625,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -7045,7 +7069,7 @@
     }
    }
   },
-  "seconds": 1.0039,
+  "seconds": 1.031,
   "workflow_files": 36,
   "steps": 1799,
   "group": "gcs",
@@ -7159,6 +7183,7 @@
    "third_party_refs": 19,
    "third_party_unpinned": 19,
    "third_party_unpinned_nonplatform": 4,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -7173,6 +7198,8 @@
   "hygiene": {
    "all_third_party_refs": 29,
    "all_third_party_unpinned": 29,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -7764,7 +7791,7 @@
     }
    }
   },
-  "seconds": 0.0173,
+  "seconds": 0.0168,
   "workflow_files": 4,
   "steps": 48,
   "group": "gcs",
@@ -7853,6 +7880,7 @@
    "third_party_refs": 9,
    "third_party_unpinned": 9,
    "third_party_unpinned_nonplatform": 3,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 1,
@@ -7867,6 +7895,8 @@
   "hygiene": {
    "all_third_party_refs": 12,
    "all_third_party_unpinned": 12,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -8496,7 +8526,7 @@
     }
    }
   },
-  "seconds": 0.0078,
+  "seconds": 0.0071,
   "workflow_files": 3,
   "steps": 28,
   "group": "gcs",
@@ -8601,6 +8631,7 @@
    "third_party_refs": 3,
    "third_party_unpinned": 0,
    "third_party_unpinned_nonplatform": 0,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -8615,6 +8646,8 @@
   "hygiene": {
    "all_third_party_refs": 155,
    "all_third_party_unpinned": 0,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [
     ".github/workflows/bsim-tests-publish.yaml:bsim-test-results",
@@ -9083,7 +9116,7 @@
     }
    }
   },
-  "seconds": 0.1915,
+  "seconds": 0.1666,
   "workflow_files": 48,
   "steps": 371,
   "group": "rtos",
@@ -9199,6 +9232,7 @@
    "third_party_refs": 28,
    "third_party_unpinned": 25,
    "third_party_unpinned_nonplatform": 0,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -9213,6 +9247,8 @@
   "hygiene": {
    "all_third_party_refs": 59,
    "all_third_party_unpinned": 47,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [
     ".github/workflows/depends-on-comment.yml:comment"
@@ -9953,7 +9989,7 @@
     }
    }
   },
-  "seconds": 0.0986,
+  "seconds": 0.0995,
   "workflow_files": 14,
   "steps": 130,
   "group": "rtos",
@@ -10041,6 +10077,7 @@
    "third_party_refs": 31,
    "third_party_unpinned": 31,
    "third_party_unpinned_nonplatform": 8,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -10055,6 +10092,8 @@
   "hygiene": {
    "all_third_party_refs": 31,
    "all_third_party_unpinned": 31,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -10485,7 +10524,7 @@
     }
    }
   },
-  "seconds": 0.0291,
+  "seconds": 0.0278,
   "workflow_files": 13,
   "steps": 66,
   "group": "rtos",
@@ -10579,6 +10618,7 @@
    "third_party_refs": 6,
    "third_party_unpinned": 6,
    "third_party_unpinned_nonplatform": 1,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -10593,6 +10633,8 @@
   "hygiene": {
    "all_third_party_refs": 41,
    "all_third_party_unpinned": 41,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -11054,7 +11096,7 @@
     }
    }
   },
-  "seconds": 0.0308,
+  "seconds": 0.0299,
   "workflow_files": 7,
   "steps": 90,
   "group": "rtos",
@@ -11134,6 +11176,7 @@
    "third_party_refs": 21,
    "third_party_unpinned": 21,
    "third_party_unpinned_nonplatform": 12,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -11148,6 +11191,8 @@
   "hygiene": {
    "all_third_party_refs": 21,
    "all_third_party_unpinned": 21,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [
     ".github/workflows/dangerjs.yml:pull-request-style-linter"
    ],
@@ -11694,7 +11739,7 @@
     }
    }
   },
-  "seconds": 0.013,
+  "seconds": 0.0117,
   "workflow_files": 9,
   "steps": 28,
   "group": "rtos",
@@ -11789,6 +11834,7 @@
    "third_party_refs": 6,
    "third_party_unpinned": 3,
    "third_party_unpinned_nonplatform": 0,
+   "third_party_locked": 0,
    "containers": 1,
    "containers_unpinned": 1,
    "downloads": 0,
@@ -11803,6 +11849,8 @@
   "hygiene": {
    "all_third_party_refs": 39,
    "all_third_party_unpinned": 26,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -12299,7 +12347,7 @@
     }
    }
   },
-  "seconds": 0.0323,
+  "seconds": 0.0267,
   "workflow_files": 12,
   "steps": 74,
   "group": "rtos",
@@ -12379,6 +12427,7 @@
    "third_party_refs": 24,
    "third_party_unpinned": 24,
    "third_party_unpinned_nonplatform": 3,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -12393,6 +12442,8 @@
   "hygiene": {
    "all_third_party_refs": 24,
    "all_third_party_unpinned": 24,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -12939,7 +12990,7 @@
     }
    }
   },
-  "seconds": 0.0576,
+  "seconds": 0.0551,
   "workflow_files": 11,
   "steps": 158,
   "group": "rtos",
@@ -13028,6 +13079,7 @@
    "third_party_refs": 5,
    "third_party_unpinned": 5,
    "third_party_unpinned_nonplatform": 1,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -13042,6 +13094,8 @@
   "hygiene": {
    "all_third_party_refs": 28,
    "all_third_party_unpinned": 28,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -13633,7 +13687,7 @@
     }
    }
   },
-  "seconds": 0.0253,
+  "seconds": 0.0231,
   "workflow_files": 8,
   "steps": 89,
   "group": "rtos",
@@ -13733,6 +13787,7 @@
    "third_party_refs": 7,
    "third_party_unpinned": 7,
    "third_party_unpinned_nonplatform": 2,
+   "third_party_locked": 0,
    "containers": 1,
    "containers_unpinned": 1,
    "downloads": 0,
@@ -13747,6 +13802,8 @@
   "hygiene": {
    "all_third_party_refs": 11,
    "all_third_party_unpinned": 11,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -14108,7 +14165,7 @@
     }
    }
   },
-  "seconds": 0.0163,
+  "seconds": 0.0112,
   "workflow_files": 2,
   "steps": 24,
   "group": "rtos",
@@ -14202,6 +14259,7 @@
    "third_party_refs": 2,
    "third_party_unpinned": 2,
    "third_party_unpinned_nonplatform": 0,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -14216,6 +14274,8 @@
   "hygiene": {
    "all_third_party_refs": 78,
    "all_third_party_unpinned": 78,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -14679,7 +14739,7 @@
     }
    }
   },
-  "seconds": 0.0651,
+  "seconds": 0.0563,
   "workflow_files": 29,
   "steps": 283,
   "group": "rtos",
@@ -14783,6 +14843,7 @@
    "third_party_refs": 55,
    "third_party_unpinned": 55,
    "third_party_unpinned_nonplatform": 4,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 1,
@@ -14797,6 +14858,8 @@
   "hygiene": {
    "all_third_party_refs": 140,
    "all_third_party_unpinned": 140,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -15465,7 +15528,7 @@
     }
    }
   },
-  "seconds": 0.2317,
+  "seconds": 0.2367,
   "workflow_files": 13,
   "steps": 429,
   "group": "rtos",
@@ -15564,6 +15627,7 @@
    "third_party_refs": 2,
    "third_party_unpinned": 0,
    "third_party_unpinned_nonplatform": 0,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -15578,6 +15642,8 @@
   "hygiene": {
    "all_third_party_refs": 198,
    "all_third_party_unpinned": 0,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [
     ".github/workflows/size-report.yml:size-report"
@@ -15963,7 +16029,7 @@
     }
    }
   },
-  "seconds": 0.1123,
+  "seconds": 0.1077,
   "workflow_files": 21,
   "steps": 356,
   "group": "rtos",
@@ -16058,6 +16124,7 @@
    "third_party_refs": 25,
    "third_party_unpinned": 25,
    "third_party_unpinned_nonplatform": 6,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -16072,6 +16139,8 @@
   "hygiene": {
    "all_third_party_refs": 66,
    "all_third_party_unpinned": 66,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -16830,7 +16899,7 @@
     }
    }
   },
-  "seconds": 0.0323,
+  "seconds": 0.0311,
   "workflow_files": 5,
   "steps": 112,
   "group": "iot",
@@ -16857,7 +16926,7 @@
      ".github/workflows/release.yml:deploy-pypi"
     ],
     "dependent": [
-     ".github/workflows/release.yml:deploy-pypi: действие pypa/gh-action-pypi-publish@v1.14.3; пакеты без хешей"
+     ".github/workflows/release.yml:deploy-pypi: пакеты без хешей"
     ],
     "key_only": false,
     "implicit": [
@@ -16941,8 +17010,9 @@
   },
   "inputs": {
    "third_party_refs": 3,
-   "third_party_unpinned": 3,
-   "third_party_unpinned_nonplatform": 1,
+   "third_party_unpinned": 0,
+   "third_party_unpinned_nonplatform": 0,
+   "third_party_locked": 3,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -16955,8 +17025,10 @@
    "scope_jobs": 1
   },
   "hygiene": {
-   "all_third_party_refs": 190,
-   "all_third_party_unpinned": 189,
+   "all_third_party_refs": 244,
+   "all_third_party_unpinned": 1,
+   "all_third_party_locked": 242,
+   "lock_workflows": 25,
    "pwn_request_jobs": [
     ".github/workflows/sync-dependency-versions.yml:sync"
    ],
@@ -16972,7 +17044,7 @@
    ],
    "self_hosted_pr": [],
    "self_hosted": 0,
-   "all_third_party_unpinned_nonplatform": 71,
+   "all_third_party_unpinned_nonplatform": 1,
    "perm_release_write_only_publish": true,
    "device_sign_jobs": [],
    "untrusted_wfrun_publish": [],
@@ -17005,6 +17077,11 @@
      ]
     },
     {
+     "id": "INP",
+     "label": "закреплённые внешние входы",
+     "stage": "input"
+    },
+    {
      "id": "INU",
      "label": "незакреплённые внешние входы",
      "stage": "input"
@@ -17023,6 +17100,13 @@
    "edges": [
     {
      "u": "SRC",
+     "v": ".github/workflows/release.yml:deploy-pypi",
+     "t": 1,
+     "c": 0,
+     "class": 3
+    },
+    {
+     "u": "INP",
      "v": ".github/workflows/release.yml:deploy-pypi",
      "t": 1,
      "c": 0,
@@ -17340,9 +17424,9 @@
     }
    }
   },
-  "seconds": 0.1308,
+  "seconds": 0.2215,
   "workflow_files": 25,
-  "steps": 294,
+  "steps": 488,
   "group": "iot",
   "sha": "801d7d2dc3ce5ef1f5305a7db496ab53d3be72a2",
   "date": "2026-11-28T21:06:06-06:00"
@@ -17424,6 +17508,7 @@
    "third_party_refs": 2,
    "third_party_unpinned": 2,
    "third_party_unpinned_nonplatform": 1,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -17438,6 +17523,8 @@
   "hygiene": {
    "all_third_party_refs": 13,
    "all_third_party_unpinned": 13,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -18039,7 +18126,7 @@
     }
    }
   },
-  "seconds": 0.0119,
+  "seconds": 0.0099,
   "workflow_files": 11,
   "steps": 4,
   "group": "iot",
@@ -18073,7 +18160,7 @@
      ".github/workflows/build.yaml:sign"
     ],
     "dependent": [
-     ".github/workflows/build.yaml:sign: действие sigstore/cosign-installer@v4.1.3; действие shogo82148/actions-upload-release-asset@v1.10.7; пакеты без хешей"
+     ".github/workflows/build.yaml:sign: пакеты без хешей"
     ],
     "key_only": false,
     "implicit": []
@@ -18141,8 +18228,9 @@
   },
   "inputs": {
    "third_party_refs": 26,
-   "third_party_unpinned": 26,
-   "third_party_unpinned_nonplatform": 6,
+   "third_party_unpinned": 0,
+   "third_party_unpinned_nonplatform": 0,
+   "third_party_locked": 26,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 2,
@@ -18151,12 +18239,14 @@
    "clones": 0,
    "clones_unpinned": 0,
    "pkg_unpinned": 3,
-   "jobs_with_unpinned_code": 4,
+   "jobs_with_unpinned_code": 3,
    "scope_jobs": 4
   },
   "hygiene": {
    "all_third_party_refs": 86,
-   "all_third_party_unpinned": 86,
+   "all_third_party_unpinned": 2,
+   "all_third_party_locked": 84,
+   "lock_workflows": 10,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -18172,7 +18262,7 @@
    ],
    "self_hosted_pr": [],
    "self_hosted": 0,
-   "all_third_party_unpinned_nonplatform": 28,
+   "all_third_party_unpinned_nonplatform": 2,
    "perm_release_write_only_publish": false,
    "device_sign_jobs": [
     ".github/workflows/build.yaml:build",
@@ -18239,6 +18329,11 @@
      "stage": "v3"
     },
     {
+     "id": "INP",
+     "label": "закреплённые внешние входы",
+     "stage": "input"
+    },
+    {
      "id": "INU",
      "label": "незакреплённые внешние входы",
      "stage": "input"
@@ -18263,6 +18358,13 @@
      "class": 3
     },
     {
+     "u": "INP",
+     "v": ".github/workflows/artifacts-index.yaml:build-index",
+     "t": 1,
+     "c": 0,
+     "class": 3
+    },
+    {
      "u": "INU",
      "v": ".github/workflows/artifacts-index.yaml:build-index",
      "t": 1,
@@ -18278,6 +18380,13 @@
     },
     {
      "u": "SRC",
+     "v": ".github/workflows/build.yaml:build",
+     "t": 1,
+     "c": 0,
+     "class": 3
+    },
+    {
+     "u": "INP",
      "v": ".github/workflows/build.yaml:build",
      "t": 1,
      "c": 0,
@@ -18319,8 +18428,15 @@
      "class": 3
     },
     {
-     "u": "INU",
+     "u": "INP",
      "v": ".github/workflows/build.yaml:prepare",
+     "t": 1,
+     "c": 0,
+     "class": 3
+    },
+    {
+     "u": "INP",
+     "v": ".github/workflows/build.yaml:sign",
      "t": 1,
      "c": 0,
      "class": 3
@@ -18857,7 +18973,7 @@
     }
    }
   },
-  "seconds": 0.0778,
+  "seconds": 0.0758,
   "workflow_files": 10,
   "steps": 182,
   "group": "iot",
@@ -19002,6 +19118,7 @@
    "third_party_refs": 93,
    "third_party_unpinned": 90,
    "third_party_unpinned_nonplatform": 6,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 1,
@@ -19016,6 +19133,8 @@
   "hygiene": {
    "all_third_party_refs": 413,
    "all_third_party_unpinned": 407,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [
     ".github/workflows/firmware-size-comment.yml:post-size-comment",
@@ -22248,7 +22367,7 @@
     }
    }
   },
-  "seconds": 0.4393,
+  "seconds": 0.3961,
   "workflow_files": 32,
   "steps": 789,
   "group": "iot",
@@ -22342,6 +22461,7 @@
    "third_party_refs": 3,
    "third_party_unpinned": 3,
    "third_party_unpinned_nonplatform": 2,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -22356,6 +22476,8 @@
   "hygiene": {
    "all_third_party_refs": 20,
    "all_third_party_unpinned": 20,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -22848,7 +22970,7 @@
     }
    }
   },
-  "seconds": 0.0315,
+  "seconds": 0.0292,
   "workflow_files": 9,
   "steps": 74,
   "group": "iot",
@@ -22953,6 +23075,7 @@
    "third_party_refs": 23,
    "third_party_unpinned": 23,
    "third_party_unpinned_nonplatform": 4,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 1,
@@ -22967,6 +23090,8 @@
   "hygiene": {
    "all_third_party_refs": 53,
    "all_third_party_unpinned": 53,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -23814,7 +23939,7 @@
     }
    }
   },
-  "seconds": 0.0946,
+  "seconds": 0.0928,
   "workflow_files": 15,
   "steps": 144,
   "group": "iot",
@@ -23918,6 +24043,7 @@
    "third_party_refs": 4,
    "third_party_unpinned": 2,
    "third_party_unpinned_nonplatform": 0,
+   "third_party_locked": 0,
    "containers": 2,
    "containers_unpinned": 2,
    "downloads": 0,
@@ -23932,6 +24058,8 @@
   "hygiene": {
    "all_third_party_refs": 499,
    "all_third_party_unpinned": 80,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -24373,7 +24501,7 @@
     }
    }
   },
-  "seconds": 1.4218,
+  "seconds": 1.3488,
   "workflow_files": 70,
   "steps": 2739,
   "group": "iot",
@@ -24461,6 +24589,7 @@
    "third_party_refs": 25,
    "third_party_unpinned": 3,
    "third_party_unpinned_nonplatform": 0,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -24475,6 +24604,8 @@
   "hygiene": {
    "all_third_party_refs": 25,
    "all_third_party_unpinned": 3,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -24905,7 +25036,7 @@
     }
    }
   },
-  "seconds": 0.0231,
+  "seconds": 0.0196,
   "workflow_files": 12,
   "steps": 39,
   "group": "fab",
@@ -24991,6 +25122,7 @@
    "third_party_refs": 3,
    "third_party_unpinned": 3,
    "third_party_unpinned_nonplatform": 0,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -25005,6 +25137,8 @@
   "hygiene": {
    "all_third_party_refs": 16,
    "all_third_party_unpinned": 16,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -25572,7 +25706,7 @@
     }
    }
   },
-  "seconds": 0.0159,
+  "seconds": 0.0098,
   "workflow_files": 5,
   "steps": 20,
   "group": "fab",
@@ -25652,6 +25786,7 @@
    "third_party_refs": 1,
    "third_party_unpinned": 1,
    "third_party_unpinned_nonplatform": 0,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -25666,6 +25801,8 @@
   "hygiene": {
    "all_third_party_refs": 1,
    "all_third_party_unpinned": 1,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -26210,7 +26347,7 @@
     }
    }
   },
-  "seconds": 0.0029,
+  "seconds": 0.0015,
   "workflow_files": 1,
   "steps": 1,
   "group": "fab",
@@ -26313,6 +26450,7 @@
    "third_party_refs": 15,
    "third_party_unpinned": 15,
    "third_party_unpinned_nonplatform": 1,
+   "third_party_locked": 0,
    "containers": 2,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -26327,6 +26465,8 @@
   "hygiene": {
    "all_third_party_refs": 25,
    "all_third_party_unpinned": 25,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -26981,7 +27121,7 @@
     }
    }
   },
-  "seconds": 0.0224,
+  "seconds": 0.0218,
   "workflow_files": 1,
   "steps": 92,
   "group": "fab",
@@ -27077,6 +27217,7 @@
    "third_party_refs": 7,
    "third_party_unpinned": 6,
    "third_party_unpinned_nonplatform": 0,
+   "third_party_locked": 0,
    "containers": 0,
    "containers_unpinned": 0,
    "downloads": 0,
@@ -27091,6 +27232,8 @@
   "hygiene": {
    "all_third_party_refs": 38,
    "all_third_party_unpinned": 28,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [
     ".github/workflows/jenkins-pr-trigger.yaml:scan-comments"
    ],
@@ -27584,7 +27727,7 @@
     }
    }
   },
-  "seconds": 0.0322,
+  "seconds": 0.028,
   "workflow_files": 9,
   "steps": 84,
   "group": "auto",
@@ -27664,6 +27807,7 @@
    "third_party_refs": 272,
    "third_party_unpinned": 272,
    "third_party_unpinned_nonplatform": 165,
+   "third_party_locked": 0,
    "containers": 2,
    "containers_unpinned": 0,
    "downloads": 3,
@@ -27678,6 +27822,8 @@
   "hygiene": {
    "all_third_party_refs": 272,
    "all_third_party_unpinned": 272,
+   "all_third_party_locked": 0,
+   "lock_workflows": 0,
    "pwn_request_jobs": [],
    "workflow_run_artifacts": [],
    "cache_poisoning_path": false,
@@ -28222,7 +28368,7 @@
     }
    }
   },
-  "seconds": 0.5072,
+  "seconds": 0.4931,
   "workflow_files": 30,
   "steps": 605,
   "group": "auto",

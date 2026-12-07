@@ -2,9 +2,8 @@ cff-version: 1.2.0
 message: "Если вы используете этот код или данные корпуса, сошлитесь на него так."
 title: "ci-evidence-graph: извлечение параметров профиля графа доказательств целостности из описания конвейера сборки GitHub Actions"
 type: software
-version: 0.4.5
-date-released: 2026-12-02
-doi: 10.5281/zenodo.24906176
+version: 0.5.0
+date-released: 2026-12-07
 license: Apache-2.0
 repository-code: "https://github.com/alexqzm/ci-evidence-graph"
 authors:
@@ -19,3 +18,7 @@ keywords:
   - build provenance
   - cyber-physical systems
   - static analysis
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24906176
+    description: "Версия 0.4.5: правила R1--R11 строгого детектора"

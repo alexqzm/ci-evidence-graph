@@ -6,6 +6,7 @@
 статьи, каждое число ищется в нём в той записи, в какой оно приведено в статье.
 """
 import json
+import subprocess
 import pathlib
 import re
 import sys
@@ -37,8 +38,9 @@ b1 = set(scii.ALPHA) - {"s11", "s12", "s54"}
 b1_n = scii.bounds_neigh(b1, scii.DEMO_W)
 b1_b = scii.bounds_box(b1, scii.DEMO_W)
 loc = sum(len(p.read_text(encoding="utf-8").splitlines()) for p in (ROOT / "cigraph").glob("*.py"))
-tests = sum(len(re.findall(r"^def test_|^    \(", p.read_text(encoding="utf-8"), flags=re.M))
-            for p in (ROOT / "tests").glob("test_*.py"))
+_collect = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q", str(ROOT / "tests")], cwd=ROOT,
+                          capture_output=True, text=True).stdout
+n_tests = int(re.search(r"(\d+) tests? collected", _collect).group(1))
 lab = lambda n: S["labels"][n]                                     # noqa: E731
 q = S["qgc_with_script"]
 mp = next(d for d in pub if d["name"] == "ArduPilot/MissionPlanner")
@@ -69,8 +71,8 @@ checks = [
     ("давность последнего коммита", _age, 85, "не старше 85 дней"),
     ("файлов процессов", S["workflow_files"], 581, "581 файл"),
     ("задач", S["jobs"], 1202, "1202 задачи"),
-    ("шагов", S["steps"], 10576, "10 576 шагов"),
-    ("время всего", ru(S["seconds_total"], 1), "5,5", "анализ занял 5,5 с"),
+    ("шагов", S["steps"], 10770, "10 770 шагов"),
+    ("время всего", ru(S["seconds_total"], 1), "5,4", "анализ занял 5,4 с"),
     ("время наибольшее", ru(S["seconds_max"][0], 1), "1,4", "наибольшее время --- 1,4 с"),
     ("время медиана", ru(S["seconds_median"], 2), "0,04", "медиана --- 0,04 с"),
     ("публикующих", S["categories"]["publish"], 20, "Задачи публикации анализатор нашёл в 20 проектах"),
@@ -90,7 +92,7 @@ checks = [
     ("оба обязательных", S["mandatory_both"], ["mavlink/qgroundcontrol"], "Оба обязательных свидетельства порождает только QGroundControl"),
     ("официальное встроенное ПО: s22", S["mandatory_official"]["device"]["s22"], [], "s22 не порождает ни один"),
     ("официальное встроенное ПО: s42", S["mandatory_official"]["device"]["s42"],
-     ["home-assistant/operating-system", "meshtastic/firmware"], "(Home Assistant OS, Meshtastic)"),
+     ["home-assistant/operating-system", "meshtastic/firmware"], "(Home Assistant OS, Meshtastic;"),
     ("R̄ = 0 у всех", S["R_plus_positive"], [], "Оценка $\\bar R$ равна нулю у всех 20 конвейеров"),
     ("ℓ(v3) = 0 у всех", S["stage_nonzero"]["v3"], 0, "$\\ell(v_3)=0$"),
     ("метка сборки сверх s24 только QGC", [n for n, l in S["labels"].items() if l[1] > 0.1 + 1e-9], ["mavlink/qgroundcontrol"], None),
@@ -122,9 +124,9 @@ checks = [
     ("решения QGC", [S["decisions"]["N"].get("отказ"), S["decisions"]["B"].get("ручное рассмотрение")], [1, 1],
      "На брусе границы 0--0,36 охватывают порог 0,270, и решение --- ручное рассмотрение"),
     ("типовые веса", [min(demo), max(demo)], [0.2, 0.36], "оценки 0,2--0,36"),
-    ("ссылки корпуса", [H["tp_refs"], H["tp_unpinned"], ru(100 * H["tp_unpinned"] / H["tp_refs"], 1)], [4120, 2982, "72,4"], None),
-    ("не платформы", H["tp_unpinned_nonplatform"], 639, None),
-    ("линии: задачи", [H["lin_jobs_with_unpinned_code"], H["lin_scope_jobs"], H["lin_projects_unpinned_code"]], [54, 126, 16], "54 из 126 задач в 16 из 20"),
+    ("ссылки корпуса", [H["tp_refs"], H["tp_unpinned"], ru(100 * H["tp_unpinned"] / H["tp_refs"], 1)], [4174, 2710, "64,9"], None),
+    ("не платформы", H["tp_unpinned_nonplatform"], 543, None),
+    ("линии: задачи", [H["lin_jobs_with_unpinned_code"], H["lin_scope_jobs"], H["lin_projects_unpinned_code"]], [53, 126, 16], "53 из 126 задач в 16 из 20"),
     ("загрузки", [H["lin_downloads"], H["lin_downloads_unverified"]], [6, 6], "все 6 загрузок"),
     ("К1 ссылки", S["holdout"]["tp_unpinned"], [541, 550], None),
     ("К2 ссылки", S["holdout2"]["tp_unpinned"], [567, 686], None),
@@ -162,7 +164,8 @@ checks = [
     ("zizmor (по документации): кэш", S["zizmor_cache_extra_dependent"], {"mavlink/qgroundcontrol": ["s22", "s42"]}, None),
     ("zizmor: независимо оба", S["mandatory_both_t7_zizmor"], [], None),
     ("пути отравления кэша", H["projects_cache_poison"], 0, "наш более узкий критерий (запись в кэш недоверенными запусками) таких путей не находит"),
-    ("строк анализатора", round(loc, -2), 1500, "около 1500 строк"),
+    ("строк анализатора", round(loc, -2), 1800, "около 1800 строк"),
+    ("модульных тестов", n_tests, 119, "119 модульных тестов"),
     ("стенд: свидетельства", V["scii-gate"]["evidence"], ["s22", "s24", "s43"], "Анализатор нашёл оба свидетельства"),
     ("стенд: метки", [V["scii-gate"]["labels"][v] for v in ("v1", "v2", "v3", "v4", "v5")], [0.8, 0.4, 0, 0.3, 1.0], None),
     ("rbpo общий: метки", [V["rbpo-pipeline_generic"]["labels"][v] for v in ("v1", "v2", "v3", "v4", "v5")], [1.0, 0.4, 0, 0.6, 1.0], None),
@@ -191,14 +194,16 @@ def wilson(k, n, z=1.959964):
 
 cases = tsv("experiments/strict/cases.tsv")
 grp = Counter(r["группа"] for r in cases)
-credited = lambda r: "класс 3" not in r["ответ детектора"]  # noqa: E731
+V45, V50 = "ответ детектора 0.4.5", "ответ детектора 0.5.0"      # правила R1--R11 и R1--R16
+credited = lambda r, v: "класс 3" not in r[v]  # noqa: E731
 blocks = lambda r: r["эталон"].startswith("блокирует")  # noqa: E731
-sk = {g: [sum(1 for r in cases if r["группа"] == g), sum(blocks(r) for r in cases if r["группа"] == g),
-          sum(credited(r) for r in cases if r["группа"] == g)] for g in "PNBA"}
-a_bad = sorted(r["номер"] for r in cases if r["группа"] == "A" and credited(r) and not blocks(r))
+sk = {v: {g: [sum(1 for r in cases if r["группа"] == g), sum(blocks(r) for r in cases if r["группа"] == g),
+              sum(credited(r, v) for r in cases if r["группа"] == g)] for g in "PNBA"} for v in (V45, V50)}
+a_bad = {v: sorted(r["номер"] for r in cases if r["группа"] == "A" and credited(r, v) and not blocks(r)) for v in (V45, V50)}
+same_answers = sum(r[V45] == r[V50] for r in cases)
 cc = [r for r in tsv("experiments/strict/corpus_cases.tsv") if r["эталон (наследуется)"] != "—"]
-cg = {g: [sum(1 for r in cc if r["случай скелета"][0] == g),
-          sum(1 for r in cc if r["случай скелета"][0] == g and "класс 3" not in r["ответ детектора"])] for g in "PNA"}
+cg = {v: {g: [sum(1 for r in cc if r["случай скелета"][0] == g),
+              sum(1 for r in cc if r["случай скелета"][0] == g and "класс 3" not in r[v])] for g in "PNA"} for v in (V45, V50)}
 clo = tsv("experiments/closure/closure.tsv")
 obs = tsv("experiments/closure/obstacles.tsv")
 obst = [r for r in obs if any(r[k] not in ("—", "") for k in list(r)[2:4])]
@@ -215,17 +220,19 @@ wsum = {lab: [max(v[lab]["max_change"] for v in W), sum(v[lab]["changed"] > 0 fo
               min(v[lab]["theta"] for v in W), max(v[lab]["theta"] for v in W)] for lab in W[0] if lab != "variant"}
 no_s31 = [v["variant"] for v in W if not v["B, по процедуре"]["s31_in_all"]]
 ZS = json.load(open(ROOT / "experiments/zizmor/summary.json", encoding="utf-8"))["sets"]
+ZL = json.load(open(ROOT / "experiments/zizmor/summary_lock.json", encoding="utf-8"))["sets"]
 zc = ZS["corpus"]
 zrows = tsv("experiments/zizmor/findings.tsv")
 zpub_lin = [r for r in zrows if r["publishing"] == "True" and r["in_lineage"] == "True"]
 z_cache = {(r["repo"], r["file"], r["job"]) for r in zpub_lin if r["ident"] == "cache-poisoning" and r["level"] == "job"}
 z_ti = [r for r in zpub_lin if r["set"] == "corpus" and r["ident"] == "template-injection" and r["severity"] == "High"]
 z_ap = {(r["repo"], r["file"], r["job"]) for r in zpub_lin if r["set"] == "corpus" and r["ident"] == "artipacked" and r["level"] == "job"}
-z_dep = Counter()
-for t in ZS.values():
-    for e in t["evidence_jobs"]:
-        z = bool(e["zizmor_unpinned_nonplatform"] or e["zizmor_cache_poisoning"] or e["zizmor_unpinned_images"])
-        z_dep[(e["ours_dependent"], z)] += 1
+z_dep, z_dep_lock = Counter(), Counter()
+for sets, cnt in ((ZS, z_dep), (ZL, z_dep_lock)):
+    for t in sets.values():
+        for e in t["evidence_jobs"]:
+            z = bool(e["zizmor_unpinned_nonplatform"] or e["zizmor_cache_poisoning"] or e["zizmor_unpinned_images"])
+            cnt[(e["ours_dependent"], z)] += 1
 search = tsv("experiments/strict/external/search/counts.tsv")
 hits = len(tsv("experiments/strict/external/search/hits.tsv"))
 repos = len(tsv("experiments/strict/external/search/repos.tsv"))
@@ -238,6 +245,9 @@ _spec = importlib.util.spec_from_file_location("external", ROOT / "experiments/s
 EXT = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(EXT)
 ext_rows = tsv("experiments/strict/external/external_results.tsv")
+ext50 = tsv("experiments/strict/external/external_results_0.5.0.tsv")
+ext50_cred = [r for r in ext50 if r["детектор"].startswith("засчитан")]
+ext50_changed = [r["репозиторий"] for r, o in zip(ext50, ext_rows) if r["e34"] != o["e34"]]
 ext_lab = Counter(r["разметка"] for r in ext_rows)
 ext_cred = [r for r in ext_rows if r["детектор"].startswith("засчитан")]
 ext_by = {lab: [r["репозиторий"] for r in ext_cred if r["разметка"] == lab] for lab in ("да", "нет")}
@@ -263,12 +273,20 @@ q_w2 = dict(q_w, e34=0.5)
 checks += [
     ("эталонная запись: метки, индекс", [round(x, 3) for x in b1_labels] + [round(scii.index(b1, scii.DEMO_W), 3)],
      [0.3, 1.0, 1.0, 1.0, 0.9, 0.577], "Её метки стадий равны $0{,}3$; $1$; $1$; $1$; $0{,}9$, а индекс по (1) --- 0,577"),
-    ("скелет: P, N, B, A [случаев, блокируют, засчитано]", [sk[g] for g in "PNBA"],
-     [[11, 11, 11], [26, 0, 0], [7, 7, 1], [11, 2, 8]], "| P: блокирует, в правилах R1--R11 | 11 | 11 | 11 | 13 | 10 |"),
+    ("скелет, R1--R11: P, N, B, A [случаев, блокируют, засчитано]", [sk[V45][g] for g in "PNBA"],
+     [[11, 11, 11], [26, 0, 0], [7, 7, 1], [11, 2, 8]], "| P: блокирует, в правилах R1--R11 | 11 | 11 | 11 / 11 | 13 | 10 / 10 |"),
+    ("скелет, R1--R16: P, N, B, A [случаев, блокируют, засчитано]", [sk[V50][g] for g in "PNBA"],
+     [[11, 11, 11], [26, 0, 0], [7, 7, 1], [11, 2, 4]], "| A: зонды допущения 2 | 11 | 2 | 8 / 4 | 12 | 9 / 0 |"),
     ("скелет: всего случаев", sum(grp.values()), 55, "получены 55 случаев четырёх групп"),
-    ("засчитанные неблокирующие зонды A", a_bad, ["A1a", "A2", "A3", "A6", "A7", "A8", "A9"], "детектор засчитал семь"),
-    ("описания корпуса: P, N, A [случаев, засчитано]", [cg[g] for g in "PNA"], [[13, 10], [28, 0], [12, 9]],
-     "| A: зонды допущения 2 | 11 | 2 | 8 | 12 | 9 |"),
+    ("засчитанные неблокирующие зонды A, R1--R11", a_bad[V45], ["A1a", "A2", "A3", "A6", "A7", "A8", "A9"],
+     "детектор с правилами R1--R11 засчитал семь"),
+    ("засчитанные неблокирующие зонды A, R1--R16", a_bad[V50], ["A6", "A7", "A8"], "Остаются три зонда"),
+    ("ответ не изменился", same_answers, 51, "ответы на остальные 51 случай не изменились"),
+    ("засчитанные с R1--R16", sorted(r["номер"] for r in cases if r["группа"] == "A" and credited(r, V50)),
+     ["A1b", "A6", "A7", "A8"], "С правилами R1--R16 засчитаны A1b, A6, A7 и A8"),
+    ("описания корпуса, R1--R11: P, N, A [случаев, засчитано]", [cg[V45][g] for g in "PNA"], [[13, 10], [28, 0], [12, 9]], None),
+    ("описания корпуса, R1--R16: P, N, A [случаев, засчитано]", [cg[V50][g] for g in "PNA"], [[13, 10], [28, 0], [12, 0]],
+     "(0 из 12 против 9 из 12)"),
     ("описания корпуса: применимых", len(cc), 53, "53 применимых случая"),
     ("граница ложных засчитываний, %", ru(100 * (1 - 0.05 ** (1 / 54)), 1), "5,4", "составляет 5,4 %"),
     ("замыкание EdgeTX и Meshtastic", sorted({(r["уровень"], r["R̄ (границы)"], r["решение"]) for r in clo
@@ -312,14 +330,21 @@ checks += [
     ("zizmor: зависимость [зав. и есть, незав. и нет, расхождения]",
      [z_dep[(True, True)], z_dep[(False, False)], z_dep[(True, False)] + z_dep[(False, True)]], [6, 7, 0],
      "во всех 13 задачах, порождающих s21, s22, s23 или s42"),
-    ("zizmor: задачи линий с незакреплённым кодом [zizmor, анализатор, только zizmor]",
-     [sum(t["unpinned_code_jobs"]["zizmor"] for t in ZS.values()),
+    ("zizmor: задачи линий с незакреплённым кодом [zizmor, общие, только анализатор, только zizmor]",
+     [sum(t["unpinned_code_jobs"]["zizmor"] for t in ZS.values()), sum(t["unpinned_code_jobs"]["both"] for t in ZS.values()),
       sum(t["unpinned_code_jobs"]["ours"] - t["unpinned_code_jobs"]["both"] for t in ZS.values()),
-      sum(len(t["unpinned_code_jobs"]["zizmor_only"]) for t in ZS.values())], [76, 24, 0],
-     "в 76 задачах. Анализатор отмечает незакреплённый код во всех этих задачах и ещё в 24"),
+      sum(len(t["unpinned_code_jobs"]["zizmor_only"]) for t in ZS.values())], [82, 81, 18, 1],
+     "в 82 задачах. Анализатор отмечает незакреплённый код в 81 из них и ещё в 18"),
+    ("zizmor: только у zizmor", [x for t in ZS.values() for x in t["unpinned_code_jobs"]["zizmor_only"]],
+     [["home-assistant/operating-system", ".github/workflows/build.yaml:prepare"]], "Единственное расхождение --- задача `prepare`"),
+    ("zizmor с lock-файлами: [задач, только zizmor]",
+     [sum(t["unpinned_code_jobs"]["zizmor"] for t in ZL.values()), sum(len(t["unpinned_code_jobs"]["zizmor_only"]) for t in ZL.values())],
+     [78, 0], "находки zizmor --- 78 задач, все отмечены анализатором"),
+    ("zizmor с lock-файлами: зависимые [с находками, без находок]", [z_dep_lock[(True, True)], z_dep_lock[(True, False)]], [4, 2],
+     "Но в двух из шести"),
     ("zizmor: отравление кэша в линиях", [len(z_cache), len({x[0] for x in z_cache})], [11, 8], "срабатывает в 11 задачах линий 8 проектов"),
     ("zizmor: внедрение High в линиях корпуса", [len({(r["repo"], r["file"], r["job"]) for r in z_ti if r["level"] == "job"}), len({r["repo"] for r in z_ti})],
-     [14, 9], "есть в 14 задачах линий 9 проектов корпуса"),
+     [14, 10], "есть в 14 задачах линий 10 проектов корпуса"),
     ("zizmor: artipacked в линиях корпуса", [len(z_ap), zc["lineage_jobs_total"]], [72, 126], "в 72 из 126 задач линий"),
     ("поиск: совпадения, репозитории", [hits, repos, [int(r["total_count"]) for r in search]],
      [3584, 2544, [15104, 381, 3760, 56448, 203]], "всего получено 3584 совпадения в 2544 репозиториях"),
@@ -344,7 +369,10 @@ checks += [
      sum(r["разметка"] in ("нет пути", "неясно") and r["детектор"].startswith("засчитан") for r in ext_rows), 0,
      "В девяти единицах без пути через хранилище и в Homebox контроль не засчитан"),
     ("внешняя выборка в аннотации", [len(ext_by["нет"]), ext_lab["нет"]], [1, 18],
-     "В конвейерах других проектов он засчитал одну из 18 неблокирующих проверок"),
+     "а в конвейерах других проектов --- одну из 18 неблокирующих проверок"),
+    ("внешняя выборка, R1--R16: [засчитано, изменились]", [len(ext50_cred), ext50_changed], [0, ["ublue-os/bazzite"]],
+     "изменил ответ только у Bazzite"),
+    ("внешняя выборка, R1--R16: интервал для 0 из 18, %", ext_ci(0, 18), "0--18,5", "засчитано 0 из 18 неблокирующих проверок (0--18,5 %)"),
 ]
 
 text = open(sys.argv[1], encoding="utf-8").read() if len(sys.argv) > 1 else None

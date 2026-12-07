@@ -24,6 +24,7 @@ class Ref:
     ref: str
     pinned: bool
     platform: bool = False
+    locked: bool = False   # закреплена записью lock-файла (.github/workflows/actions.lock), а не хешем в uses:
 
 
 @dataclass
@@ -73,12 +74,16 @@ class Workflow:
     jobs: list = field(default_factory=list)
     callable_only: bool = False
     errors: list = field(default_factory=list)
+    lock: bool = False     # процесс подключён к lock-файлу
 
 
 def parse_ref(uses: str) -> Ref:
     u = uses.strip()
     if u.startswith("./"):
         return Ref(u, "local", u, "", True)
+    if u.startswith("$/"):
+        # ссылка на тот же репозиторий (с июля 2026 г.): действие или процесс из исполняемого коммита, без checkout
+        return Ref(u, "local", "./" + u[2:], "", True)
     if u.startswith("docker://"):
         img = u[len("docker://"):]
         return Ref(u, "docker", img.split("@")[0].split(":")[0].lower(), img, bool(rules.DIGEST.search(u)))
@@ -283,8 +288,79 @@ def load_workflow(root: Path, path: Path, caller: dict | None = None, depth: int
     return wf
 
 
+LOCK_COMMIT = re.compile(r"^(?:sha1-)?([0-9a-f]{40})$")
+
+
+@dataclass
+class Lock:
+    """Lock-файл GitHub Actions (.github/workflows/actions.lock, создаётся gh actions-lock).
+
+    workflows: путь подключённого процесса -> ключи его зависимостей «owner/repo@ref»;
+    commits: ключ -> записанный коммит. Для подключённого процесса GitHub исполняет записанный коммит
+    каждой зависимости, даже если в uses: стоит тег или ветка."""
+    workflows: dict
+    commits: dict
+    error: str = ""
+
+
+def lock_key(ref: Ref) -> str:
+    """Ключ записи lock-файла: репозиторий действия без подкаталога и ссылка (actions/cache/restore@v6 -> actions/cache@v6)."""
+    return f"{'/'.join(ref.name.split('/')[:2])}@{ref.ref}"
+
+
+def _lock_entry_key(s: str) -> str:
+    name, _, ref = str(s).strip().partition("@")
+    return f"{'/'.join(name.lower().split('/')[:2])}@{ref}"
+
+
+def load_lock(root: Path) -> Lock | None:
+    p = Path(root) / ".github" / "workflows" / "actions.lock"
+    if not p.exists():
+        return None
+    try:
+        d = _load_yaml(p) or {}
+    except Exception as e:
+        return Lock({}, {}, f"actions.lock: {e.__class__.__name__}")
+    if not isinstance(d, dict):
+        return Lock({}, {}, "actions.lock: not a mapping")
+    wfs = {}
+    for path, deps in (d.get("workflows") or {}).items():
+        key = str(path)[2:] if str(path).startswith("./") else str(path)
+        wfs[key] = {_lock_entry_key(x) for x in (deps or []) if isinstance(x, str)}
+    commits = {}
+    for k, v in (d.get("dependencies") or {}).items():
+        m = LOCK_COMMIT.match(str((v or {}).get("commit", "")).strip()) if isinstance(v, dict) else None
+        if m:
+            commits[_lock_entry_key(k)] = m.group(1)
+    return Lock(wfs, commits)
+
+
+def apply_lock(wf: Workflow, lock: Lock) -> None:
+    """Ссылка на действие или процесс в подключённом процессе закреплена, если она записана в lock-файле с коммитом:
+    в списке самого процесса или процесса, из которого подставлены задачи (вызовы ./.github/workflows/…).
+    Пакеты, образы, загрузки и клонирование lock-файл не охватывает."""
+    if wf.path not in lock.workflows:
+        return
+    wf.lock = True
+    for j in wf.jobs:
+        allowed = lock.workflows.get(wf.path, set()) | lock.workflows.get(j.wf, set())
+        refs = [s.uses for s in j.steps if s.uses] + ([j.uses] if j.uses else [])
+        for r in refs:
+            if r.kind in ("action", "reusable") and not r.pinned:
+                k = lock_key(r)
+                if k in allowed and k in lock.commits:
+                    r.pinned = r.locked = True
+
+
 def load_repo(root: Path) -> list[Workflow]:
     root = Path(root).resolve()
     wdir = root / ".github" / "workflows"
     files = sorted(list(wdir.glob("*.yml")) + list(wdir.glob("*.yaml"))) if wdir.exists() else []
-    return [load_workflow(root, f) for f in files]
+    wfs = [load_workflow(root, f) for f in files]
+    lock = load_lock(root)
+    if lock:
+        if lock.error and wfs:
+            wfs[0].errors.append(lock.error)
+        for wf in wfs:
+            apply_lock(wf, lock)
+    return wfs

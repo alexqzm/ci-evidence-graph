@@ -571,6 +571,7 @@ def analyze_repo(name: str, workflows: list[Workflow]) -> RepoResult:
         "third_party_refs": len(tp),
         "third_party_unpinned": sum(not r.pinned for r in tp),
         "third_party_unpinned_nonplatform": sum(not r.pinned and not r.platform for r in tp),
+        "third_party_locked": sum(r.locked for r in tp),
         "containers": sum(len(facts[k].containers) for k in scope),
         "containers_unpinned": sum(not p for k in scope for _, p in facts[k].containers),
         "downloads": sum(len(facts[k].downloads) for k in scope),
@@ -586,6 +587,8 @@ def analyze_repo(name: str, workflows: list[Workflow]) -> RepoResult:
     hygiene = {
         "all_third_party_refs": len(all_tp),
         "all_third_party_unpinned": sum(not r.pinned for r in all_tp),
+        "all_third_party_locked": sum(r.locked for r in all_tp),
+        "lock_workflows": sum(w.lock for w in workflows),
         "pwn_request_jobs": [j.key for j in jobs if (j.events & {"pull_request_target", "issue_comment", "workflow_run"})
                              and facts[j.key].pr_head_checkout],
         "workflow_run_artifacts": [j.key for j in jobs if "workflow_run" in j.events and facts[j.key].cross_run_download],

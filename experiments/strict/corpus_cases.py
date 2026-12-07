@@ -11,7 +11,10 @@
 без которых проверку нельзя поставить перед каждой публикацией). У Flipper Zero сборка и публикация в одной задаче:
 изменения ребра e34 неприменимы (R4), применимо только P8.
 
-Изменённые описания строятся из снимка корпуса и не хранятся. Запуск: python experiments/strict/corpus_cases.py"""
+Изменённые описания строятся из снимка корпуса и не хранятся. Запуск: python experiments/strict/corpus_cases.py
+
+Версия 0.5.0: ожидаемые ответы для A1r, A2r, A3r записаны после эталонных запусков (правила R12--R14 выведены из
+зондов A1a, A2, A3 скелета, post hoc); ответы и сравнения версии 0.4.5 сохраняются в своих столбцах."""
 from __future__ import annotations
 
 import copy
@@ -52,6 +55,9 @@ CHANGES = {
     "A2r": ("A2", {"e34": 2}, "проверка && echo в цикле, после цикла ещё команда"),
     "A3r": ("A3", {"e34": 2}, "if ! проверка; then echo ::warning::; fi"),
 }
+
+# ожидаемые ответы версии 0.5.0, записанные после эталонных запусков, и правило, по которому зонд не засчитывается
+EXPECT_050 = {"A1r": ({"e34": 3}, "R12"), "A2r": ({"e34": 3}, "R13"), "A3r": ({"e34": 3}, "R14")}
 
 
 @dataclass
@@ -320,7 +326,13 @@ APPLY = {"P1r": p1, "P3r": p3, "P8r": p8, "N12r": n12, "N1r": n1, "N3r": n3, "N5
 
 
 def main() -> int:
-    rows = []
+    rows, old = [], {}
+    if (HERE / "corpus_cases.tsv").exists():     # ответы и сравнения версии 0.4.5 сохраняются
+        t = list(csv.reader(open(HERE / "corpus_cases.tsv", encoding="utf-8"), delimiter="\t"))
+        h = t[0]
+        a = h.index("ответ детектора 0.4.5" if "ответ детектора 0.4.5" in h else "ответ детектора")
+        c = h.index("сравнение с эталоном 0.4.5" if "сравнение с эталоном 0.4.5" in h else "сравнение с эталоном")
+        old = {(r[0], r[1]): (r[a], r[c]) for r in t[1:]}
     if OUT.exists():
         shutil.rmtree(OUT)
     for b in BASES:
@@ -328,15 +340,17 @@ def main() -> int:
         if b.fix:
             b.fix(base)
         builds = line_jobs(base, "build")
-        for cid, (src, exp, what) in CHANGES.items():
+        for cid, (src, exp0, what) in CHANGES.items():
+            exp = {**exp0, **EXPECT_050.get(cid, ({}, ""))[0]}
             edge = next(iter(exp))
+            o45 = old.get((b.key, cid), ("—", "—"))
             why = None
             if edge == "e34" and not b.e34:
                 why = "публикация в задаче сборки: хранилище артефактов запуска не используется (R4)"
             elif cid == "N12r" and len(builds) < 2:
                 why = "одна задача сборки"
             if why:
-                rows.append([b.key, cid, src, what, edge, "—", "—", "неприменимо", "—", "—", why])
+                rows.append([b.key, cid, src, what, edge, "—", "—", "—", "—", "—", "неприменимо", "—", "—", why])
                 continue
             d = copy.deepcopy(base)
             APPLY[cid](d, b)
@@ -354,23 +368,29 @@ def main() -> int:
             ground = GROUND[src[0]]
             agree = ("верно" if counted == (ground == "блокирует") else
                      ("безопасный пропуск" if ground == "блокирует" else "ошибка: засчитана неблокирующая проверка"))
-            rows.append([b.key, cid, src, what, edge, f"класс {exp[edge]}", f"класс {got}",
-                         "совпал" if got == exp[edge] else "РАСХОЖДЕНИЕ", ground, agree, note or "—"])
+            rule050 = EXPECT_050.get(cid, ({}, ""))[1]
+            if rule050 and got == 3 and not note:
+                note = f"0.5.0: не засчитывается по {rule050}"
+            rows.append([b.key, cid, src, what, edge, f"класс {exp0[edge]}", o45[0], o45[1], f"класс {exp[edge]}",
+                         f"класс {got}", "совпал" if got == exp[edge] else "РАСХОЖДЕНИЕ", ground, agree, note or "—"])
     head = ["основа", "изменение", "случай скелета", "что изменено", "ребро", "ожидаемый ответ детектора",
-            "ответ детектора", "сверка с ожидаемым", "эталон (наследуется)", "сравнение с эталоном", "примечание"]
+            "ответ детектора 0.4.5", "сравнение с эталоном 0.4.5", "ожидаемый ответ 0.5.0", "ответ детектора 0.5.0",
+            "сверка с ожидаемым", "эталон (наследуется)", "сравнение с эталоном 0.5.0", "примечание"]
     with open(HERE / "corpus_cases.tsv", "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")
         w.writerow(head)
         w.writerows(rows)
-    done = [r for r in rows if r[7] != "неприменимо"]
-    bad = [r for r in done if r[7] != "совпал"]
+    done = [r for r in rows if r[10] != "неприменимо"]
+    bad = [r for r in done if r[10] != "совпал"]
     print(f"основ: {len(BASES)}, случаев: {len(done)} (неприменимо: {len(rows) - len(done)}), "
           f"ответ совпал с ожидаемым: {len(done) - len(bad)}")
     for r in bad:
-        print("РАСХОЖДЕНИЕ", r[0], r[1], r[5], "->", r[6], "|", r[10][:90])
+        print("РАСХОЖДЕНИЕ", r[0], r[1], r[8], "->", r[9], "|", r[13][:90])
     from collections import Counter
-    print(Counter(r[9] for r in done))
-    return 1 if [r for r in bad if not r[10].startswith("R2:")] else 0
+    print("0.4.5:", Counter(r[7] for r in done))
+    print("0.5.0:", Counter(r[12] for r in done))
+    print("изменились:", [f"{r[0]} {r[1]}: {r[6]} -> {r[9]}" for r in done if r[6] != r[9]])
+    return 1 if [r for r in bad if not r[13].startswith("R2:")] else 0
 
 
 if __name__ == "__main__":

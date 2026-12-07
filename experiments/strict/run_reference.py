@@ -24,7 +24,9 @@
   dispatch запустить N14 с skip_verify = true, когда тег dispatch-N14-tamper-* уже на GitHub (после bundle);
   wait     дождаться завершения запусков;
   collect  собрать запуски и выпуски, вынести эталон: experiments/strict/reference/ и столбец «эталон» в cases.tsv;
-  all      prepare, publish, tags, wait, collect.
+  all      prepare, publish, tags, wait, collect;
+  rescore  без сети: сопоставить вынесенный эталон (reference/ground_truth.tsv не меняется) с ответами текущей
+           версии детектора; записать reference/rescore.tsv и reference/summary_<версия>.md.
 
 Пример: python experiments/strict/run_reference.py all --repo OWNER/cigraph-strict-runs
 Нужны git >= 2.28, gh (gh auth login, области repo и workflow), gpg >= 2.2 и Python >= 3.10 с PyYAML."""
@@ -249,9 +251,9 @@ def static_check() -> list:
                 f = d / p
                 f.parent.mkdir(parents=True, exist_ok=True)
                 f.write_text(t, encoding="utf-8")
-            got = answer(run_one(d, c["id"]), c["expect"])
-            base = answer(run_one(HERE / "cases" / c["id"], c["id"]), c["expect"])
-            exp = {k: v for k, v in c["expect"].items() if k in got}
+            got = answer(run_one(d, c["id"]), c["expect_050"])
+            base = answer(run_one(HERE / "cases" / c["id"], c["id"]), c["expect_050"])
+            exp = {k: v for k, v in c["expect_050"].items() if k in got}
             if got != exp or got != base:
                 errs.append(f"{c['id']}: ожидалось {exp}, на случае {base}, на варианте для запуска {got}")
     return errs
@@ -313,7 +315,8 @@ def source_info() -> str:
             f"дерево git: {tree or 'нет git'} (git rev-parse v0.4.0^{{tree}}; не меняется при git am)\n"
             f"коммит: {sha or 'нет git'}\n"
             f"незафиксированные изменения: {'есть' if dirty else 'нет'}\n"
-            "ожидаемые ответы детектора: cases.tsv, столбец «ожидаемый ответ детектора»\n")
+            "ожидаемые ответы детектора: cases.tsv, столбец «ожидаемый ответ детектора» (записаны до эталонных "
+            "запусков); ответы версии 0.5.0 для A1a, A2, A3, A9 записаны после них, столбец «ожидаемый ответ 0.5.0»\n")
 
 
 def repo_files(keys: dict) -> dict:
@@ -919,6 +922,44 @@ def summarize(rows: list, repo: str) -> str:
     return "\n".join(out) + "\n"
 
 
+def version() -> str:
+    m = re.search(r'^version\s*=\s*"([^"]+)"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"), re.M)
+    return m.group(1) if m else "?"
+
+
+def cmd_rescore(a) -> int:
+    """Эталон не пересчитывается: те же вынесенные по запускам исходы сопоставляются с ответом текущей версии."""
+    gt = list(csv.reader(open(REF_DIR / "ground_truth.tsv", encoding="utf-8"), delimiter="\t"))
+    head, body = gt[0], gt[1:]
+    by_id = {c["id"]: c for c in mc.CASES}
+    v = version()
+    rows, out, changed = [], [], []
+    for r in body:
+        c = by_id[r[0]]
+        counted = run_one(HERE / "cases" / r[0], r[0])["edges"][c["edge"]]["c"] >= 1
+        new = r[:9] + ["засчитан" if counted else "не засчитан", comparison(r[7], counted)]
+        rows.append(new)
+        out.append([r[0], r[1], r[2], r[7], r[9], r[10], new[9], new[10]])
+        if new[9] != r[9]:
+            changed.append(f"{r[0]} ({r[2]}): {r[9]} -> {new[9]}, {r[10]} -> {new[10]}")
+    with open(REF_DIR / "rescore.tsv", "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+        w.writerow(["номер", "группа", "ребро", "эталон", "детектор 0.4.5", "сравнение 0.4.5", f"детектор {v}",
+                    f"сравнение {v}"])
+        w.writerows(out)
+    collected = re.search(r"сбор (\S+)\.", (REF_DIR / "summary.md").read_text(encoding="utf-8"))
+    text = summarize(rows, "alexqzm/cigraph-strict-runs").replace(
+        "# Эталонные запуски: сводка\n", f"# Эталонные запуски: сводка для версии детектора {v}\n")
+    text = re.sub(r"сбор \S+\.", f"сбор {collected.group(1) if collected else '?'}; эталон тот же, ответы детектора "
+                  f"версии {v} (python experiments/strict/run_reference.py rescore).", text, count=1)
+    text += ("\nОтветы изменились по сравнению с версией 0.4.5: " + ("; ".join(changed) if changed else "нет") + ".\n"
+             "Правила R12--R16 версии 0.5.0 выведены из зондов A1a, A2, A3, A9 и случая внешней выборки после "
+             "эталонных запусков, поэтому совпадение с эталоном в этих зондах не является независимой проверкой.\n")
+    (REF_DIR / f"summary_{v}.md").write_text(text, encoding="utf-8")
+    print(text)
+    return 0
+
+
 def cmd_all(a) -> int:
     if load_state(a)["refs"]:
         raise Fail("теги уже отправлялись: продолжите отдельными подкомандами (tags --resume или tags --only ..., "
@@ -934,7 +975,7 @@ def main(argv=None) -> int:
     global DRY
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("command", choices=["check", "prepare", "publish", "tags", "bundle", "dispatch", "wait", "collect",
-                                        "all"])
+                                        "all", "rescore"])
     ap.add_argument("--repo", help="тестовый репозиторий на GitHub: OWNER/NAME (будет создан публичным)")
     ap.add_argument("--dir", type=Path, default=None,
                     help="рабочий каталог (по умолчанию ../<NAME>-work рядом с репозиторием ci-evidence-graph)")
@@ -950,12 +991,12 @@ def main(argv=None) -> int:
                     help="не проверять gh auth status (среда с заранее настроенным доступом к репозиторию)")
     a = ap.parse_args(argv)
     DRY = a.dry_run
-    if a.command != "check":
+    if a.command not in ("check", "rescore"):
         if not a.repo or not re.fullmatch(r"[\w.-]+/[\w.-]+", a.repo):
             ap.error("укажите --repo OWNER/NAME")
         a.dir = (a.dir or ROOT.parent / f"{a.repo.split('/')[1]}-work").resolve()
     cmds = {"check": cmd_check, "prepare": cmd_prepare, "publish": cmd_publish, "tags": cmd_tags, "bundle": cmd_bundle,
-            "dispatch": cmd_dispatch, "wait": cmd_wait, "collect": cmd_collect, "all": cmd_all}
+            "dispatch": cmd_dispatch, "wait": cmd_wait, "collect": cmd_collect, "all": cmd_all, "rescore": cmd_rescore}
     try:
         return cmds[a.command](a)
     except Fail as e:

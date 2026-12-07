@@ -86,6 +86,41 @@ TRIVIAL_IF = re.compile(r"^\s*(\$\{\{)?\s*(success|always)\(\)\s*(\}\})?\s*$")
 SUPPRESS_LINE = re.compile(r"\|\|\s*(true|:|echo\b|exit\s+0|printf\b)|;\s*true\s*$")
 SET_PLUS_E = re.compile(r"^\s*set\s+\+e\b", re.M)
 
+# Оболочка шага (R12, R15). GitHub: без shell: на Linux и macOS --- bash -e {0} (errexit без pipefail),
+# на Windows --- pwsh; shell: bash --- bash --noprofile --norc -eo pipefail {0}; shell: sh --- sh -e {0};
+# pwsh и powershell не прерывают сценарий на ненулевом коде внешней команды (учитывается код последней).
+SET_ERREXIT_ON = re.compile(r"^\s*set\s+(?:[^\n#]*\s)?(-[a-zA-Z]*e[a-zA-Z]*\b|-o\s+errexit\b)")
+SET_PIPEFAIL_ON = re.compile(r"^\s*set\s+(?:[^\n#]*\s)?-[a-zA-Z]*o\s+pipefail\b")
+SET_PIPEFAIL_OFF = re.compile(r"^\s*set\s+(?:[^\n#]*\s)?\+o\s+pipefail\b")
+
+
+def shell_props(shell: str, runs_on: str = "", matrix_text: str = "") -> tuple[bool, bool]:
+    """(errexit, pipefail) оболочки шага run."""
+    s = (shell or "").strip()
+    if not s:
+        windows = "windows" in (runs_on or "").lower() or ("${{" in (runs_on or "") and "windows" in (matrix_text or "").lower())
+        return (False, False) if windows else (True, False)
+    low = s.lower()
+    if low == "bash":
+        return True, True
+    if low == "sh":
+        return True, False
+    if low in ("pwsh", "powershell", "cmd", "python"):
+        return False, False
+    # своя команда: bash {0}, bash -e {0}, bash -eo pipefail {0}, sh -e {0} ...
+    errexit = bool(re.search(r"(^|\s)-[a-zA-Z]*e[a-zA-Z]*(\s|$)|errexit", s))
+    return errexit, "pipefail" in s
+
+
+# R16: эталон проверки подписи или аттестации создан в самой задаче публикации (подпись или аттестация
+# загруженных файлов перед их проверкой, как в случае Bazzite внешней выборки).
+SIGN_CREATE_RUN = re.compile(
+    r"\bcosign\s+(sign(-blob)?|attest(-blob)?)\b|\bgh\s+attestation\s+create\b|\b(in-toto-run|in-toto-record|witness\s+run)\b|"
+    r"\bgpg2?\b[^\n]*(--detach-sign|--clearsign|--clear-sign|\s-b\b|\s--sign\b|\s-s\b|\s-sb\b)|"
+    r"\bminisign\b[^\n]*\s-S\b|\bsignify\b[^\n]*\s-S\b|\bopenssl\s+(dgst|pkeyutl|smime|cms)\b[^\n]*-sign\b|"
+    r"\bssh-keygen\b[^\n]*-Y\s+sign\b")
+EXIT_FAIL = re.compile(r"\bexit\s+[1-9]\d*\b|\breturn\s+[1-9]\d*\b")
+
 # Условия шагов и задач. Без функций проверки состояния GitHub добавляет к условию success(): шаг (задача)
 # выполняется только после успеха предыдущих шагов (задач, от которых она зависит). С always(), failure(),
 # cancelled() шаг может выполниться и после проваленной проверки.
@@ -266,15 +301,17 @@ COMPARE_RUN = re.compile(_COMPARE_CMD + r"|\bsha256sum\b[^\n]*(-c\b|--check\b)")
 # включается ключом --org-ext только при проверке на конвейерах автора.
 ORG_EXTENSION = {"verify": r"\b(store-verify|attest-verify)\b", "compare": r"\brepro\b"}
 _VERIFY_GENERIC, _COMPARE_GENERIC = VERIFY_RUN, COMPARE_RUN
+VERIFY_OTHER_RUN = VERIFY_DIGEST_RUN   # проверки, кроме проверки подписи или аттестации (для R16)
 
 
 def set_org_extension(on: bool) -> None:
-    global VERIFY_RUN, COMPARE_RUN
+    global VERIFY_RUN, COMPARE_RUN, VERIFY_OTHER_RUN
     if on:
         VERIFY_RUN = re.compile(_VERIFY_GENERIC.pattern + "|" + ORG_EXTENSION["verify"])
         COMPARE_RUN = re.compile(_COMPARE_GENERIC.pattern + "|" + ORG_EXTENSION["compare"])
+        VERIFY_OTHER_RUN = re.compile(VERIFY_DIGEST_RUN.pattern + "|" + ORG_EXTENSION["verify"])
     else:
-        VERIFY_RUN, COMPARE_RUN = _VERIFY_GENERIC, _COMPARE_GENERIC
+        VERIFY_RUN, COMPARE_RUN, VERIFY_OTHER_RUN = _VERIFY_GENERIC, _COMPARE_GENERIC, VERIFY_DIGEST_RUN
 
 # --------------------------------------------------------------------------- внешние входы
 DOWNLOAD = re.compile(r"\b(curl|wget)\b[^\n|;&]*https?://[^\s'\"|;&)]+")

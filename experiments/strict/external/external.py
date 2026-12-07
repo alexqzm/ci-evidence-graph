@@ -9,12 +9,17 @@
           без ответов детектора);
   score   по заполненному листу разметки посчитать, сколько проверок засчитано, сколько засчитанных верны и
           сколько блокирующих пропущено и почему;
-  replay  восстановить снимки по коммитам из sample.tsv, повторить анализ и сверить ответы с analysis.json.
+  replay  восстановить снимки по коммитам из sample.tsv, повторить анализ и сверить ответы с analysis.json
+          (совпадение ожидается только для кода версии 0.4.x, по которой записан analysis.json);
+  rerun   повторить анализ тех же единиц текущей версией анализатора и записать analysis_<версия>.json
+          (analysis.json не меняется); затем score --analysis analysis_<версия>.json.
 
 Единица анализа: процесс, в файле которого найдена команда (если это повторно используемый процесс или сценарий
 из .github/workflows --- процессы, которые его вызывают), вместе с вызываемыми локальными процессами и действиями
-и процессами-источниками workflow_run. Правила анализатора заморожены (0.4.0). Снимки репозиториев (каталог .github
-и локальные действия) хранятся в data/ и в репозиторий не входят.
+и процессами-источниками workflow_run. Правила анализатора заморожены (0.4.0) до разметки; версия 0.5.0 добавляет
+правила R12--R16, выведенные в том числе из этой выборки (post hoc), и ссылки `$/` на тот же репозиторий, которые
+считаются локальными. Снимки репозиториев (каталог .github и локальные действия) хранятся в data/ и в репозиторий
+не входят.
 
 Запуск из корня репозитория: python experiments/strict/external/external.py fetch|select|score|replay"""
 from __future__ import annotations
@@ -41,7 +46,7 @@ from cigraph.workflow import load_repo, load_workflow  # noqa: E402
 SEARCH, DATA = HERE / "search", HERE / "data"
 CHECK_RX = re.compile(r"gh attestation verify|slsa-verifier verify-artifact|cosign verify-blob|sha256sum -c|"
                       r"sha256sum --check|diffoscope")
-USES_LOCAL = re.compile(r"""uses:\s*['"]?\./([^\s'"@#]*)""")
+USES_LOCAL = re.compile(r"""uses:\s*['"]?(?:\./|\$/)([^\s'"@#]*)""")   # $/ --- тот же репозиторий (0.5.0)
 LABELS = ("да", "нет", "нет пути", "нет публикации", "неясно")
 LABEL_COL = "блокирует (да / нет / нет пути / нет публикации / неясно)"
 OWN = ("alexqzm/",)                       # репозитории автора, созданные для этой проверки
@@ -219,7 +224,7 @@ def diagnose(path: Path, res: dict) -> list:
             out.append(f"{name}: публикация может выполниться после провала (R7)")
         elif not f.first_download_step < min(f.verify_bound_step, f.compare_strict_step) < f.first_publish_step:
             if f.verify or f.compare:
-                out.append(f"{name}: проверка не засчитана строгими правилами (R1--R3, R5, R9, R10)")
+                out.append(f"{name}: проверка не засчитана строгими правилами (R1--R3, R5, R9, R10, R12--R16)")
             else:
                 out.append(f"{name}: в задаче нет проверки (R8)")
     return out
@@ -383,7 +388,9 @@ def share(k: int, n: int) -> str:
 
 def cmd_score(a) -> int:
     lab = {r["№"]: r for r in read_tsv(Path(a.labels or HERE / "labeling.tsv"))}
-    analysis = json.loads((HERE / "analysis.json").read_text(encoding="utf-8"))
+    src = Path(a.analysis) if a.analysis else HERE / "analysis.json"
+    analysis = json.loads(src.read_text(encoding="utf-8"))
+    sfx = src.stem[len("analysis"):]            # analysis_0.5.0.json -> _0.5.0
     rows = []
     for n, x in analysis.items():
         label = (lab.get(n, {}).get(LABEL_COL) or "").strip().lower()
@@ -401,7 +408,7 @@ def cmd_score(a) -> int:
         rows.append([n, x["repo"], x["hit"], label, f"засчитан (C = {c})" if counted else "не засчитан",
                      f"класс {x['e34']['class']}", verdict, "; ".join(x["not_counted"]) or "—",
                      "; ".join(x["publications_outside_entries"]) or "—"])
-    write_tsv(HERE / "external_results.tsv", ["№", "репозиторий", "файл с командой", "разметка", "детектор", "e34",
+    write_tsv(HERE / f"external_results{sfx}.tsv", ["№", "репозиторий", "файл с командой", "разметка", "детектор", "e34",
                                                "сравнение", "почему не засчитан", "публикации вне процесса с командой"],
               rows)
     by = Counter(r[3] for r in rows)
@@ -425,8 +432,52 @@ def cmd_score(a) -> int:
         lines.append(f"Задача публикации найдена ошибочно (публикации нет): {share(by['нет публикации'], len(rows))}.")
     if fp == 0 and tp:
         lines.append(f"Ложных засчитываний нет; односторонняя верхняя 95%-я граница их доли {100 * (1 - 0.05 ** (1 / (tp + fp))):.1f} %.")
-    (HERE / "summary.md").write_text("# Внешняя выборка: итог\n\n" + "\n".join(f"- {l}" for l in lines) + "\n",
-                                     encoding="utf-8")
+    if sfx:                                     # сопоставление с ответами, записанными до разметки
+        base = json.loads((HERE / "analysis.json").read_text(encoding="utf-8"))
+        ch = [f"{n} ({x['repo']}): e34 класс {base[n]['e34']['class']} -> {x['e34']['class']}" for n, x in analysis.items()
+              if base[n]["e34"]["class"] != x["e34"]["class"]]
+        comp = [f"{n} ({x['repo']})" for n, x in analysis.items()
+                if (base[n]["files"], base[n]["actions"]) != (x["files"], x["actions"])]
+        lines.append(f"Ответы получены повтором анализа тех же единиц версией {sfx[1:]} (external.py rerun); "
+                     "analysis.json, записанный до разметки, не менялся. Ответ изменился: "
+                     + ("; ".join(ch) if ch else "нигде") + ". Состав единицы изменился (ссылки $/ на тот же "
+                     "репозиторий считаются локальными): " + (", ".join(comp) if comp else "нигде") + ".")
+        lines.append("Правила R12--R16 выведены после раскрытия ответов, R16 --- в том числе из единицы этой выборки "
+                     "(post hoc): незасчитывание в ней не является независимой проверкой.")
+    title = "# Внешняя выборка: итог" + (f" для версии анализатора {sfx[1:]}" if sfx else "")
+    (HERE / f"summary{sfx}.md").write_text(title + "\n\n" + "\n".join(f"- {l}" for l in lines) + "\n",
+                                         encoding="utf-8")
+    print("\n".join(lines))
+    return 0
+
+
+# ------------------------------------------------------------------------------------------------ rerun
+def version() -> str:
+    m = re.search(r'^version\s*=\s*"([^"]+)"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"), re.M)
+    return m.group(1) if m else "?"
+
+
+def cmd_rerun(a) -> int:
+    """Те же единицы (репозиторий, коммит, файл с командой, процессы начала), текущая версия анализатора."""
+    analysis = json.loads((HERE / "analysis.json").read_text(encoding="utf-8"))
+    v, out, lines = version(), {}, []
+    for n, x in analysis.items():
+        d, sha = snapshot(x["repo"], sha=x["sha"])
+        res, files, actions, why = analyze_unit(d, x["repo"], sha, x["hit"], x["entries"])
+        pubs = [k for k in res["target_jobs"] if k in res["lineage"]]
+        text = (d / x["hit"]).read_text(encoding="utf-8", errors="replace")
+        out[n] = {**x, "files": files, "actions": actions, "e34": res["edges"]["e34"], "e12": res["edges"]["e12"],
+                  "publications": pubs, "publications_outside_entries": [k for k in pubs if k.split(":")[0] not in x["entries"]],
+                  "strict_checks": res["hygiene"]["strict_checks"], "liberal_checks": res["hygiene"]["liberal_checks"],
+                  "not_counted": why, "check_lines": check_lines(text), "errors": res["errors"]}
+        diff = [f"{e}: класс {x[e]['class']} -> {out[n][e]['class']}, C {x[e]['c']} -> {out[n][e]['c']}"
+                for e in ("e34", "e12") if (x[e]["class"], x[e]["c"]) != (out[n][e]["class"], out[n][e]["c"])]
+        if (files, actions) != (x["files"], x["actions"]):
+            diff.append("состав единицы: добавлены " + ", ".join(sorted(set(files + actions) - set(x["files"] + x["actions"])) or ["—"]))
+        if diff:
+            lines.append(f"{n} {x['repo']}: " + "; ".join(diff))
+    (HERE / f"analysis_{v}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"единиц: {len(out)}; изменились по сравнению с analysis.json: {len(lines)}")
     print("\n".join(lines))
     return 0
 
@@ -448,14 +499,17 @@ def cmd_replay(a) -> int:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["fetch", "select", "score", "replay"])
+    ap.add_argument("command", choices=["fetch", "select", "score", "replay", "rerun"])
     ap.add_argument("--runs-repo", default=str(Path.home() / "cigraph-strict-runs"),
                     help="клон alexqzm/cigraph-strict-runs (ветка external-search)")
     ap.add_argument("-n", type=int, default=30, help="сколько единиц анализа взять")
     ap.add_argument("--labels", help="заполненный лист разметки (по умолчанию labeling.tsv)")
+    ap.add_argument("--analysis", help="score: ответы детектора (по умолчанию analysis.json; analysis_<версия>.json "
+                                       "даёт external_results_<версия>.tsv и summary_<версия>.md)")
     ap.add_argument("--no-exclude", action="store_true", help="не исключать проекты корпуса (для проверки сценария)")
     a = ap.parse_args(argv)
-    return {"fetch": cmd_fetch, "select": cmd_select, "score": cmd_score, "replay": cmd_replay}[a.command](a)
+    return {"fetch": cmd_fetch, "select": cmd_select, "score": cmd_score, "replay": cmd_replay,
+            "rerun": cmd_rerun}[a.command](a)
 
 
 if __name__ == "__main__":

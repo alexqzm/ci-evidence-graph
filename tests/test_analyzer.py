@@ -715,3 +715,97 @@ def test_two_uploads_of_one_build_is_not_control(tmp_path):
                         "      - uses: actions/download-artifact@v4\n      - run: cmp fw-1/firmware.bin fw-2/firmware.bin")
     r = analyze_repo("t", load_repo(make_repo(tmp_path, {".github/workflows/r.yml": text})))
     assert "s23" not in r.evidence and r.edges["e34"]["class"] == 3
+
+
+# --------------------------------------------------------------------------- R12--R16 (версия 0.5.0)
+SUMS = "sha256sum -c SHA256SUMS"
+
+
+@pytest.mark.parametrize("run,errexit,pipefail,ok", [
+    (f"{SUMS} | tee verify.log", True, False, False),                       # R12: конвейер без pipefail (A1a)
+    (f"{SUMS} | tee verify.log", True, True, True),                         # shell: bash = bash -eo pipefail (A1b)
+    (f"set -o pipefail\n{SUMS} | tee verify.log", True, False, True),
+    (f'echo "$SUM  fw.bin" | {SUMS.split(" -c")[0]} -c -', True, False, True),  # проверка --- последняя команда конвейера
+    (f"{SUMS} && echo ok\necho done", True, False, False),                  # R13: && не последней командой (A2)
+    (f"echo start\n{SUMS} && echo ok", True, False, True),                  # && в последней команде сценария
+    (f"cd dist && {SUMS}", True, False, True),                              # проверка --- последний элемент списка
+    (f"{SUMS} || exit 1\necho done", True, False, True),
+    (f"{SUMS} || exit\necho done", True, False, True),
+    (f'{SUMS} || {{ echo "::error::mismatch"; exit 1; }}\necho done', True, False, True),
+    (f"{SUMS} || echo mismatch", True, False, False),                       # R3
+    (f'if ! {SUMS}; then echo "::warning::mismatch"; fi', True, False, False),  # R14: условие без выхода (A3)
+    (f"if ! {SUMS}; then echo mismatch; exit 1; fi\necho done", True, False, True),
+    (f"if ! {SUMS}\nthen\n  exit 1\nfi", True, False, True),
+    (f"if {SUMS}; then echo ok; else echo bad; exit 1; fi", True, False, True),
+    (f"if {SUMS}; then echo ok; fi\necho done", True, False, False),
+    (f"if {SUMS}; then echo ok; elif true; then echo x; else exit 1; fi", True, False, False),  # ветвь elif без exit
+    (f"if {SUMS}; then echo ok; else\n  rc=$?\n  if [ $rc -eq 1 ]; then exit 1; else exit 2; fi\nfi\necho done",
+     True, False, True),                                                    # вложенный if: exit на каждом пути
+    (f"if {SUMS}; then echo ok; else\n  if [ -n \"$STRICT\" ]; then exit 1; fi\nfi\necho done",
+     True, False, False),                                                   # вложенный if без else
+    (f"while ! {SUMS}; do sleep 1; done", True, False, False),
+    (f"! {SUMS}", True, False, False),
+    (f"{SUMS}\necho done", False, False, False),                            # R15: без errexit не последняя (A9)
+    (f"echo start\n{SUMS}", False, False, True),
+    (f"set -e\n{SUMS}\necho done", False, False, True),
+    (f"for f in *.tar.gz; do gh attestation verify \"$f\" -R o/r; done", True, False, True),
+    (f"echo '{SUMS} | tee x' > note.txt\n{SUMS}", True, False, True),       # кавычки не разбираются как синтаксис
+    (f"{SUMS}  # проверка | tee", True, False, True),                        # комментарий не разбирается
+])
+def test_strict_line_shell_forms(run, errexit, pipefail, ok):
+    from cigraph.analyze import _strict_line
+    assert _strict_line(rules.VERIFY_RUN, run, errexit, pipefail) is ok
+
+
+@pytest.mark.parametrize("shell,runs_on,expected", [
+    ("", "ubuntu-latest", (True, False)), ("bash", "ubuntu-latest", (True, True)), ("sh", "ubuntu-latest", (True, False)),
+    ("bash {0}", "ubuntu-latest", (False, False)), ("bash -e {0}", "ubuntu-latest", (True, False)),
+    ("bash --noprofile --norc -eo pipefail {0}", "ubuntu-latest", (True, True)),
+    ("pwsh", "ubuntu-latest", (False, False)), ("", "windows-latest", (False, False)), ("python", "ubuntu-latest", (False, False)),
+])
+def test_shell_props(shell, runs_on, expected):
+    assert rules.shell_props(shell, runs_on) == expected
+
+
+@pytest.mark.parametrize("check,cls", [
+    ("run: gh attestation verify fw.bin -R o/r | tee v.log", 3),                       # R12 (A1a)
+    ("{shell: bash, run: gh attestation verify fw.bin -R o/r | tee v.log}", 2),        # A1b
+    ("{shell: 'bash {0}', run: \"gh attestation verify fw.bin -R o/r\\necho done\"}", 3),  # R15 (A9)
+    ("{shell: pwsh, run: \"gh attestation verify fw.bin -R o/r\\nWrite-Host done\"}", 3),
+    ("{shell: pwsh, run: \"Write-Host start\\ngh attestation verify fw.bin -R o/r\"}", 2),
+])
+def test_strict_control_shell(tmp_path, check, cls):
+    root = make_repo(tmp_path, {".github/workflows/r.yml": STRICT.replace("CHECK", check)})
+    r = analyze_repo("t", load_repo(root))
+    assert r.edges["e34"]["class"] == cls
+
+
+def test_windows_default_shell(tmp_path):
+    text = STRICT.replace("      - CHECK\n", "      - run: |\n          gh attestation verify fw.bin -R o/r\n          echo done\n")
+    text = text.replace("    permissions: {contents: write}\n", "    permissions: {contents: write}\n", 1)
+    win = text.replace("  release:\n    needs: [build]\n    runs-on: ubuntu-latest", "  release:\n    needs: [build]\n    runs-on: windows-latest")
+    assert analyze_repo("t", load_repo(make_repo(tmp_path / "l", {".github/workflows/r.yml": text}))).edges["e34"]["class"] == 2
+    assert analyze_repo("t", load_repo(make_repo(tmp_path / "w", {".github/workflows/r.yml": win}))).edges["e34"]["class"] == 3
+
+
+SIGN_HERE = "      - run: cosign sign-blob --yes --key env://COSIGN_KEY fw.bin --output-signature fw.sig\n"
+VERIFY_HERE = "      - run: cosign verify-blob --key cosign.pub --signature fw.sig fw.bin\n"
+
+
+def test_signature_made_in_same_job_is_not_control(tmp_path):
+    # R16 (случай Bazzite): подпись создана той же задачей публикации до проверки
+    text = STRICT.replace("      - CHECK\n", SIGN_HERE + VERIFY_HERE)
+    r = analyze_repo("t", load_repo(make_repo(tmp_path / "a", {".github/workflows/r.yml": text})))
+    assert r.edges["e34"]["class"] == 3
+    one = STRICT.replace("      - CHECK\n", "      - run: |\n" + SIGN_HERE.replace("      - run: ", "          ")
+                         + VERIFY_HERE.replace("      - run: ", "          "))
+    r = analyze_repo("t", load_repo(make_repo(tmp_path / "b", {".github/workflows/r.yml": one})))
+    assert r.edges["e34"]["class"] == 3
+    # подпись создана задачей сборки, проверяется в задаче публикации: засчитывается
+    other = STRICT.replace("      - run: make\n", "      - run: make\n" + SIGN_HERE).replace("      - CHECK\n", VERIFY_HERE)
+    r = analyze_repo("t", load_repo(make_repo(tmp_path / "c", {".github/workflows/r.yml": other})))
+    assert r.edges["e34"]["class"] == 2
+    # подпись после проверки не мешает: проверяется подпись, созданная раньше и в другом месте
+    after = STRICT.replace("      - CHECK\n", VERIFY_HERE + SIGN_HERE)
+    r = analyze_repo("t", load_repo(make_repo(tmp_path / "d", {".github/workflows/r.yml": after})))
+    assert r.edges["e34"]["class"] == 2

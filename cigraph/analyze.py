@@ -68,6 +68,7 @@ class JobFacts:
     publish_unguarded: bool = False       # шаг публикации может выполниться после проваленного шага (always() и др.)
     first_download_step: int = 10 ** 6    # первая загрузка артефакта из хранилища запуска
     first_build_step: int = 10 ** 6       # первый шаг сборки
+    first_sign_step: int = 10 ** 6        # первый шаг, создающий подпись или аттестацию (R16)
     verify_bound_step: int = 10 ** 6      # первая строгая сверка с эталоном вне хранилища артефактов запуска
     bound_output_ids: set = field(default_factory=set)   # задачи, с дайджестами из выходных значений которых сверяют
     compare_strict_step: int = 10 ** 6    # первое строгое сравнение файлов (cmp, diffoscope, diff -r, -q)
@@ -185,12 +186,13 @@ def job_facts(j: Job) -> JobFacts:
                     f.clones.append((f"checkout {repo}", bool(rules.SHA40.match(ref))))
             if r.name.startswith(rules.VERIFY_ACTIONS[0]):
                 f.verify = True
-                if strict:
+                if strict and f.first_sign_step > i:                     # R16: аттестация не создана в этой задаче
                     f.verify_strict = True
                     f.first_check_step = min(f.first_check_step, i)
                     f.verify_bound_step = min(f.verify_bound_step, i)      # проверка аттестации SLSA
         if s.run:
             run = s.run.replace("\\\n", " ")
+            e, pf = rules.shell_props(s.shell, j.runs_on, j.matrix_text)    # errexit и pipefail оболочки (R12, R15)
             for code, rx in rules.RUN_EVIDENCE:
                 if rx.search(run):
                     f.evidence.add(code)
@@ -202,7 +204,7 @@ def job_facts(j: Job) -> JobFacts:
             for code, rx in rules.RUN_SOURCE_VERIFY:
                 if rx.search(run):
                     f.source_verify.add(code)
-                    if strict and _strict_line(rx, run):
+                    if strict and _strict_line(rx, run, e, pf):
                         f.source_verify_strict.add(code)
             if rules.BUILD_RUN.search(run):
                 f.build = True
@@ -231,13 +233,18 @@ def job_facts(j: Job) -> JobFacts:
                 f.system_pkg = True
             if rules.VERIFY_RUN.search(run):
                 f.verify = True
-                if strict and _strict_line(rules.VERIFY_RUN, run):
+                # R16: проверка подписи или аттестации не засчитывается, если их создала эта же задача раньше
+                sig_ok = strict and f.first_sign_step > i and \
+                    _strict_line(rules.VERIFY_SIG_RUN, run, e, pf, made_here=rules.SIGN_CREATE_RUN)
+                dig_ok = strict and _strict_line(rules.VERIFY_DIGEST_RUN, run, e, pf)
+                other_ok = strict and _strict_line(rules.VERIFY_OTHER_RUN, run, e, pf)   # сверки и команды организации
+                if sig_ok or other_ok:
                     f.verify_strict = True
                     f.first_check_step = min(f.first_check_step, i)
                 # эталон вне хранилища артефактов: аттестация или подпись; контрольная сумма - из выходных значений
-                if strict and _strict_line(rules.VERIFY_SIG_RUN, run):
+                if sig_ok:
                     f.verify_bound_step = min(f.verify_bound_step, i)
-                elif strict and _strict_line(rules.VERIFY_DIGEST_RUN, run):
+                elif dig_ok:
                     refs = _digest_output_refs(s, j)
                     if refs:
                         f.bound_output_ids |= refs
@@ -246,11 +253,15 @@ def job_facts(j: Job) -> JobFacts:
                 f.compare = True
             if rules.COMPARE_STRICT_RUN.search(run):
                 f.compare_cmd = True
-                if strict and _strict_line(rules.COMPARE_STRICT_RUN, run):
+                if strict and _strict_line(rules.COMPARE_STRICT_RUN, run, e, pf):
                     f.compare_strict = True
                     f.first_check_step = min(f.first_check_step, i)
                     f.compare_strict_step = min(f.compare_strict_step, i)
             f.injection += len(rules.INJECTION.findall(run))
+        # R16: шаг, создающий подпись или аттестацию (действие или команда)
+        if (r and (rules.ACTION_EVIDENCE.get(_prefix(r.name)) in ("s21", "s22", "s42") or r.name.startswith("actions/attest"))) \
+                or (s.run and rules.SIGN_CREATE_RUN.search(s.run)):
+            f.first_sign_step = min(f.first_sign_step, i)
     # публикация ПО: выпуск, хранилище, реестр пакетов; документация и отчёты исключаются
     step_names = " ".join(st.name for st in j.steps)
     if rules.DOCS_HINT.search(names) or (f.channels and rules.DOCS_HINT.search(step_names) and not (f.channels & {"release", "package"})):
@@ -294,13 +305,174 @@ def _pep740_default(ref: str, with_: dict, j: Job) -> bool:
     return not m or (int(m.group(1)), int(m.group(2))) >= (1, 11)
 
 
-def _strict_line(rx, run: str) -> bool:
-    """Проверка в строке без подавления кода возврата и без предшествующего set +e."""
-    before = ""
-    for line in run.splitlines():
-        if rx.search(line) and not rules.SUPPRESS_LINE.search(line) and not rules.SET_PLUS_E.search(before):
+def _mask(s: str) -> str:
+    """Содержимое кавычек заменяется на _, чтобы | && || ; # внутри строк не считались синтаксисом оболочки."""
+    out, q = [], None
+    for ch in s:
+        if q:
+            out.append(ch if ch == q else "_")
+            if ch == q:
+                q = None
+        else:
+            if ch in "'\"":
+                q = ch
+            out.append(ch)
+    return "".join(out)
+
+
+def _statements(run: str) -> list:
+    """Простые команды сценария по строкам и «;»: [(номер строки, начало, текст, текст с маской)] без комментариев."""
+    out = []
+    for li, line in enumerate(run.splitlines()):
+        m = _mask(line)
+        h = re.search(r"(^|\s)#", m)
+        end = h.start() if h else len(m)
+        start = 0
+        for k in range(end + 1):
+            if k == end or (m[k] == ";" and m[k - 1:k] != ";" and m[k + 1:k + 2] != ";"):
+                if line[start:k].strip():
+                    out.append((li, start, line[start:k], m[start:k]))
+                start = k + 1
+    return out
+
+
+def _head(m: str) -> str:
+    w = m.strip()
+    return w.split(None, 1)[0] if w else ""
+
+
+def _rest(m: str) -> str:
+    """Команда после ключевого слова в той же простой команде: «then exit 1» -> «exit 1»."""
+    parts = m.strip().split(None, 1)
+    return parts[1] if len(parts) > 1 else ""
+
+
+def _parse_if(ms: list, i: int) -> tuple:
+    """Ветви условной команды, условие которой --- ms[i] (if или elif): ([(вид, [команды])], индекс после fi);
+    вид --- then (первая ветвь), elif или else."""
+    branches, cur, depth, j = [], None, 0, i + 1
+    while j < len(ms):
+        m, h = ms[j], _head(ms[j])
+        if depth == 0 and h in ("then", "else", "elif", "fi"):
+            if cur is not None:
+                branches.append(cur)
+            if h == "fi":
+                return branches, j + 1
+            cur = None if h == "elif" else ("else" if h == "else" else ("elif" if branches else "then"),
+                                            [_rest(m)] if _rest(m) else [])
+        elif cur is not None:
+            cur[1].append(m)
+            depth += (h == "if") - (h == "fi")
+        j += 1
+    if cur is not None:
+        branches.append(cur)
+    return branches, j
+
+
+def _block_exits(ms: list) -> bool:
+    """Завершает ли блок команд шаг с ненулевым кодом на каждом пути: exit с ненулевым кодом на верхнем уровне
+    блока или во всех ветвях вложенного if, у которого есть else."""
+    j = 0
+    while j < len(ms):
+        if _head(ms[j]) == "if":
+            br, j = _parse_if(ms, j)
+            if any(k == "else" for k, _ in br) and all(_block_exits(b) for _, b in br):
+                return True
+            continue
+        if rules.EXIT_FAIL.search(ms[j]):
             return True
-        before += line + "\n"
+        j += 1
+    return False
+
+
+def _branch_exits(st: list, k: int, negated: bool) -> bool:
+    """R14: провал проверки в условии if (elif), начатого командой k, ведёт в ветвь then (при отрицании) или во
+    все остальные ветви; каждая из них должна завершать шаг с ненулевым кодом, а без отрицания нужна ветвь else."""
+    br, _ = _parse_if([x[3] for x in st], k)
+    if negated:
+        return bool(br) and br[0][0] == "then" and _block_exits(br[0][1])
+    rest = [b for kind, b in br if kind != "then"]
+    return any(kind == "else" for kind, _ in br) and all(_block_exits(b) for b in rest)
+
+
+def _group_exits(st: list, k: int, rest: str) -> bool:
+    """Группа { …; exit 1; } после || : есть ли в ней выход с ненулевым кодом."""
+    if rules.EXIT_FAIL.search(rest):
+        return True
+    if "}" in rest:
+        return False
+    for _, _, _, m in st[k + 1:]:
+        if rules.EXIT_FAIL.search(m):
+            return True
+        if "}" in m:
+            return False
+    return False
+
+
+def _check_blocks(st: list, k: int, pos: int, errexit: bool, pipefail: bool) -> bool:
+    """Прекращает ли провал проверки (команда k, позиция pos в ней) шаг: правила R12--R15."""
+    m = st[k][3]
+    parts, cur, i = [], 0, 0              # элементы списка && / || : (начало, конец, оператор после)
+    while i < len(m):
+        if m[i:i + 2] in ("&&", "||"):
+            parts.append((cur, i, m[i:i + 2]))
+            cur, i = i + 2, i + 2
+            continue
+        i += 1
+    parts.append((cur, len(m), ""))
+    idx = next((n for n, (a, b, _) in enumerate(parts) if a <= pos < b), len(parts) - 1)
+    a, b, op_after = parts[idx]
+    elem = m[a:b]
+    pipes = [j for j, ch in enumerate(elem) if ch == "|"]
+    in_last_segment = not pipes or pos - a > pipes[-1]
+    last = k == len(st) - 1
+    head = m.strip()
+    cond = re.match(r"(if|elif|while|until)\b", head)
+    body = re.sub(r"^\s*(if|elif|while|until)\s+", "", elem) if idx == 0 else elem
+    negated = body.lstrip().startswith("!")
+    # R12: провал команды внутри конвейера виден только при pipefail
+    if not in_last_segment and not pipefail:
+        return False
+    # R14: проверка в условии или с отрицанием: только if/elif с выходом с ненулевым кодом в ветке неудачи
+    if cond or negated:
+        if not (cond and cond.group(1) in ("if", "elif")):
+            return False
+        return _branch_exits(st, k, negated)
+    # R13: после && провал не прерывает шаг (кроме последней команды сценария); после || --- только exit с ненулевым кодом
+    if op_after == "&&":
+        return last
+    if op_after == "||":
+        rest = m[b + 2:].strip()
+        if re.match(r"(exit(\s+([1-9]\d*|\$\?))?\s*$|return\s+[1-9])", rest):   # exit без числа: код провала
+            return True
+        if re.match(r"false\s*$", rest):
+            return errexit or last
+        return rest.startswith("{") and _group_exits(st, k, rest)
+    # R15: без errexit провал прекращает шаг, только если проверка --- последняя команда сценария
+    return errexit or last
+
+
+def _strict_line(rx, run: str, errexit: bool = True, pipefail: bool = False, made_here=None) -> bool:
+    """Строгая проверка: R3 (код возврата не подавлен, нет set +e перед ней) и R12--R15 (провал прекращает шаг
+    в данной оболочке); с made_here --- R16: до проверки в том же сценарии не создаются подпись или аттестация."""
+    st = _statements(run)
+    lines = run.splitlines()
+    e, pf, signed = errexit, pipefail, False
+    for k, (li, start, text, masked) in enumerate(st):
+        mm = rx.search(text)
+        if mm and not rules.SUPPRESS_LINE.search(lines[li]) and \
+                not rules.SET_PLUS_E.search("\n".join(lines[:li])) and not signed and \
+                not (made_here and made_here.search(text[:mm.start()])) and _check_blocks(st, k, mm.start(), e, pf):
+            return True
+        s = masked.strip()
+        if rules.SET_ERREXIT_ON.match(s):
+            e = True
+        if rules.SET_PIPEFAIL_ON.match(s):
+            pf = True
+        if rules.SET_PIPEFAIL_OFF.match(s):
+            pf = False
+        if made_here and made_here.search(text):
+            signed = True
     return False
 
 
@@ -459,7 +631,7 @@ def analyze_repo(name: str, workflows: list[Workflow]) -> RepoResult:
             e["dependent"].append(f"{k}: {dep}")
     for k in lineage:
         f = facts[k]
-        for code in f.evidence:
+        for code in sorted(f.evidence):         # порядок ключей не зависит от хеширования строк
             dep = None
             if code in ("s21", "s22", "s42") and f.unpinned_code:
                 dep = "; ".join(f.unpinned_code[:3]) + (" …" if len(f.unpinned_code) > 3 else "")

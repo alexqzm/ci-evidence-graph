@@ -37,6 +37,7 @@ class Step:
     origin: str = "job"
     if_: str = ""                  # условие шага
     continue_on_error: bool = False
+    shell: str = ""                # shell: шага или defaults.run.shell задачи и процесса
 
 
 @dataclass
@@ -189,7 +190,14 @@ def _truthy(v) -> bool:
     return v is not None and v is not False and str(v).strip().lower() not in ("false", "0", "")
 
 
-def _steps(root: Path, raw: list, origin: str, depth: int = 0, seen: set = frozenset()) -> list:
+def _default_shell(d) -> str:
+    """defaults.run.shell процесса или задачи."""
+    run = ((d.get("defaults") or {}) if isinstance(d.get("defaults"), dict) else {}).get("run")
+    return str(run.get("shell") or "") if isinstance(run, dict) else ""
+
+
+def _steps(root: Path, raw: list, origin: str, depth: int = 0, seen: set = frozenset(),
+           default_shell: str = "") -> list:
     out = []
     for s in raw or []:
         if not isinstance(s, dict):
@@ -201,7 +209,7 @@ def _steps(root: Path, raw: list, origin: str, depth: int = 0, seen: set = froze
         cond = s.get("if")
         coe = s.get("continue-on-error")
         step = Step(str(s.get("name") or (ref.raw if ref else run.split("\n")[0][:60])), ref, run, w, env, origin,
-                    "" if cond is None else str(cond), _truthy(coe))
+                    "" if cond is None else str(cond), _truthy(coe), str(s.get("shell") or default_shell or ""))
         out.append(step)
         if ref and ref.kind == "local" and depth < 4:
             inner = _composite_steps(root, ref.name, depth, set(seen))
@@ -259,7 +267,8 @@ def load_workflow(root: Path, path: Path, caller: dict | None = None, depth: int
         if caller and caller.get("if"):    # условие вызывающей задачи действует на все задачи процесса
             jif = f"({caller['if']}) && ({jif})" if jif.strip() else caller["if"]
         job = Job(key, rel, str(jid), str(j.get("name") or jid), needs, ro, self_hosted, perms, explicit,
-                  jif, _steps(root, j.get("steps") or [], "job"), _container_images(j),
+                  jif, _steps(root, j.get("steps") or [], "job", default_shell=_default_shell(j) or _default_shell(d)),
+                  _container_images(j),
                   None, j.get("outputs") if isinstance(j.get("outputs"), dict) else {},
                   (j.get("environment") if isinstance(j.get("environment"), str)
                    else (j.get("environment") or {}).get("name") if isinstance(j.get("environment"), dict) else None),

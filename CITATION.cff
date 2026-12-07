@@ -4,6 +4,7 @@ title: "ci-evidence-graph: извлечение параметров профи�
 type: software
 version: 0.5.0
 date-released: 2026-12-07
+doi: 10.5281/zenodo.24927158
 license: Apache-2.0
 repository-code: "https://github.com/alexqzm/ci-evidence-graph"
 authors:

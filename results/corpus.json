@@ -1184,7 +1184,7 @@
     }
    }
   },
-  "seconds": 0.2541,
+  "seconds": 0.2616,
   "workflow_files": 36,
   "steps": 425,
   "group": "autopilot",
@@ -1914,7 +1914,7 @@
     }
    }
   },
-  "seconds": 0.2072,
+  "seconds": 0.1834,
   "workflow_files": 34,
   "steps": 450,
   "group": "autopilot",
@@ -2701,7 +2701,7 @@
     }
    }
   },
-  "seconds": 0.0647,
+  "seconds": 0.0496,
   "workflow_files": 9,
   "steps": 103,
   "group": "autopilot",
@@ -3715,7 +3715,7 @@
     }
    }
   },
-  "seconds": 0.0652,
+  "seconds": 0.0752,
   "workflow_files": 13,
   "steps": 183,
   "group": "autopilot",
@@ -4492,7 +4492,7 @@
     }
    }
   },
-  "seconds": 0.1089,
+  "seconds": 0.101,
   "workflow_files": 18,
   "steps": 209,
   "group": "autopilot",
@@ -5239,7 +5239,7 @@
     }
    }
   },
-  "seconds": 0.0109,
+  "seconds": 0.0115,
   "workflow_files": 3,
   "steps": 39,
   "group": "autopilot",
@@ -5880,7 +5880,7 @@
     }
    }
   },
-  "seconds": 0.0045,
+  "seconds": 0.0066,
   "workflow_files": 3,
   "steps": 15,
   "group": "autopilot",
@@ -5936,9 +5936,12 @@
    ".github/workflows/windows.yml:gstreamer-tests"
   ],
   "evidence": {
-   "s43": {
+   "s22": {
     "jobs": [
-     ".github/workflows/android.yml:build"
+     ".github/workflows/android.yml:build",
+     ".github/workflows/linux.yml:build",
+     ".github/workflows/macos.yml:build",
+     ".github/workflows/windows.yml:build"
     ],
     "dependent": []
    },
@@ -5951,12 +5954,9 @@
     ],
     "dependent": []
    },
-   "s22": {
+   "s43": {
     "jobs": [
-     ".github/workflows/android.yml:build",
-     ".github/workflows/linux.yml:build",
-     ".github/workflows/macos.yml:build",
-     ".github/workflows/windows.yml:build"
+     ".github/workflows/android.yml:build"
     ],
     "dependent": []
    },
@@ -7069,7 +7069,7 @@
     }
    }
   },
-  "seconds": 1.031,
+  "seconds": 0.9773,
   "workflow_files": 36,
   "steps": 1799,
   "group": "gcs",
@@ -7791,7 +7791,7 @@
     }
    }
   },
-  "seconds": 0.0168,
+  "seconds": 0.017,
   "workflow_files": 4,
   "steps": 48,
   "group": "gcs",
@@ -8526,7 +8526,7 @@
     }
    }
   },
-  "seconds": 0.0071,
+  "seconds": 0.0069,
   "workflow_files": 3,
   "steps": 28,
   "group": "gcs",
@@ -9116,7 +9116,7 @@
     }
    }
   },
-  "seconds": 0.1666,
+  "seconds": 0.1685,
   "workflow_files": 48,
   "steps": 371,
   "group": "rtos",
@@ -9989,7 +9989,7 @@
     }
    }
   },
-  "seconds": 0.0995,
+  "seconds": 0.0961,
   "workflow_files": 14,
   "steps": 130,
   "group": "rtos",
@@ -10524,7 +10524,7 @@
     }
    }
   },
-  "seconds": 0.0278,
+  "seconds": 0.0318,
   "workflow_files": 13,
   "steps": 66,
   "group": "rtos",
@@ -11096,7 +11096,7 @@
     }
    }
   },
-  "seconds": 0.0299,
+  "seconds": 0.0296,
   "workflow_files": 7,
   "steps": 90,
   "group": "rtos",
@@ -11739,7 +11739,7 @@
     }
    }
   },
-  "seconds": 0.0117,
+  "seconds": 0.0119,
   "workflow_files": 9,
   "steps": 28,
   "group": "rtos",
@@ -12347,7 +12347,7 @@
     }
    }
   },
-  "seconds": 0.0267,
+  "seconds": 0.0265,
   "workflow_files": 12,
   "steps": 74,
   "group": "rtos",
@@ -12990,7 +12990,7 @@
     }
    }
   },
-  "seconds": 0.0551,
+  "seconds": 0.052,
   "workflow_files": 11,
   "steps": 158,
   "group": "rtos",
@@ -13687,7 +13687,7 @@
     }
    }
   },
-  "seconds": 0.0231,
+  "seconds": 0.0271,
   "workflow_files": 8,
   "steps": 89,
   "group": "rtos",
@@ -14165,7 +14165,7 @@
     }
    }
   },
-  "seconds": 0.0112,
+  "seconds": 0.0121,
   "workflow_files": 2,
   "steps": 24,
   "group": "rtos",
@@ -14739,7 +14739,7 @@
     }
    }
   },
-  "seconds": 0.0563,
+  "seconds": 0.057,
   "workflow_files": 29,
   "steps": 283,
   "group": "rtos",
@@ -15528,7 +15528,7 @@
     }
    }
   },
-  "seconds": 0.2367,
+  "seconds": 0.23,
   "workflow_files": 13,
   "steps": 429,
   "group": "rtos",
@@ -16029,7 +16029,7 @@
     }
    }
   },
-  "seconds": 0.1077,
+  "seconds": 0.1291,
   "workflow_files": 21,
   "steps": 356,
   "group": "rtos",
@@ -16899,7 +16899,7 @@
     }
    }
   },
-  "seconds": 0.0311,
+  "seconds": 0.0343,
   "workflow_files": 5,
   "steps": 112,
   "group": "iot",
@@ -17424,7 +17424,7 @@
     }
    }
   },
-  "seconds": 0.2215,
+  "seconds": 0.2255,
   "workflow_files": 25,
   "steps": 488,
   "group": "iot",
@@ -18126,7 +18126,7 @@
     }
    }
   },
-  "seconds": 0.0099,
+  "seconds": 0.0102,
   "workflow_files": 11,
   "steps": 4,
   "group": "iot",
@@ -18973,7 +18973,7 @@
     }
    }
   },
-  "seconds": 0.0758,
+  "seconds": 0.0784,
   "workflow_files": 10,
   "steps": 182,
   "group": "iot",
@@ -22367,7 +22367,7 @@
     }
    }
   },
-  "seconds": 0.3961,
+  "seconds": 0.4098,
   "workflow_files": 32,
   "steps": 789,
   "group": "iot",
@@ -22970,7 +22970,7 @@
     }
    }
   },
-  "seconds": 0.0292,
+  "seconds": 0.0293,
   "workflow_files": 9,
   "steps": 74,
   "group": "iot",
@@ -23939,7 +23939,7 @@
     }
    }
   },
-  "seconds": 0.0928,
+  "seconds": 0.0947,
   "workflow_files": 15,
   "steps": 144,
   "group": "iot",
@@ -24501,7 +24501,7 @@
     }
    }
   },
-  "seconds": 1.3488,
+  "seconds": 1.3879,
   "workflow_files": 70,
   "steps": 2739,
   "group": "iot",
@@ -25036,7 +25036,7 @@
     }
    }
   },
-  "seconds": 0.0196,
+  "seconds": 0.0199,
   "workflow_files": 12,
   "steps": 39,
   "group": "fab",
@@ -25706,7 +25706,7 @@
     }
    }
   },
-  "seconds": 0.0098,
+  "seconds": 0.0113,
   "workflow_files": 5,
   "steps": 20,
   "group": "fab",
@@ -26347,7 +26347,7 @@
     }
    }
   },
-  "seconds": 0.0015,
+  "seconds": 0.0016,
   "workflow_files": 1,
   "steps": 1,
   "group": "fab",
@@ -27121,7 +27121,7 @@
     }
    }
   },
-  "seconds": 0.0218,
+  "seconds": 0.0219,
   "workflow_files": 1,
   "steps": 92,
   "group": "fab",
@@ -27727,7 +27727,7 @@
     }
    }
   },
-  "seconds": 0.028,
+  "seconds": 0.0283,
   "workflow_files": 9,
   "steps": 84,
   "group": "auto",
@@ -28368,7 +28368,7 @@
     }
    }
   },
-  "seconds": 0.4931,
+  "seconds": 0.4864,
   "workflow_files": 30,
   "steps": 605,
   "group": "auto",

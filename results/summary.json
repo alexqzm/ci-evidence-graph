@@ -17,10 +17,10 @@
  "steps": 10770,
  "seconds_total": 5.4,
  "seconds_max": [
-  1.3488,
+  1.3879,
   "project-chip/connectedhomeip"
  ],
- "seconds_median": 0.043,
+ "seconds_median": 0.042,
  "categories": {
   "artifacts": 9,
   "publish": 20,
@@ -2009,9 +2009,7 @@
     "verify": [
      ".github/workflows/build-attest.yml:build"
     ],
-    "verify_bound": [
-     ".github/workflows/build-attest.yml:build"
-    ],
+    "verify_bound": [],
     "compare": [],
     "source": []
    },
@@ -2260,7 +2258,7 @@
    550
   ],
   "tp_unpinned_nonplatform": 123,
-  "seconds_total": 0.43
+  "seconds_total": 0.44
  },
  "holdout2": {
   "projects_total": 19,
@@ -2357,7 +2355,7 @@
    686
   ],
   "tp_unpinned_nonplatform": 106,
-  "seconds_total": 0.79
+  "seconds_total": 0.77
  },
  "manual_review": {
   "corpus": {

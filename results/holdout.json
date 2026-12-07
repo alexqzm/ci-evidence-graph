@@ -844,7 +844,7 @@
     }
    }
   },
-  "seconds": 0.0297,
+  "seconds": 0.0287,
   "workflow_files": 8,
   "steps": 81,
   "group": "iot",
@@ -1597,7 +1597,7 @@
     }
    }
   },
-  "seconds": 0.1291,
+  "seconds": 0.1285,
   "workflow_files": 35,
   "steps": 362,
   "group": "auto",
@@ -2458,7 +2458,7 @@
     }
    }
   },
-  "seconds": 0.0178,
+  "seconds": 0.0228,
   "workflow_files": 7,
   "steps": 47,
   "group": "iot",
@@ -3212,7 +3212,7 @@
     }
    }
   },
-  "seconds": 0.008,
+  "seconds": 0.0077,
   "workflow_files": 2,
   "steps": 17,
   "group": "autopilot",
@@ -4520,7 +4520,7 @@
     }
    }
   },
-  "seconds": 0.1016,
+  "seconds": 0.1072,
   "workflow_files": 9,
   "steps": 359,
   "group": "gcs",
@@ -5294,7 +5294,7 @@
     }
    }
   },
-  "seconds": 0.02,
+  "seconds": 0.0192,
   "workflow_files": 1,
   "steps": 44,
   "group": "iot",
@@ -5802,7 +5802,7 @@
     }
    }
   },
-  "seconds": 0.0184,
+  "seconds": 0.0181,
   "workflow_files": 10,
   "steps": 75,
   "group": "iot",
@@ -6505,7 +6505,7 @@
     }
    }
   },
-  "seconds": 0.076,
+  "seconds": 0.0768,
   "workflow_files": 17,
   "steps": 199,
   "group": "autopilot",
@@ -7209,7 +7209,7 @@
     }
    }
   },
-  "seconds": 0.028,
+  "seconds": 0.0279,
   "workflow_files": 9,
   "steps": 70,
   "group": "iot",

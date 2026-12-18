@@ -26,7 +26,8 @@
   collect  собрать запуски и выпуски, вынести эталон: experiments/strict/reference/ и столбец «эталон» в cases.tsv;
   all      prepare, publish, tags, wait, collect;
   rescore  без сети: сопоставить вынесенный эталон (reference/ground_truth.tsv не меняется) с ответами текущей
-           версии детектора; записать reference/rescore.tsv и reference/summary_<версия>.md.
+           версии детектора; записать reference/rescore.tsv и reference/summary_<метка>.md, где метка ---
+           набор правил R1--R16 (0.5.0).
 
 Пример: python experiments/strict/run_reference.py all --repo OWNER/cigraph-strict-runs
 Нужны git >= 2.28, gh (gh auth login, области repo и workflow), gpg >= 2.2 и Python >= 3.10 с PyYAML."""
@@ -922,9 +923,7 @@ def summarize(rows: list, repo: str) -> str:
     return "\n".join(out) + "\n"
 
 
-def version() -> str:
-    m = re.search(r'^version\s*=\s*"([^"]+)"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"), re.M)
-    return m.group(1) if m else "?"
+RULES = "0.5.0"     # метка набора правил R1--R16 в именах файлов и столбцов: версии 0.5.x отвечают одинаково
 
 
 def cmd_rescore(a) -> int:
@@ -932,7 +931,7 @@ def cmd_rescore(a) -> int:
     gt = list(csv.reader(open(REF_DIR / "ground_truth.tsv", encoding="utf-8"), delimiter="\t"))
     head, body = gt[0], gt[1:]
     by_id = {c["id"]: c for c in mc.CASES}
-    v = version()
+    v = RULES
     rows, out, changed = [], [], []
     for r in body:
         c = by_id[r[0]]

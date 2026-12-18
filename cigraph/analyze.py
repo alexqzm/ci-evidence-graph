@@ -67,10 +67,13 @@ class JobFacts:
     first_publish_step: int = 10 ** 6     # номер первого шага публикации
     publish_unguarded: bool = False       # шаг публикации может выполниться после проваленного шага (always() и др.)
     first_download_step: int = 10 ** 6    # первая загрузка артефакта из хранилища запуска
+    download_steps: list = field(default_factory=list)         # все загрузки артефакта (алгоритм 2, шаг 3)
+    verify_bound_steps: list = field(default_factory=list)     # все строгие сверки с эталоном вне хранилища
+    compare_strict_steps: list = field(default_factory=list)   # все строгие сравнения файлов
     first_build_step: int = 10 ** 6       # первый шаг сборки
     first_sign_step: int = 10 ** 6        # первый шаг, создающий подпись или аттестацию (R16)
     verify_bound_step: int = 10 ** 6      # первая строгая сверка с эталоном вне хранилища артефактов запуска
-    bound_output_ids: set = field(default_factory=set)   # задачи, с дайджестами из выходных значений которых сверяют
+    bound_output_steps: list = field(default_factory=list)   # (шаг, задачи): сверки с дайджестами из выходных значений
     compare_strict_step: int = 10 ** 6    # первое строгое сравнение файлов (cmp, diffoscope, diff -r, -q)
     compare_cmd: bool = False             # команда сравнения файлов (без sha256sum -c)
     device_sign: bool = False             # подпись образа ключом загрузчика или агента обновления
@@ -169,6 +172,7 @@ def job_facts(j: Job) -> JobFacts:
                     f.cross_run_download = True
                 f.downloads_art.append(str(s.with_.get("name") or s.with_.get("pattern") or "*"))
                 f.first_download_step = min(f.first_download_step, i)
+                f.download_steps.append(i)
             if r.name.startswith(rules.CACHE_ACTIONS) or (r.name.startswith(rules.SETUP_WITH_CACHE) and
                                                          (s.with_.get("cache") not in (None, False, "false", "")
                                                           or r.name.startswith(("swatinem/", "hendrikmuhs/", "mozilla-actions/")))):
@@ -190,6 +194,7 @@ def job_facts(j: Job) -> JobFacts:
                     f.verify_strict = True
                     f.first_check_step = min(f.first_check_step, i)
                     f.verify_bound_step = min(f.verify_bound_step, i)      # проверка аттестации SLSA
+                    f.verify_bound_steps.append(i)
         if s.run:
             run = s.run.replace("\\\n", " ")
             e, pf = rules.shell_props(s.shell, j.runs_on, j.matrix_text)    # errexit и pipefail оболочки (R12, R15)
@@ -244,11 +249,13 @@ def job_facts(j: Job) -> JobFacts:
                 # эталон вне хранилища артефактов: аттестация или подпись; контрольная сумма - из выходных значений
                 if sig_ok:
                     f.verify_bound_step = min(f.verify_bound_step, i)
+                    f.verify_bound_steps.append(i)
                 elif dig_ok:
                     refs = _digest_output_refs(s, j)
                     if refs:
-                        f.bound_output_ids |= refs
+                        f.bound_output_steps.append((i, refs))
                         f.verify_bound_step = min(f.verify_bound_step, i)
+                        f.verify_bound_steps.append(i)
             if rules.COMPARE_RUN.search(run):
                 f.compare = True
             if rules.COMPARE_STRICT_RUN.search(run):
@@ -257,6 +264,7 @@ def job_facts(j: Job) -> JobFacts:
                     f.compare_strict = True
                     f.first_check_step = min(f.first_check_step, i)
                     f.compare_strict_step = min(f.compare_strict_step, i)
+                    f.compare_strict_steps.append(i)
             f.injection += len(rules.INJECTION.findall(run))
         # R16: шаг, создающий подпись или аттестацию (действие или команда)
         if (r and (rules.ACTION_EVIDENCE.get(_prefix(r.name)) in ("s21", "s22", "s42") or r.name.startswith("actions/attest"))) \
@@ -699,7 +707,7 @@ def analyze_repo(name: str, workflows: list[Workflow]) -> RepoResult:
 
     def job_control(p: str, independent_only: bool) -> int:
         """Признак C ребра «хранилище артефактов -> задача публикации p» (строгий детектор).
-        Засчитывается только проверка в самой задаче публикации: после загрузки артефакта, до первого шага
+        Засчитывается только проверка в самой задаче публикации: после последней загрузки артефакта, до первого шага
         публикации, и ни один шаг публикации не может выполниться после её провала. Эталон проверки не должен
         проходить через хранилище артефактов запуска: его может заменить любая задача запуска.
         C = 1: сверка с дайджестом из выходных значений задачи сборки или проверка аттестации либо подписи;
@@ -710,15 +718,21 @@ def analyze_repo(name: str, workflows: list[Workflow]) -> RepoResult:
         f = facts[p]
         if not f.downloads_art or f.publish_unguarded:
             return 0
-        dl, pub = f.first_download_step, f.first_publish_step
-        c = 1 if dl < f.verify_bound_step < pub else 0
-        if dl < f.compare_strict_step < pub:
+        # алгоритм 2: d --- последняя загрузка артефакта до первого шага публикации k; учитывается каждая проверка между d и k
+        pub = f.first_publish_step
+        dl = max((d for d in f.download_steps if d < pub), default=None)
+        if dl is None:
+            return 0
+        c = 1 if any(dl < s < pub for s in f.verify_bound_steps) else 0
+        compares = [s for s in f.compare_strict_steps if dl < s < pub]
+        if compares:
             srcs = build_sources(p)
             group = None
-            if f.build and f.first_build_step < f.compare_strict_step and srcs:
+            if f.build and f.first_build_step < max(compares) and srcs:
                 group = [p] + srcs                              # пересборка в задаче публикации
             else:
-                bound = [x for x in srcs if by_key[x].id in f.bound_output_ids]
+                ids = set().union(*(refs for s, refs in f.bound_output_steps if dl < s < pub))
+                bound = [x for x in srcs if by_key[x].id in ids]
                 if len(bound) >= 2:
                     group = bound                               # две сборки, сверенные с дайджестами
             if group:

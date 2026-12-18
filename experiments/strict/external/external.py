@@ -11,8 +11,9 @@
           сколько блокирующих пропущено и почему;
   replay  восстановить снимки по коммитам из sample.tsv, повторить анализ и сверить ответы с analysis.json
           (совпадение ожидается только для кода версии 0.4.x, по которой записан analysis.json);
-  rerun   повторить анализ тех же единиц текущей версией анализатора и записать analysis_<версия>.json
-          (analysis.json не меняется); затем score --analysis analysis_<версия>.json.
+  rerun   повторить анализ тех же единиц текущей версией анализатора и записать analysis_<метка>.json
+          (analysis.json не меняется; метка --- набор правил R1--R16, 0.5.0); затем score --analysis
+          analysis_<метка>.json.
 
 Единица анализа: процесс, в файле которого найдена команда (если это повторно используемый процесс или сценарий
 из .github/workflows --- процессы, которые его вызывают), вместе с вызываемыми локальными процессами и действиями
@@ -452,15 +453,13 @@ def cmd_score(a) -> int:
 
 
 # ------------------------------------------------------------------------------------------------ rerun
-def version() -> str:
-    m = re.search(r'^version\s*=\s*"([^"]+)"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"), re.M)
-    return m.group(1) if m else "?"
+RULES = "0.5.0"     # метка набора правил R1--R16 в именах файлов: версии 0.5.x отвечают одинаково
 
 
 def cmd_rerun(a) -> int:
     """Те же единицы (репозиторий, коммит, файл с командой, процессы начала), текущая версия анализатора."""
     analysis = json.loads((HERE / "analysis.json").read_text(encoding="utf-8"))
-    v, out, lines = version(), {}, []
+    v, out, lines = RULES, {}, []
     for n, x in analysis.items():
         d, sha = snapshot(x["repo"], sha=x["sha"])
         res, files, actions, why = analyze_unit(d, x["repo"], sha, x["hit"], x["entries"])
@@ -504,8 +503,8 @@ def main(argv=None) -> int:
                     help="клон alexqzm/cigraph-strict-runs (ветка external-search)")
     ap.add_argument("-n", type=int, default=30, help="сколько единиц анализа взять")
     ap.add_argument("--labels", help="заполненный лист разметки (по умолчанию labeling.tsv)")
-    ap.add_argument("--analysis", help="score: ответы детектора (по умолчанию analysis.json; analysis_<версия>.json "
-                                       "даёт external_results_<версия>.tsv и summary_<версия>.md)")
+    ap.add_argument("--analysis", help="score: ответы детектора (по умолчанию analysis.json; analysis_<метка>.json "
+                                       "даёт external_results_<метка>.tsv и summary_<метка>.md)")
     ap.add_argument("--no-exclude", action="store_true", help="не исключать проекты корпуса (для проверки сценария)")
     a = ap.parse_args(argv)
     return {"fetch": cmd_fetch, "select": cmd_select, "score": cmd_score, "replay": cmd_replay,

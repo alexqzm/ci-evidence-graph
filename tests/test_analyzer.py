@@ -636,6 +636,31 @@ def test_check_before_download_is_not_control(tmp_path):
     assert r.edges["e34"]["class"] == 3
 
 
+DOWNLOAD = "- uses: actions/download-artifact@v4\n        with: {name: firmware}"
+
+
+def test_check_before_last_download_is_not_control(tmp_path):
+    # алгоритм 2, шаг 3: d --- последняя загрузка до публикации; повторная загрузка после сверки заменяет сверенный файл
+    text = ONE_BUILD.replace("      CHECK", "      " + DIGEST_ENV + "\n      " + DOWNLOAD)
+    r = analyze_repo("t", load_repo(make_repo(tmp_path, {".github/workflows/r.yml": text})))
+    assert r.edges["e34"]["class"] == 3
+
+
+def test_check_repeated_after_last_download_is_control(tmp_path):
+    text = ONE_BUILD.replace("      CHECK", "      " + DIGEST_ENV + "\n      " + DOWNLOAD + "\n      " + DIGEST_ENV)
+    r = analyze_repo("t", load_repo(make_repo(tmp_path, {".github/workflows/r.yml": text})))
+    assert r.edges["e34"]["class"] == 2
+
+
+def test_every_check_between_download_and_publication_counts(tmp_path):
+    # алгоритм 2, шаг 4: учитывается каждая проверка между d и k, а не только первая проверка задачи
+    text = ONE_BUILD.replace("      CHECK", "      " + DIGEST_ENV).replace(
+        "      - uses: actions/download-artifact@v4", "      - run: gh attestation verify firmware.bin -R o/r\n"
+                                                      "      - uses: actions/download-artifact@v4")
+    r = analyze_repo("t", load_repo(make_repo(tmp_path, {".github/workflows/r.yml": text})))
+    assert r.edges["e34"]["class"] == 2
+
+
 TWO_BUILDS = textwrap.dedent("""
 on: {push: {tags: ['v*']}}
 permissions: {contents: write}
@@ -681,6 +706,8 @@ CMP = "- run: cmp fw-a/firmware.bin fw-b/firmware.bin"
     ("", BOUND + "\n      " + CMP, 1, 1, False),                         # P3b: обе сверены с дайджестами
     ("- uses: vendor/toolchain@v3", BOUND + "\n      " + CMP, 2, 2, True),   # B7: зависимые сборки
     ("", "- run: sha256sum -c fw-a/SHA256SUMS && sha256sum -c fw-b/SHA256SUMS", 3, 3, False),
+    # сверки с дайджестами до повторной загрузки не привязывают сравниваемые копии (алгоритм 2, шаги 3 и 4)
+    ("", BOUND + "\n      - uses: actions/download-artifact@v4\n      " + CMP, 3, 3, False),
 ])
 def test_two_build_comparison(tmp_path, inp, check, cls, cls_t7, dep):
     text = TWO_BUILDS.replace("      INPUT\n", ("      " + inp + "\n") if inp else "").replace("      CHECK", "      " + check)
